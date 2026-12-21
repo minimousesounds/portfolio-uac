@@ -528,6 +528,14 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   .btns .btn{height:clamp(42px,7.2vh,60px);padding:0 10px;font-size:clamp(15px,2.2vh,17px)}
   .stage{gap:clamp(8px,1.2vh,12px)}
 }
+/* телефон: клавиатура открыта. Остаются шапка панели и терминал, поле ввода стоит над клавиатурой и выше нижнего меню */
+@media (max-width:900px){
+  body.kbd .mnav{display:none!important}
+  body.kbd .stage{padding-bottom:calc(58px + 12px)!important}
+  body.kbd .stats,body.kbd .ringrow,body.kbd .prog{display:none!important}
+  body.kbd .log{display:block!important;margin-top:auto;overflow:hidden}
+  body.kbd #termIn{z-index:200}
+}
 </style>
 </head>
 <body data-sub="home" data-view="home">
