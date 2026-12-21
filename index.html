@@ -533,6 +533,8 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   body.kbd .mnav{display:none!important}
   body.kbd .stage{padding-bottom:calc(58px + 12px)!important}
   body.kbd .stats,body.kbd .ringrow,body.kbd .prog{display:none!important}
+  body.kbd .offbanner{display:none!important}
+  body.kbd .log>div:not(.hint):not(.cmdrow):not(.cout){display:none!important}
   body.kbd .log{display:block!important;margin-top:auto;overflow:hidden}
   body.kbd #termIn{z-index:200}
 }
@@ -1061,7 +1063,7 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   /* телефон: поле ввода встаёт над клавиатурой, чтобы было видно, что печатаешь */
   var vv=window.visualViewport;
   function kbSet(){var kb=vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0;document.documentElement.style.setProperty('--kb',kb+'px');}
-  tin.addEventListener('focus',function(){if(!mob.matches)return;document.body.classList.add('kbd');kbSet();setTimeout(kbSet,250);setTimeout(kbSet,600);});
+  tin.addEventListener('focus',function(){if(!mob.matches)return;document.body.classList.add('kbd');kbSet();[0,120,300,600].forEach(function(t){setTimeout(function(){kbSet();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;},t);});});
   tin.addEventListener('blur',function(){document.body.classList.remove('kbd');});
   if(vv){vv.addEventListener('resize',function(){kbSet();window.scrollTo(0,0);});vv.addEventListener('scroll',function(){kbSet();window.scrollTo(0,0);});}
   function say(arr){term.out=arr;term.text='';tin.value='';renderTerm();}
