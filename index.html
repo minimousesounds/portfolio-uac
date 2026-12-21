@@ -215,8 +215,21 @@ body.kbd #termIn::placeholder{color:var(--dim)}
 .uvf{position:absolute;left:var(--mx);right:var(--mx);top:226px;bottom:208px;border:2px solid var(--or);overflow:hidden;background:#0b0705;box-shadow:0 0 30px rgba(255,90,20,.25)}
 .uv.open .uvh,.uv.open .uvf{animation:hIn .7s ease-out both}
 .con{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:26px 36px;overflow:hidden;font:500 21px/1.4 'Roboto Mono',monospace;color:var(--cream);background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 2px,transparent 2px 4px)}
-.con .ln{width:fit-content;max-width:100%;animation:typeIn var(--d,.7s) steps(24,end) both}
-.con .cmds.ln{width:auto;animation:none}
+.con .ln{width:fit-content;max-width:100%}
+.con .t2{visibility:hidden}
+.con .ind{color:var(--dim);font-style:normal}
+.con .ind i{display:inline-block;font-style:normal;animation:dotp 1s steps(1) infinite}
+.con .ind i:nth-child(2){animation-delay:.25s}.con .ind i:nth-child(3){animation-delay:.5s}
+.con .typing .who{opacity:.75}
+@keyframes dotp{0%{opacity:.15}33%{opacity:1}100%{opacity:.15}}
+.uvdead{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;text-align:center;padding:0 30px;background:#000;overflow:hidden}
+.uv.dead .uvdead{display:flex;animation:deadBg 3.4s linear both}
+.uvdead::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,60,30,.55) 0 3px,rgba(0,0,0,.6) 3px 7px);animation:deadNoise 3.4s steps(1) both}
+.uvdead .dm{position:relative;font:900 34px/1.2 'Tektur',sans-serif;color:#ff5a3a;letter-spacing:.06em;text-shadow:0 0 24px rgba(255,60,30,.7);animation:hIn .8s ease-out 1.5s both;opacity:0}
+.uvdead .dm small{display:block;margin-top:16px;font:500 16px 'Roboto Mono',monospace;letter-spacing:.14em;color:var(--dim);text-shadow:none}
+@keyframes deadBg{0%{background:#c4140a}6%{background:#000}12%{background:#8a0f06}20%{background:#000}28%{background:#d11a0a}34%{background:#000}100%{background:#000}}
+@keyframes deadNoise{0%{opacity:1}12%{opacity:.5}28%{opacity:1}40%{opacity:.15}52%{opacity:.4}62%{opacity:0}100%{opacity:0}}
+.con .cmds.ln{width:auto}
 .con .cmd{animation:hIn .6s ease-out both;animation-delay:calc(var(--k,0) * .14s)}
 .con .who{font-weight:500;margin-right:12px;white-space:nowrap}
 .con .sys .who{color:var(--am)}.con .sen{color:var(--dim)}.con .sen .who{color:var(--dim)}
@@ -660,6 +673,7 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
       <div class="uvmsg"><div class="m1" id="uvm"></div><div class="ubar"><i></i></div></div>
       
     </div>
+    <div class="uvdead" id="uvDead"><div class="dm">СВЯЗЬ С СЕКТОРОМ 7 ПОТЕРЯНА<small>ПЕРЕЗАГРУЗКА ТЕРМИНАЛА</small></div></div>
     <div class="uvbar">
       <button class="btn xl pri" id="uvBack"><span class="full">ВЕРНУТЬСЯ В РЕЖИМ ОНЛАЙН</span><span class="short">В РЕЖИМ ОНЛАЙН</span></button>
     </div>
@@ -1167,12 +1181,31 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   var STEP3=[
     {tag:'ЦЕНТР UAC',t:'принято, формируем отряд',c:'ctr',d:900}
   ];
-  function conClear(){conId++;conTimers.forEach(clearTimeout);conTimers=[];conEl.innerHTML='';dist=60;}
-  function conAdd(l){
-    var d=document.createElement('div');d.className='ln '+(l.c||'sys');
+  function conClear(){conId++;conTimers.forEach(clearTimeout);conTimers=[];conEl.innerHTML='';dist=60;dead=false;uv.classList.remove('dead');}
+  var dead=false;
+  var PRE={ctr:950,unk:1100,err:380,sen:450,sys:520};
+  function conAdd(l,cb){
+    var id=conId,d=document.createElement('div');d.className='ln '+(l.c||'sys');
     if(l.tag){var b=document.createElement('b');b.className='who';b.textContent='['+l.tag+']';d.appendChild(b);}
-    d.appendChild(document.createTextNode(l.t));var dur=Math.min(.95,.2+(l.t.length+(l.tag?l.tag.length+3:0))*.014);d.style.setProperty('--d',dur+'s');d._dur=dur;conEl.appendChild(d);
+    conEl.appendChild(d);
     while(conEl.children.length>44)conEl.removeChild(conEl.firstChild);
+    if(l.c==='you'||reduce.matches){d.appendChild(document.createTextNode(l.t));if(cb)cb();return d;}
+    var ind=document.createElement('span');ind.className='ind';ind.innerHTML='печатает<i>.</i><i>.</i><i>.</i>';
+    d.classList.add('typing');d.appendChild(ind);
+    var pre=l.pre!=null?l.pre:(PRE[l.c]||500);
+    conTimers.push(setTimeout(function(){
+      if(id!==conId)return;
+      d.removeChild(ind);
+      var t1=document.createElement('span'),t2=document.createElement('span');t2.className='t2';t2.textContent=l.t;
+      d.appendChild(t1);d.appendChild(t2);
+      var i=0,step=l.c==='ctr'?34:26;
+      (function type(){
+        if(id!==conId)return;
+        i++;t1.textContent=l.t.slice(0,i);t2.textContent=l.t.slice(i);
+        if(i<l.t.length){var ch=l.t.charAt(i-1);conTimers.push(setTimeout(type,step+(ch===','||ch==='.'||ch===':'?140:0)));}
+        else{d.classList.remove('typing');if(cb)cb();}
+      })();
+    },pre));
     return d;
   }
   function conPlay(lines,gap,done){
@@ -1180,9 +1213,22 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
     (function next(){
       if(id!==conId)return;
       if(i>=lines.length){if(done)done();return;}
-      var l=lines[i++],el=conAdd(l);
-      conTimers.push(setTimeout(next,el._dur*1000+(l.d||Math.min(gap,260))));
+      var l=lines[i++];
+      conAdd(l,function(){conTimers.push(setTimeout(next,l.d||Math.min(gap,260)));});
     })();
+  }
+  function uvDeath(){
+    dead=true;
+    conPlay([
+      {tag:'ДАТЧИК 12',t:'дистанция 0 м, контакт с объектом',c:'err'},
+      {tag:'ОПЕРАТОР',t:'оно уже внутри, я не успеваю',c:'unk',d:700},
+      {tag:'СИСТЕМА',t:'сигнал оператора потерян',c:'err',d:900}
+    ],500,function(){
+      uv.classList.add('dead');
+      conTimers.push(setTimeout(function(){
+        transition(function(){uvClose();term.off=false;term.flatP=0;term.out=[];term.text='';tin.value='';renderTerm();boot();});
+      },4000));
+    });
   }
   function conMenu(items,wrong,onOk){
     var id=conId,n=0,box=document.createElement('div');box.className='cmds ln';
@@ -1194,8 +1240,9 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
         conAdd({c:'you',t:'> '+it.t});
         if(it.ok){box.classList.add('used');conEl.appendChild(box);onOk();}
         else{
-          var w=wrong[n%wrong.length];n++;dist=Math.max(6,dist-9);
-          conPlay([w,{tag:'ДАТЧИК 12',t:'объект приближается, дистанция '+dist+' м',c:'sen'}],420,function(){conEl.appendChild(box);});
+          var w=wrong[n%wrong.length];n++;dist=Math.max(0,dist-9);
+          var sl=dist===0?{tag:'ДАТЧИК 12',t:'объект у входа, дистанция 0 м',c:'err'}:{tag:'ДАТЧИК 12',t:(dist<=18?'опасно, ':'')+'объект приближается, дистанция '+dist+' м',c:dist<=18?'err':'sen'};
+          conPlay([w,sl],420,function(){if(dist===0)uvDeath();else conEl.appendChild(box);});
         }
       };
       box.appendChild(b);
@@ -1232,7 +1279,7 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   }
   function uvClose(){
     clearTimeout(uvWait);conClear();
-    uv.classList.remove('on','open');document.body.classList.remove('vid');
+    uv.classList.remove('on','open','dead');document.body.classList.remove('vid');
   }
   function powerOn(){
     if(!term.off||busy)return;
