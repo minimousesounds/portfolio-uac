@@ -541,6 +541,16 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
 }
 @media (max-width:900px){.sl .sh{width:100%;min-width:0}.sl .tag{white-space:normal;flex:0 1 auto;max-width:100%;box-sizing:border-box;font-size:13px;letter-spacing:.05em;padding:8px 12px;line-height:1.3}}
 @media (prefers-reduced-motion:reduce){.sl{transition:none}}
+/* телефон: статус не должен быть зажат, кольцо и отступы подстраиваются под высоту */
+@media (max-width:900px){
+  .ring{width:clamp(104px,16vh,150px);height:clamp(104px,16vh,150px)}
+  .ring .rt{font-size:clamp(24px,3.9vh,30px)}
+  .stats{margin-top:clamp(8px,1.6vh,14px)}.stat{padding:clamp(8px,1.4vh,12px) 10px}.stat b{font-size:clamp(28px,4.7vh,36px)}
+  .log{margin:clamp(8px,1.6vh,14px) 14px 22px;line-height:1.7}
+  .cout{margin-top:6px;padding-left:18px;font-size:15px}
+  .cout div{margin-top:2px}
+  .panel{padding-bottom:10px;box-sizing:border-box}
+}
 </style>
 </head>
 <body data-sub="home" data-view="home">
