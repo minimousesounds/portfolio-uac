@@ -517,6 +517,20 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   .row,.ldA,.ldB,.ldbar,.pw .gw,.pw,.center{animation:none!important}
   .row,.pw .gw,.center,.ldB{opacity:1!important}.ldA,.ldbar{display:none}
 }
+/* низкие экраны телефона (браузерная панель съедает высоту): главная сжимается, чтобы всё влезало */
+@media (max-width:900px) and (max-height:780px){
+  body[data-sub="home"] .center{justify-content:flex-start}
+  .cam{width:104px;height:78px;margin-bottom:8px}.cl.c{display:none}
+  .center .tag{padding:7px 14px;font-size:12px}
+  .name{font-size:38px;margin-top:10px}.lead{font-size:14px;line-height:1.35;margin-top:10px}
+  .btns{gap:8px;margin-top:14px}.btns .btn{height:46px;padding:0 10px;font-size:16px}
+  .stage{gap:8px}
+}
+@media (max-width:900px) and (max-height:690px){
+  .cam{width:88px;height:66px;margin-bottom:6px}.cl{font-size:7px}
+  .name{font-size:34px;margin-top:8px}.lead{font-size:13px;margin-top:8px}
+  .btns{margin-top:10px}.btns .btn{height:42px;font-size:15px}
+}
 </style>
 </head>
 <body data-sub="home" data-view="home">
