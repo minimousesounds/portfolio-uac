@@ -176,6 +176,10 @@ body.off .log .cmdrow{animation:hIn .8s ease-out 3.5s both}
 .cout div{width:fit-content;max-width:100%;animation:typeIn .45s steps(18,end) both}
 .cout div:nth-child(2){animation-delay:.6s}
 @keyframes hintPulse{0%,100%{box-shadow:0 0 12px rgba(255,170,110,.45)}50%{box-shadow:0 0 22px rgba(255,170,110,.9)}}
+.pwr{margin-top:22px}
+.pbtn{display:inline-block;padding:11px 20px;border:2px solid var(--or);background:rgba(255,90,20,.14);font:700 16px 'Tektur',sans-serif;letter-spacing:.08em;color:var(--cream);cursor:pointer;transition:background .15s,color .15s;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.pbtn:hover,.pbtn.hot{background:var(--or);color:#1a0d06}
+body.off .log .pwr{width:auto;animation:hIn .8s ease-out 4.4s both}
 .cmdrow{display:flex;align-items:baseline;min-width:0;white-space:nowrap;cursor:text}
 .cmdrow em{margin-right:8px}
 .cmdrow .cl{flex:none;margin-right:8px}
@@ -489,7 +493,7 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
 @media (prefers-reduced-motion:reduce){
   .pw.onready .ring .rt,.uv .uvmsg,.uv .uvmsg .m1,.uv #uvBack{animation:none!important}  .stw .sA{display:none}.stw .sB{opacity:1!important;animation:none!important}
   .r1,.r2,.glint i,.crt i,.led,.caret{animation:none!important;transition:none!important}
-  .center.boot>.tag,.center.boot>.name,.center.boot>.lead,.center.boot .btns .btn,.contact.boot,.stage.tvout,.stage.tvin,.cslides.fl,.stat,.ring .rs,.ring .rt,.stw,.prog .ph,.segs span,.log div,body.off .offbanner,body.off .w .off-only,body.off .log .off-only,body.off .log .hint b,.cout div,.con .ln,.con .cmd{animation:none!important}
+  .center.boot>.tag,.center.boot>.name,.center.boot>.lead,.center.boot .btns .btn,.contact.boot,.stage.tvout,.stage.tvin,.cslides.fl,.stat,.ring .rs,.ring .rt,.stw,.prog .ph,.segs span,.log div,body.off .offbanner,body.off .w .off-only,body.off .log .off-only,body.off .log .pwr,body.off .log .hint b,.cout div,.con .ln,.con .cmd{animation:none!important}
   .row,.ldA,.ldB,.ldbar,.pw .gw,.pw,.center{animation:none!important}
   .row,.pw .gw,.center,.ldB{opacity:1!important}.ldA,.ldbar{display:none}
 }
@@ -641,6 +645,7 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
     <div class="off-only hint"><em>&gt;</em> awaiting the <b>activation of UAC protocol</b></div>
     <div class="cmdrow" data-go="term" style="--i:3"><em>&gt;</em><span class="cl">ожидание запроса:</span><span class="tc"></span><span class="caret"></span></div>
     <div class="cout"></div>
+    <div class="off-only pwr"><span class="pbtn" data-go="power">ВКЛЮЧИТЬ ТЕРМИНАЛ</span></div>
   </div>
 </div></div></template>
 
@@ -811,6 +816,7 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
       else if(g==='tg'&&!a)window.open('https://t.me/astorath_the_grim','_blank','noopener');
       else if(g==='on')shutdown();
       else if(g==='term')tin.focus();
+      else if(g==='power')powerOn();
       return;
     }
     var i=hitRow(e);if(i>=0)openCase(i);
@@ -1002,6 +1008,8 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
     if(!c)return;
     if(c==='help'){
       say(term.off?[{t:'терминал выключен',c:'inf'},{t:'протокол ожидает активации',c:'inf'}]:[{t:'сначала выключите терминал:',c:'inf'},{t:'нажмите ON рядом с «ГОТОВО»',c:'inf'}]);
+    }else if(term.off&&(c==='on'||c==='power on'||c==='включить')){
+      tin.blur();powerOn();
     }else if(c==='activate uac protocol'||c==='activation of uac protocol'){
       if(!term.off)say([{t:'ошибка: терминал не выключен',c:'err'},{t:'введите help',c:'inf'}]);
       else{say([{t:'протокол принят',c:'ok'}]);tin.blur();activateUAC();}
@@ -1150,6 +1158,10 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   function uvClose(){
     clearTimeout(uvWait);conClear();
     uv.classList.remove('on','open');document.body.classList.remove('vid');
+  }
+  function powerOn(){
+    if(!term.off||busy)return;
+    transition(function(){term.off=false;term.flatP=0;term.out=[];term.text='';tin.value='';renderTerm();boot();});
   }
   document.getElementById('uvBack').onclick=function(){
     transition(function(){uvClose();term.off=false;term.flatP=0;term.out=[];term.text='';tin.value='';renderTerm();boot();});
