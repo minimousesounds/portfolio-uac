@@ -1072,11 +1072,11 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
     var c=raw.trim().toLowerCase().replace(/\s+/g,' ');
     if(!c)return;
     if(c==='help'){
-      say(term.off?[{t:'терминал выключен',c:'inf'},{t:'протокол ожидает активации',c:'inf'}]:[{t:'сначала выключите терминал:',c:'inf'},{t:'нажмите ON рядом с «ГОТОВО»',c:'inf'}]);
+      say(term.off?[{t:'терминал выключен',c:'inf'},{t:'протокол ожидает активации',c:'inf'}]:[{t:'нет доступа: терминал в сети',c:'inf'},{t:'системные протоколы заблокированы',c:'inf'}]);
     }else if(term.off&&(c==='on'||c==='power on'||c==='включить')){
       tin.blur();powerOn();
     }else if(c==='activate uac protocol'||c==='activation of uac protocol'){
-      if(!term.off)say([{t:'ошибка: терминал не выключен',c:'err'},{t:'введите help',c:'inf'}]);
+      if(!term.off)say([{t:'ошибка: доступ запрещён',c:'err'},{t:'пока терминал в сети, протокол заблокирован',c:'inf'}]);
       else{say([{t:'протокол принят',c:'ok'}]);tin.blur();activateUAC();}
     }else say([{t:'ошибка: запрос не распознан',c:'err'},{t:'введите help',c:'inf'}]);
   }
