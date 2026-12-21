@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
 <meta name="robots" content="noindex">
 <title>Тимур Шафигуллин, портфолио</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -204,6 +204,8 @@ body.leaving .top,body.leaving .contact,body.leaving .stats,body.leaving .ringro
 @keyframes fadeOutQ{0%{opacity:1}40%{opacity:.7}100%{opacity:0}}
 @keyframes centerOut{0%{opacity:1;transform:none}100%{opacity:0;transform:scale(.94)}}
 #termIn{position:fixed;left:-300px;top:0;width:200px;height:30px;opacity:0;font-size:16px;border:0;padding:0}
+body.kbd #termIn{left:0;right:0;top:auto;bottom:var(--kb,0px);width:auto;height:58px;opacity:1;z-index:60;padding:0 16px;background:#120a06;color:var(--cream);border:0;border-top:2px solid var(--or);border-radius:0;-webkit-appearance:none;appearance:none;font:500 17px 'Roboto Mono',monospace;letter-spacing:.04em;caret-color:var(--or);outline:0;box-shadow:0 -10px 26px rgba(0,0,0,.65)}
+body.kbd #termIn::placeholder{color:var(--dim)}
 
 /* видео UAC */
 .uv{position:absolute;inset:var(--oy,0px) 0;z-index:3;display:none}
@@ -684,7 +686,7 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   </div>
 </div></div></template>
 
-<input id="termIn" type="text" maxlength="26" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" aria-label="Запрос терминалу">
+<input id="termIn" type="text" maxlength="26" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="> введите запрос" aria-label="Запрос терминалу">
 <nav class="mnav" id="mnav">
   <button data-s="home" class="on">ГЛАВНАЯ</button>
   <button data-s="journal">ЖУРНАЛ</button>
@@ -1034,9 +1036,15 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
     pw.R.querySelectorAll('.tc').forEach(function(e){e.textContent=term.text;});
   });
   tin.addEventListener('keydown',function(e){
-    if(e.key==='Enter'){e.preventDefault();runCmd(tin.value);}
+    if(e.key==='Enter'){e.preventDefault();runCmd(tin.value);if(mob.matches)tin.blur();}
     else if(e.key==='Escape'){tin.blur();}
   });
+  /* телефон: поле ввода встаёт над клавиатурой, чтобы было видно, что печатаешь */
+  var vv=window.visualViewport;
+  function kbSet(){var kb=vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0;document.documentElement.style.setProperty('--kb',kb+'px');}
+  tin.addEventListener('focus',function(){if(!mob.matches)return;document.body.classList.add('kbd');kbSet();setTimeout(kbSet,250);setTimeout(kbSet,600);});
+  tin.addEventListener('blur',function(){document.body.classList.remove('kbd');});
+  if(vv){vv.addEventListener('resize',function(){kbSet();window.scrollTo(0,0);});vv.addEventListener('scroll',function(){kbSet();window.scrollTo(0,0);});}
   function say(arr){term.out=arr;term.text='';tin.value='';renderTerm();}
   function runCmd(raw){
     var c=raw.trim().toLowerCase().replace(/\s+/g,' ');
