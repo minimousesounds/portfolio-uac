@@ -23,7 +23,7 @@ window.EN_UI={
 'Активно работаю с искусственным интеллектом с самого его появления.':'I have been working with AI actively since it first appeared.',
 'Просмотр доски':'Board viewer','ДОСКА КЕЙСА':'CASE BOARD','Уменьшить':'Zoom out','Увеличить':'Zoom in',
 'ВПИСАТЬ':'FIT','ЗАКРЫТЬ ✕':'CLOSE ✕',
-'КОЛЕСО — МАСШТАБ // ТЯНИТЕ — СДВИГ // ДВОЙНОЙ КЛИК — 1:1 // ESC — ЗАКРЫТЬ':'WHEEL: ZOOM // DRAG: MOVE // DOUBLE CLICK: 1:1 // ESC: CLOSE',
+'СТРЕЛКИ — ЭКРАНЫ // КОЛЕСО — МАСШТАБ // ТЯНИТЕ — СДВИГ // ДВОЙНОЙ КЛИК — 1:1 // ESC — ЗАКРЫТЬ':'ARROWS: SCREENS // WHEEL: ZOOM // DRAG: MOVE // DOUBLE CLICK: 1:1 // ESC: CLOSE',
 'Передача UAC':'UAC transmission','ПЕРЕДАЧА UAC':'UAC TRANSMISSION','ПРОТОКОЛ АКТИВИРОВАН':'PROTOCOL ACTIVATED',
 'СВЯЗЬ С СЕКТОРОМ 7 ПОТЕРЯНА':'CONNECTION TO SECTOR 7 LOST','ПЕРЕЗАГРУЗКА ТЕРМИНАЛА':'REBOOTING TERMINAL',
 'ВЕРНУТЬСЯ В РЕЖИМ ОНЛАЙН':'RETURN TO ONLINE MODE','В РЕЖИМ ОНЛАЙН':'BACK ONLINE',
@@ -82,3 +82,5 @@ Object.assign(window.EN_UI,{
 'Пользуюсь ИИ с самого его появления. Этот сайт тоже пример: идея и сценарии мои, код писал ИИ.':'I have used AI since it first appeared. This site is an example: the idea and the scenarios are mine, AI wrote the code.'
 });
 Object.assign(window.EN_UI,{'Проектирую интерфейсы для продуктов, где много данных и сложная логика.':'I design interfaces for products with a lot of data and complex logic.','Здесь шесть кейсов: от трекера задач до пульта оператора насосной станции.':'Six cases here, from a task tracker to an operator panel for a pumping station.'});
+
+Object.assign(window.EN_UI,{'МАКЕТЫ':'SCREENS','Просмотр макетов':'Screen viewer','Предыдущий экран':'Previous screen','Следующий экран':'Next screen'});
