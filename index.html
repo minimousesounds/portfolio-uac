@@ -247,14 +247,18 @@ body.kbd #termIn::placeholder{color:var(--dim)}
 .ubar i{position:absolute;inset:0;background:var(--or);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px var(--or)}
 .uv[data-st=wait] .ubar i{animation:ubar 2.8s linear forwards}
 .uv[data-st=done] .ubar{display:none}
-.uv[data-st=wait] .uvmsg .m1{animation:hIn .7s ease-out both}
+.uv[data-st=wait] .uvmsg{animation:msgIn .9s ease both}
+.uv[data-st=wait] .uvmsg .m1{animation:msgUp .7s ease-out .35s both}
+.uv[data-st=wait] .ubar{animation:msgIn .7s ease .6s both}
+@keyframes msgIn{from{opacity:0}to{opacity:1}}
+@keyframes msgUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 .uv[data-st=wait] .uvmsg .m1::after{content:"";display:inline-block;width:.5em;height:.8em;margin-left:.2em;background:var(--or);vertical-align:-.05em;animation:blink .8s steps(1) infinite}
 .uv[data-st=done] .uvmsg{animation:doneFlash 1.1s ease-out both}
 .uv[data-st=done] .uvmsg .m1{animation:doneIn .9s cubic-bezier(.2,.8,.2,1) both}
 .uv[data-st=done] #uvBack{animation:hIn .7s ease-out .3s both}
 .uv[data-st=done] #uvBack{animation-delay:.9s}
-@keyframes doneFlash{0%{background:rgba(255,110,40,.55)}40%{background:rgba(255,110,40,.2)}100%{background:rgba(10,6,4,.86)}}
-@keyframes doneIn{0%{opacity:0;transform:scale(1.18);letter-spacing:.25em}35%{opacity:.9}55%{opacity:.7}100%{opacity:1;transform:none;letter-spacing:.05em}}
+@keyframes doneFlash{0%{background:rgba(10,6,4,.86)}30%{background:rgba(255,110,40,.22)}100%{background:rgba(10,6,4,.86)}}
+@keyframes doneIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
 @keyframes ubar{to{transform:scaleX(1)}}
 .uv.open .uv.open .uvbar{position:absolute;left:var(--mx);right:var(--mx);bottom:120px;height:76px;display:flex;justify-content:center;align-items:center;gap:16px}
 .uvbar .btn{display:none}
@@ -500,7 +504,7 @@ body.nocrt .crt{display:none}
   .con{font-size:14px;padding:14px;gap:6px}.con .cmds{gap:8px 16px}
   .uvbar{min-height:0}
   .uvbar{height:auto;flex-direction:column;width:100%}.uvbar .btn.xl{width:100%;height:60px}
-  .uvmsg .m1{font-size:18px}.uv[data-st=done] .uvmsg .m1{font-size:26px}
+  .uvmsg .m1{font-size:24px}.uv[data-st=done] .uvmsg .m1{font-size:26px}
   .uv{background:#0f0b09;z-index:5}
   .btn.xl .full{display:none}.btn.xl .short{display:inline}
   .cslides{touch-action:pan-y}
@@ -1274,7 +1278,7 @@ body.kbd #termIn{padding-right:64px}
     {tag:'ЦЕНТР UAC',t:'нет полномочий для этого действия',c:'ctr'}
   ];
   var STEP3=[
-    {tag:'ЦЕНТР UAC',t:'принято, формируем отряд',c:'ctr',d:900}
+    {tag:'ЦЕНТР UAC',t:'принято, формируем отряд',c:'ctr',d:1600}
   ];
   function conClear(){conId++;conTimers.forEach(clearTimeout);conTimers=[];conEl.innerHTML='';dist=60;dead=false;uv.classList.remove('dead');}
   var dead=false;
