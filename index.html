@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
 <meta name="robots" content="noindex">
-<meta name="description" content="Портфолио дизайнера интерфейсов: шесть кейсов, от трекера задач до пульта оператора насосной станции.">
+<meta name="description" content="Портфолио продуктового дизайнера: шесть кейсов, от трекера задач до пульта оператора насосной станции.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Тимур Шафигуллин, портфолио">
-<meta property="og:description" content="Дизайнер интерфейсов. Шесть кейсов: от трекера задач до пульта оператора насосной станции.">
+<meta property="og:description" content="Продуктовый дизайнер, удалённо. Шесть кейсов: от трекера задач до пульта оператора насосной станции.">
 <meta property="og:url" content="https://minimousesounds.github.io/portfolio-uac/">
 <meta property="og:image" content="https://minimousesounds.github.io/portfolio-uac/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -161,7 +161,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes segIn{0%{opacity:.08;box-shadow:none}60%{opacity:.8}100%{opacity:1}}
 
 /* центр главной */
-.center{position:absolute;left:calc(50% - 320px);top:240px;width:640px;height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3;opacity:0}
+.center{position:absolute;left:calc(50% - 320px);top:210px;width:640px;height:720px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:3;opacity:0}
 .center.boot{animation:bootC .1s linear both}
 @keyframes bootC{0%{opacity:0}100%{opacity:1}}
 
@@ -256,11 +256,12 @@ body.kbd #termIn::placeholder{color:var(--dim)}
 .center.boot .btns .btn:nth-child(1){animation-delay:1.5s}
 .center.boot .btns .btn:nth-child(2){animation-delay:1.7s}
 .center.boot .btns .btn:nth-child(3){animation-delay:1.9s}
+.center.boot .btns .btn:nth-child(4){animation-delay:2.05s}
 .contact.boot{animation-delay:2.2s}
 @keyframes typeIn{0%{opacity:0;clip-path:inset(-10px 100% -10px -4px)}6%{opacity:1}100%{opacity:1;clip-path:inset(-10px -12px -10px -4px)}}
 @keyframes hIn{0%{opacity:0}35%{opacity:.85}52%{opacity:.65}75%{opacity:1}100%{opacity:1}}
 .tag{display:inline-block;padding:10px 20px;border:2px solid var(--or);background:rgba(255,90,20,.12);font:500 16px 'Roboto Mono',monospace;letter-spacing:.14em;color:var(--or)}
-.cam{position:relative;width:168px;height:126px;margin-bottom:12px;border:2px solid var(--or);background:#0b0705;box-shadow:0 0 26px rgba(255,90,20,.35);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
+.cam{position:relative;flex:none;width:168px;height:126px;margin-bottom:12px;border:2px solid var(--or);background:#0b0705;box-shadow:0 0 26px rgba(255,90,20,.35);clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .camv{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 70% 80% at 50% 45%,#3a1c0d 0%,#140a05 75%);animation:camJit 7s steps(1) infinite}
 .sil{position:absolute;inset:0;width:100%;height:100%;filter:blur(.4px) brightness(1.05);animation:camBreath 5s ease-in-out infinite}
 .camimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(.8)}
@@ -294,6 +295,8 @@ body.kbd #termIn::placeholder{color:var(--dim)}
 .btn .short{display:none}
 .contact{position:absolute;left:var(--mx);bottom:78px;font:500 20px 'Roboto Mono',monospace;letter-spacing:.1em;color:var(--dim);z-index:3}
 .contact b{color:var(--am);font-weight:500;margin-right:14px}
+.contact a.mail{margin-left:22px}
+.lead .where{display:block;margin-top:10px;font-weight:500;color:var(--am)}
 
 /* КЕЙСЫ */
 .ctabs{position:absolute;left:var(--mx);right:var(--mx);top:150px;display:flex;gap:12px;z-index:2}
@@ -327,12 +330,16 @@ body.kbd #termIn::placeholder{color:var(--dim)}
 .cc p{font:400 25px/1.45 'Roboto',sans-serif;color:var(--cream)}
 .sl .tag{white-space:nowrap;flex:none}
 .cc.hl::before{background:rgba(255,90,20,.14)}
-.sl.vis{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-.sl.vis figure{position:relative;height:100%;aspect-ratio:16/9;max-width:100%;border:2px solid var(--or);box-shadow:0 0 30px rgba(255,90,20,.28);cursor:zoom-in}
-.sl.vis img{display:block;width:100%;height:100%;object-fit:cover}
-.sl.vis .cap{position:absolute;left:0;top:0;padding:8px 16px;background:var(--or);color:#1a0d06;font:700 15px 'Roboto Mono',monospace;letter-spacing:.14em}
-.sl.vis .zbtn{position:absolute;right:16px;bottom:16px;padding:12px 20px;background:rgba(10,6,4,.88);border:2px solid var(--or);color:var(--cream);font:700 17px 'Tektur',sans-serif;letter-spacing:.08em;transition:background .2s}
-.sl.vis figure:hover .zbtn{background:var(--or);color:#1a0d06}
+.sl.case{gap:18px}
+.sl.case .body{flex:1;min-height:0;display:flex;align-items:flex-start;gap:20px}
+.sl figure{position:relative;flex:none;width:53%;aspect-ratio:16/9;border:2px solid var(--or);box-shadow:0 0 30px rgba(255,90,20,.28);cursor:zoom-in}
+.sl figure img{display:block;width:100%;height:100%;object-fit:cover}
+.sl .side{flex:1;min-width:0;display:flex;flex-direction:column;gap:14px}
+.sl.case .cc{flex:none;padding:18px 24px}.sl.case .cc p{font-size:22px;line-height:1.42}
+.sl.case .cc p.next{margin-top:10px;padding-top:10px;border-top:2px solid var(--line);color:var(--dim);font-size:19px}
+.sl .cap{position:absolute;left:0;top:0;padding:8px 16px;background:var(--or);color:#1a0d06;font:700 15px 'Roboto Mono',monospace;letter-spacing:.14em}
+.sl .zbtn{position:absolute;right:16px;bottom:16px;padding:12px 20px;background:rgba(10,6,4,.88);border:2px solid var(--or);color:var(--cream);font:700 17px 'Tektur',sans-serif;letter-spacing:.08em;transition:background .2s}
+.sl figure:hover .zbtn{background:var(--or);color:#1a0d06}
 .cbar{position:absolute;left:var(--mx);right:var(--mx);bottom:120px;height:76px;display:flex;justify-content:space-between;align-items:center;z-index:2}
 .cmid{display:flex;align-items:center;gap:22px}
 .pager{min-width:260px;text-align:center;font:500 18px 'Roboto Mono',monospace;letter-spacing:.12em;color:var(--am)}
@@ -454,13 +461,18 @@ body.nocrt .crt{display:none}
   .grid{grid-template-columns:1fr;grid-template-rows:none;gap:12px;align-content:start}
   .cc{padding:14px 16px;overflow:visible}.cc p{font-size:clamp(13px,2vh,17px);line-height:1.4}.cc small{font-size:11px;margin-bottom:5px}
   .grid{gap:10px}
-  .sl.vis figure{height:auto;width:100%}
+  .sl.case .body{flex-direction:column;align-items:stretch;gap:10px}
+  .sl figure{width:100%;flex:0 1 auto;min-height:70px}
+  .sl .side{flex:none;gap:10px}
+  .sl.case.b figure{display:none}
+  .sl.case .cc{padding:12px 14px}.sl.case .cc p{font-size:clamp(13px,2vh,17px);line-height:1.4}
+  .sl.case .cc p.next{margin-top:8px;padding-top:8px;font-size:clamp(12px,1.8vh,15px)}
   .cbar{position:static;height:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .cmid{order:-1;grid-column:1/-1;justify-content:space-between;gap:10px}
   .pager{min-width:0;flex:1;font-size:13px}.pager b{font-size:17px}
   .btn.xl{height:60px;padding:0 10px;font-size:17px}.btn.sq{height:60px;width:70px}
   .center.boot>.tag{animation-delay:.1s}.center.boot>.name{animation-delay:.3s}.center.boot>.lead{animation-delay:.6s}
-  .center.boot .btns .btn:nth-child(1){animation-delay:.85s}.center.boot .btns .btn:nth-child(2){animation-delay:1s}.center.boot .btns .btn:nth-child(3){animation-delay:1.15s}
+  .center.boot .btns .btn:nth-child(1){animation-delay:.85s}.center.boot .btns .btn:nth-child(2){animation-delay:1s}.center.boot .btns .btn:nth-child(3){animation-delay:1.15s}.center.boot .btns .btn:nth-child(4){animation-delay:1.25s}
   .contact.boot{animation-delay:1.35s}
   .cmdrow{flex-wrap:wrap;padding:8px 0}.cmdrow .cl{flex:1 0 calc(100% - 28px);margin-right:0}.cmdrow .tc{margin-left:24px}
   .offbanner{font-size:24px;margin:34px 14px 14px}
@@ -474,8 +486,8 @@ body.nocrt .crt{display:none}
   .uv{background:#0f0b09;z-index:5}
   .btn.xl .full{display:none}.btn.xl .short{display:inline}
   .cslides{touch-action:pan-y}
-  .sl.vis figure .zbtn{right:8px;bottom:8px;padding:8px 12px;font-size:13px}
-  .sl.vis .cap{padding:5px 9px;font-size:11px}
+  .sl figure .zbtn{right:8px;bottom:8px;padding:8px 12px;font-size:13px}
+  .sl .cap{padding:5px 9px;font-size:11px}
   .zoom{z-index:5;background:#0f0b09}
   .zh2{left:14px;right:14px;top:14px;gap:10px}.zh2 h2{font-size:18px}
   .zf{left:14px;right:14px;top:62px;bottom:146px}
@@ -568,7 +580,6 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   .sl .grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px}
   .sl .cc{padding:6px 9px}.sl .cc p{font-size:clamp(11px,4.2vh,15px);line-height:1.32}
   .cases .cbar>.btn{width:100%}.sl .cc small{font-size:9px;margin-bottom:3px}
-  .sl.vis figure{height:100%;width:auto;max-width:100%}
 
   .about{gap:6px}.ah h2{font-size:17px}.ah .tag{font-size:10px;padding:3px 8px}
   .about .ab{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;overflow:hidden}
@@ -611,8 +622,14 @@ body.kbd #termIn{padding-right:64px}
   .pw.right .offbanner{justify-self:start;text-align:left}
   .pw.right .log{align-self:start;margin-top:8px}
   .cases .pager{text-align:left}
-  .sl.vis{align-items:flex-start;justify-content:flex-start}
-  .sl.vis figure{margin:0}
+  .sl.case .body{flex-direction:row;gap:8px}
+  .sl figure{width:42%;flex:none;min-height:0}
+  .sl .side{flex:1;gap:5px;max-height:100%}
+  .sl.case.b figure{display:none}
+  .sl.case.b .side{flex-direction:row;align-items:flex-start;gap:6px}
+  .sl.case.b .side>.cc:first-child{flex:1.4 1 0}.sl.case.b .side>.cc:last-child{flex:1 1 0}
+  .sl.case .cc{padding:6px 9px}.sl.case .cc p{font-size:clamp(11px,4.2vh,15px);line-height:1.32}
+  .sl.case .cc p.next{margin-top:4px;padding-top:4px;font-size:clamp(10px,3.6vh,13px)}
   .about .cbar{display:flex;justify-content:flex-start;gap:8px}
   .about .cbar .btn.xl{flex:0 0 auto;width:auto;min-width:150px;padding:0 22px}
   .about .ab .cc{justify-content:flex-start}
@@ -621,6 +638,7 @@ body.kbd #termIn{padding-right:64px}
   .uvbar{align-items:flex-start;justify-content:flex-start}
   .uvbar .btn.xl{width:auto;padding:0 22px}
 }
+@media (max-width:900px), (orientation:landscape) and (max-height:520px) and (max-width:1100px){.contact a.mail{display:block;width:max-content;margin:5px 0 0}.lead .where{margin-top:5px}.lead .lt2{display:none}}
 /* пасхалка: план сектора */
 .game{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:18px 24px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px)}
 .gbar{display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 18px 'Roboto Mono',monospace;letter-spacing:.1em;color:var(--am)}
@@ -732,7 +750,7 @@ body.kbd #termIn{padding-right:64px}
   body:not(.off):not(.kbd) .pw.right .stats{display:grid}
 }
 @media (max-width:900px) and (max-height:699px) and (orientation:portrait){
-  .center .lead{display:none}
+  .center .lead .lt{display:none}
   .center .cam{height:64px}
   .center .name{font-size:21px}
   .pw.left .row small{display:none}
@@ -750,6 +768,7 @@ body.kbd #termIn{padding-right:64px}
   .center .btns .btn{height:40px;font-size:12px}
   .center .btns .btn.pri{flex:1 0 100%}
   body:not(.off):not(.kbd) .stage[data-view="home"] .home .contact{grid-column:2;grid-row:3;font-size:9.5px;letter-spacing:.02em;white-space:nowrap}
+  .center .lead .where{margin-top:3px}
   body:not(.off):not(.kbd) .stage[data-view="home"] .home .pw.right{grid-column:3;grid-row:2 / 4;height:100%}
   .pw.left .ptab{margin:5px 6px 0;font-size:12px;padding:3px 8px}
   .pw.left .rows{margin:0 2px}
@@ -770,6 +789,11 @@ body.kbd #termIn{padding-right:64px}
   .pw.left .ptab .w{display:none}
   body:not(.off):not(.kbd) .pw.right .log{font-size:10px}
 }
+@media (max-width:900px) and (orientation:portrait){.lead .where{display:inline;margin-left:6px}.lead .lt:not(.lt2){display:inline}}
+@media (max-width:900px) and (max-height:699px) and (orientation:portrait){.lead .lt:not(.lt2){display:none}.lead .where{margin-left:0}}
+@media (max-width:400px) and (orientation:portrait){.center .btns{gap:5px}.center .btns .btn{--c:9px;padding:0 5px;font-size:11.5px;letter-spacing:0}}
+@media (max-width:900px) and (orientation:portrait){.about .cbar{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.about .cbar .btn.xl{padding:0 4px;font-size:15px;width:auto}}
+@media (max-width:400px) and (orientation:portrait){.about{gap:8px}.about .ab{gap:7px}.about .ab .cc{padding:8px 12px}.about .ab .col{gap:7px}.about .xp{gap:5px}.about .xp i{width:80px;font-size:10px}.about .xp b{font-size:13px}.about .chips{gap:4px}.about .chips span{padding:3px 7px;font-size:11px}.about .ab .cc.ai p{font-size:14px;line-height:1.35}}
 </style>
 </head>
 <body data-view="home">
@@ -808,12 +832,12 @@ body.kbd #termIn{padding-right:64px}
         <span class="cml c">ОПЕРАТОР</span>
         <span class="cml d" id="camT">00:00:00</span>
       </div>
-      <span class="tag">ДИЗАЙНЕР ИНТЕРФЕЙСОВ</span>
+      <span class="tag">ПРОДУКТОВЫЙ ДИЗАЙНЕР</span>
       <h1 class="name">ТИМУР<br>ШАФИГУЛЛИН</h1>
-      <p class="lead">Проектирую интерфейсы для продуктов, где много данных и сложная логика. Здесь шесть кейсов: от трекера задач до пульта оператора насосной станции.</p>
-      <div class="btns"><button class="btn pri" id="bStart"><span>СМОТРЕТЬ КЕЙСЫ</span></button><button class="btn" id="bAbout"><span>ОБО МНЕ</span></button><a class="btn" id="bTg" href="https://t.me/astorath_the_grim" target="_blank" rel="noopener"><span class="full">СВЯЗАТЬСЯ СО МНОЙ</span><span class="short">СВЯЗЬ</span></a></div>
+      <p class="lead"><span class="lt">Проектирую интерфейсы для продуктов, где много данных и сложная логика.</span> <span class="lt lt2">Здесь шесть кейсов: от трекера задач до пульта оператора насосной станции.</span><b class="where">Удалённо, по всему миру</b></p>
+      <div class="btns"><button class="btn pri" id="bStart"><span>СМОТРЕТЬ КЕЙСЫ</span></button><button class="btn" id="bAbout"><span>ОБО МНЕ</span></button><a class="btn cv" href="assets/Timur-Shafigullin-Resume-RU.pdf" target="_blank" rel="noopener"><span>РЕЗЮМЕ</span></a><a class="btn" id="bTg" href="https://t.me/astorath_the_grim" target="_blank" rel="noopener"><span class="full">СВЯЗАТЬСЯ СО МНОЙ</span><span class="short">СВЯЗЬ</span></a></div>
     </div>
-    <div class="contact"><b>СВЯЗЬ</b><a class="lk" data-go="tg" href="https://t.me/astorath_the_grim" target="_blank" rel="noopener">TELEGRAM @astorath_the_grim</a></div>
+    <div class="contact"><b>СВЯЗЬ</b><a class="lk" data-go="tg" href="https://t.me/astorath_the_grim" target="_blank" rel="noopener">TELEGRAM @astorath_the_grim</a><a class="lk mail" data-go="mail" href="mailto:minimousesounds@gmail.com">minimousesounds@gmail.com</a></div>
   </section>
 
   <section class="cases" id="cases">
@@ -826,7 +850,7 @@ body.kbd #termIn{padding-right:64px}
         <div class="pager" id="pager"></div>
         <button class="btn xl sq" id="bNext" aria-label="Вперёд"><span>›</span></button>
       </div>
-      <a class="btn xl pri" id="bPdf" href="assets/Timur-Shafigullin-Portfolio-RU.pdf" download><span>СКАЧАТЬ PDF</span></a>
+      <a class="btn xl pri cv" href="assets/Timur-Shafigullin-Resume-RU.pdf" target="_blank" rel="noopener"><span>РЕЗЮМЕ</span></a>
     </div>
   </section>
 
@@ -842,13 +866,14 @@ body.kbd #termIn{padding-right:64px}
         </div></div>
       </div>
       <div class="col">
-        <div class="cc intro"><small>ЧЕМ ЗАНИМАЮСЬ</small><p>Шесть лет делаю интерфейсы для веба и мобильных приложений. Работаю в Figma и собираю дизайн-системы.</p></div>
+        <div class="cc intro"><small>ЧЕМ ЗАНИМАЮСЬ</small><p>Шесть лет делаю интерфейсы для веба и мобильных приложений. Работаю в Figma и собираю дизайн-системы. Открыт к удалённой работе по всему миру.</p></div>
         <div class="cc"><small>НАВЫКИ</small><div class="chips"><span>Figma</span><span>Дизайн-системы</span><span>Прототипирование</span><span>Illustrator</span><span>Photoshop</span><span>Agile / Scrum</span><span>Английский B2</span></div></div>
-        <div class="cc hl ai"><small>ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</small><p>Активно работаю с искусственным интеллектом с самого его появления.</p></div>
+        <div class="cc hl ai"><small>ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</small><p>Пользуюсь ИИ с самого его появления. Этот сайт тоже пример: идея и сценарии мои, код писал ИИ.</p></div>
       </div>
     </div>
     <div class="cbar">
       <button class="btn xl" id="bBack2"><span class="full">◀ НАЗАД В МЕНЮ</span><span class="short">◀ МЕНЮ</span></button>
+      <a class="btn xl cv" href="assets/Timur-Shafigullin-Resume-RU.pdf" target="_blank" rel="noopener"><span>РЕЗЮМЕ</span></a>
       <a class="btn xl pri" href="https://t.me/astorath_the_grim" target="_blank" rel="noopener"><span class="full">СВЯЗАТЬСЯ СО МНОЙ</span><span class="short">СВЯЗЬ</span></a>
     </div>
   </section>
@@ -904,11 +929,11 @@ body.kbd #termIn{padding-right:64px}
   <div class="ptab">ЖУРНАЛ КЕЙСОВ <span class="w"><span class="ldA">ЗАГРУЗКА…</span><span class="ldB">06 / 06</span></span></div>
   <div class="ldbar"></div>
   <div class="rows">
-    <div class="row" data-i="0" style="--i:0"><b>01</b><div><h3>Тикет</h3><small>ПРОДУКТ, ТРЕКЕР ЗАДАЧ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
-    <div class="row" data-i="1" style="--i:1"><b>02</b><div><h3>Карта проекта</h3><small>ПРОДУКТ, ТРЕКЕР ЗАДАЧ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
-    <div class="row" data-i="2" style="--i:2"><b>03</b><div><h3>Дизайн-система</h3><small>БИБЛИОТЕКА КОМПОНЕНТОВ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
-    <div class="row" data-i="3" style="--i:3"><b>04</b><div><h3>Соль</h3><small>ЛИЧНЫЙ КОНЦЕПТ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
-    <div class="row" data-i="4" style="--i:4"><b>05</b><div><h3>Пульт оператора</h3><small>ПРОИЗВОДСТВО</small></div><span class="go">ОТКРЫТЬ ›</span></div>
+    <div class="row" data-i="0" style="--i:0"><b>01</b><div><h3>Тикет</h3><small>КАРТОЧКА ЗАДАЧИ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
+    <div class="row" data-i="1" style="--i:1"><b>02</b><div><h3>Карта проекта</h3><small>ЗАДАЧИ ПРОЕКТА НА СХЕМЕ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
+    <div class="row" data-i="2" style="--i:2"><b>03</b><div><h3>Дизайн-система</h3><small>БИБЛИОТЕКА НА 30 ФАЙЛОВ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
+    <div class="row" data-i="3" style="--i:3"><b>04</b><div><h3>Соль</h3><small>ГОТОВКА ГОЛОСОМ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
+    <div class="row" data-i="4" style="--i:4"><b>05</b><div><h3>Пульт оператора</h3><small>НАСОСНАЯ СТАНЦИЯ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
     <div class="row" data-i="5" style="--i:5"><b>06</b><div><h3>Чат-бот</h3><small>ИНВЕСТИЦИОННЫЙ БЛОК</small></div><span class="go">ОТКРЫТЬ ›</span></div>
   </div>
   <div class="pfoot">НАЖМИТЕ НА КЕЙС, ЧТОБЫ ОТКРЫТЬ</div>
@@ -918,9 +943,9 @@ body.kbd #termIn{padding-right:64px}
   <div class="ptab">ПАНЕЛЬ СТАТУСА <span class="w"><span class="on-only">ОНЛАЙН</span><span class="off-only">ОФФЛАЙН</span></span></div>
   <div class="offbanner off-only">ТЕРМИНАЛ ВЫКЛЮЧЕН</div>
   <div class="stats">
-    <div class="stat" style="--i:0"><b>06</b><small>КЕЙСОВ</small></div>
-    <div class="stat" style="--i:1"><b>401</b><small>ПЕРЕМЕННАЯ</small></div>
-    <div class="stat" style="--i:2"><b>2+</b><small>ЛЕТ В ПРОДУКТЕ</small></div>
+    <div class="stat" style="--i:0"><b>6</b><small>ЛЕТ В ДИЗАЙНЕ</small></div>
+    <div class="stat" style="--i:1"><b>2+</b><small>ГОДА В ПРОДУКТЕ</small></div>
+    <div class="stat" style="--i:2"><b>30</b><small>ФАЙЛОВ НА БИБЛИОТЕКЕ</small></div>
   </div>
   <div class="ringrow">
     <div class="ring"><svg viewBox="0 0 120 120">
@@ -934,7 +959,7 @@ body.kbd #termIn{padding-right:64px}
   <div class="log">
     <div class="on-only" style="--i:0"><em>&gt;</em> доступ к <a class="lk" data-go="journal" href="#">журналу</a> кейсов открыт</div>
     <div class="on-only" style="--i:1"><em>&gt;</em> шесть кейсов загружено</div>
-    <div class="on-only" style="--i:2"><em>&gt;</em> связь: <a class="lk" data-go="tg" href="https://t.me/astorath_the_grim" target="_blank" rel="noopener">Telegram</a></div>
+    <div class="on-only" style="--i:2"><em>&gt;</em> связь: <a class="lk" data-go="tg" href="https://t.me/astorath_the_grim" target="_blank" rel="noopener">Telegram</a>, <a class="lk" data-go="mail" href="mailto:minimousesounds@gmail.com">почта</a></div>
     <div class="off-only"><em>&gt;</em> доступ к журналу закрыт</div>
     <div class="off-only"><em>&gt;</em> связь недоступна</div>
     <div class="off-only"><em>&gt;</em> кейсы недоступны: 0 / 6</div>
@@ -1001,7 +1026,7 @@ body.kbd #termIn{padding-right:64px}
     document.title=LANG==='en'?'Timur Shafigullin, portfolio':'Тимур Шафигуллин, портфолио';
     document.querySelectorAll('template').forEach(function(t){trTree(t.content);});
     trTree(document.body);
-    document.getElementById('bPdf').setAttribute('href','assets/Timur-Shafigullin-Portfolio-'+LANG.toUpperCase()+'.pdf');
+    document.querySelectorAll('a.cv').forEach(function(a){a.setAttribute('href','assets/Timur-Shafigullin-Resume-'+LANG.toUpperCase()+'.pdf');});
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===LANG));});
   }
   var SHORT=['Тикет','Карта проекта','Дизайн-система','Соль','Пульт оператора','Чат-бот'];
@@ -1140,6 +1165,7 @@ body.kbd #termIn{padding-right:64px}
       var a=e.target.closest&&e.target.closest('a.lk');
       if(g==='journal'){e.preventDefault();pulseJournal();}
       else if(g==='tg'&&!a)window.open('https://t.me/astorath_the_grim','_blank','noopener');
+      else if(g==='mail'&&!a)location.href='mailto:minimousesounds@gmail.com';
       else if(g==='on')shutdown();
       else if(g==='term')tin.focus();
       else if(g==='power')goHome();
@@ -1177,12 +1203,11 @@ body.kbd #termIn{padding-right:64px}
 
   /* ---------- кейсы ---------- */
   function slideHTML(c,k){
-    var card=function(key,hl){return '<div class="cc'+(hl?' hl':'')+'"><small>'+T(LBL[key])+'</small><p>'+c[key]+'</p></div>';};
+    var card=function(key,hl){var x=key==='res'&&c[key].match(/^(.*?) ((?:Дальше нужно проверить|Осталось проверить|Next I would check|Still to check).*)$/);return '<div class="cc'+(hl?' hl':'')+'"><small>'+T(LBL[key])+'</small><p>'+(x?x[1]+'</p><p class="next">'+x[2]:c[key])+'</p></div>';};
     var head='<div class="sh"><span class="tag">'+c.tag+'</span><h2>'+c.title+'</h2></div>';
-    if(k==='desc')return '<div class="sl desc">'+head+'<div class="grid">'+card('problem')+card('role')+card('did')+card('res',true)+'</div></div>';
-    if(k==='p1')return '<div class="sl desc">'+head+'<div class="grid">'+card('problem')+card('role')+'</div></div>';
-    if(k==='p2')return '<div class="sl desc"><div class="grid">'+card('did')+card('res',true)+'</div></div>';
-    return '<div class="sl vis"><figure><img src="'+c.img+'" alt="'+c.title+'"><span class="cap">'+T('ДОСКА КЕЙСА')+'</span><span class="zbtn">'+T('⌕ УВЕЛИЧИТЬ')+'</span></figure></div>';
+    var fig='<figure><img src="'+c.img+'" alt="'+c.title+'"><span class="cap">'+T('ДОСКА КЕЙСА')+'</span><span class="zbtn">'+T('⌕ УВЕЛИЧИТЬ')+'</span></figure>';
+    var side=k==='a'?card('problem')+card('role'):card('did')+card('res',true);
+    return '<div class="sl desc case '+k+'">'+head+'<div class="body">'+fig+'<div class="side">'+side+'</div></div></div>';
   }
   function buildCases(){
     var tabs=document.getElementById('ctabs'),box=document.getElementById('cslides');
@@ -1190,7 +1215,7 @@ body.kbd #termIn{padding-right:64px}
     CASES.forEach(function(raw,ci){
       var c=caseData(ci);var b=document.createElement('button');b.className='ctab';b.innerHTML='<b>0'+(ci+1)+'</b><span>'+T(SHORT[ci])+'</span>';
       b.setAttribute('aria-label',T(SHORT[ci]));b.onclick=function(){goPage(firstPage(ci));};tabs.appendChild(b);
-      var kinds=mob.matches?['p1','p2','img']:['desc','img'];
+      var kinds=['a','b'];
       kinds.forEach(function(k,ki){
         var d=document.createElement('div');d.innerHTML=slideHTML(c,k);var el=d.firstChild;box.appendChild(el);
         pages.push({c:ci,k:ki,n:kinds.length,el:el});
