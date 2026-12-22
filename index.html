@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;900&family=Orbitron:wght@700;900&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <script src="cases.js"></script>
+<script src="en.js"></script>
 <style>
 :root{
   --bg:#0f0b09;--panel:#17110e;--raised:#241912;--line:#5b2f16;
@@ -655,6 +656,18 @@ body.kbd .log div{animation:none!important;opacity:1!important}
 body.kbd #kbX{display:flex;align-items:center;justify-content:center;position:fixed;right:8px;bottom:calc(var(--kb,0px) + 7px);z-index:210;width:44px;height:44px;padding:0;background:rgba(255,90,20,.16);border:2px solid var(--or);color:var(--cream);font:700 18px 'Roboto Mono',monospace}
 body.kbd #termIn{padding-right:64px}
 @media (orientation:landscape) and (max-height:520px){body.kbd #kbX{width:34px;height:32px;bottom:calc(var(--kb,0px) + 4px);font-size:14px}}
+/* переключатель языка */
+.trr{display:flex;align-items:center;gap:24px}
+@media (min-width:901px) and (min-height:521px), (min-width:1101px){html[lang=en] .btns{width:480px}}
+.lang{display:inline-flex;border:1px solid rgba(255,178,90,.5)}
+.lang button{position:relative;font:inherit;letter-spacing:.08em;color:var(--am);background:none;border:0;padding:4px 14px;min-width:52px;cursor:pointer}
+.lang button:hover{background:rgba(255,120,40,.18)}
+.lang button[aria-pressed=true]{background:var(--or);color:#1a0b05;font-weight:700}
+@media (max-width:900px), (orientation:landscape) and (max-height:520px) and (max-width:1100px){
+  .fileno{display:none}
+  .lang button{min-width:40px;padding:3px 8px}
+  .lang button::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+}
 </style>
 </head>
 <body data-sub="home" data-view="home">
@@ -667,8 +680,7 @@ body.kbd #termIn{padding-right:64px}
   </svg></div>
 
   <header class="top">
-    <div class="toprow"><span>ПОРТФОЛИО &nbsp;//&nbsp; 2026</span><span><i class="led"></i>ДЕЛО №0001 &nbsp; ДОСТУП ОТКРЫТ</span></div>
-    <div class="hazard"></div>
+    <div class="toprow"><span>ПОРТФОЛИО &nbsp;//&nbsp; 2026</span><span class="trr"><span class="fileno"><i class="led"></i>ДЕЛО №0001 &nbsp; ДОСТУП ОТКРЫТ</span><span class="lang" role="group" aria-label="Язык / Language"><button type="button" data-lang="ru" lang="ru">RU</button><button type="button" data-lang="en" lang="en">EN</button></span></span></div>
   </header>
 
   <section class="home" id="home">
@@ -854,6 +866,41 @@ body.kbd #termIn{padding-right:64px}
   var center=document.getElementById('center');
   var slices={L:[],R:[]},cyls={L:null,R:null};
   var CASES=window.CASES||[];
+  /* ---------- язык ---------- */
+  var LANG=(function(){
+    var q=/[?&]lang=(ru|en)\b/.exec(location.search);if(q)return q[1];
+    var v=null;try{v=localStorage.getItem('lang');}catch(e){}
+    if(v==='ru'||v==='en')return v;
+    return (navigator.language||'').toLowerCase().indexOf('ru')===0?'ru':'en';
+  })();
+  function T(x){var d=window.EN_UI;return LANG==='en'&&d&&d[x]!==undefined?d[x]:x;}
+  function caseData(i){return LANG==='en'&&window.EN_CASES?Object.assign({},CASES[i],window.EN_CASES[i]):CASES[i];}
+  /* готовую разметку переводим по русскому тексту, оригинал держим в самом узле */
+  function trTree(root){
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT),n;
+    while((n=w.nextNode())){
+      if(n.nodeType===3){
+        if(n.__ru===undefined)n.__ru=n.nodeValue;
+        var key=n.__ru.replace(/\s+/g,' ').trim();if(!key)continue;
+        var out=T(key),next=out===key?n.__ru:n.__ru.match(/^\s*/)[0]+out+n.__ru.match(/\s*$/)[0];
+        if(n.nodeValue!==next)n.nodeValue=next;
+      }else{
+        ['aria-label','placeholder','alt'].forEach(function(a){
+          if(!n.hasAttribute(a))return;
+          n.__attr=n.__attr||{};if(n.__attr[a]===undefined)n.__attr[a]=n.getAttribute(a);
+          n.setAttribute(a,T(n.__attr[a]));
+        });
+      }
+    }
+  }
+  function applyLang(){
+    document.documentElement.lang=LANG;
+    document.title=LANG==='en'?'Timur Shafigullin, portfolio':'Тимур Шафигуллин, портфолио';
+    document.querySelectorAll('template').forEach(function(t){trTree(t.content);});
+    trTree(document.body);
+    document.getElementById('bPdf').setAttribute('href','assets/Timur-Shafigullin-Portfolio-'+LANG.toUpperCase()+'.pdf');
+    document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===LANG));});
+  }
   var SHORT=['Тикет','Карта проекта','Дизайн-система','Соль','Пульт оператора','Чат-бот'];
   var LBL={problem:'ЗАДАЧА',role:'РОЛЬ',did:'ЧТО СДЕЛАЛ',res:'ЧТО ВЫШЛО'};
   var view='home',busy=false,pages=[],cur=0,readyTimer=0,onTimer=0;
@@ -1028,19 +1075,19 @@ body.kbd #termIn{padding-right:64px}
 
   /* ---------- кейсы ---------- */
   function slideHTML(c,k){
-    var card=function(key,hl){return '<div class="cc'+(hl?' hl':'')+'"><small>'+LBL[key]+'</small><p>'+c[key]+'</p></div>';};
+    var card=function(key,hl){return '<div class="cc'+(hl?' hl':'')+'"><small>'+T(LBL[key])+'</small><p>'+c[key]+'</p></div>';};
     var head='<div class="sh"><span class="tag">'+c.tag+'</span><h2>'+c.title+'</h2></div>';
     if(k==='desc')return '<div class="sl desc">'+head+'<div class="grid">'+card('problem')+card('role')+card('did')+card('res',true)+'</div></div>';
     if(k==='p1')return '<div class="sl desc">'+head+'<div class="grid">'+card('problem')+card('role')+'</div></div>';
     if(k==='p2')return '<div class="sl desc"><div class="grid">'+card('did')+card('res',true)+'</div></div>';
-    return '<div class="sl vis"><figure><img src="'+c.img+'" alt="'+c.title+'"><span class="cap">ДОСКА КЕЙСА</span><span class="zbtn">⌕ УВЕЛИЧИТЬ</span></figure></div>';
+    return '<div class="sl vis"><figure><img src="'+c.img+'" alt="'+c.title+'"><span class="cap">'+T('ДОСКА КЕЙСА')+'</span><span class="zbtn">'+T('⌕ УВЕЛИЧИТЬ')+'</span></figure></div>';
   }
   function buildCases(){
     var tabs=document.getElementById('ctabs'),box=document.getElementById('cslides');
     tabs.innerHTML='';box.innerHTML='';pages=[];
-    CASES.forEach(function(c,ci){
-      var b=document.createElement('button');b.className='ctab';b.innerHTML='<b>0'+(ci+1)+'</b><span>'+SHORT[ci]+'</span>';
-      b.setAttribute('aria-label',SHORT[ci]);b.onclick=function(){goPage(firstPage(ci));};tabs.appendChild(b);
+    CASES.forEach(function(raw,ci){
+      var c=caseData(ci);var b=document.createElement('button');b.className='ctab';b.innerHTML='<b>0'+(ci+1)+'</b><span>'+T(SHORT[ci])+'</span>';
+      b.setAttribute('aria-label',T(SHORT[ci]));b.onclick=function(){goPage(firstPage(ci));};tabs.appendChild(b);
       var kinds=mob.matches?['p1','p2','img']:['desc','img'];
       kinds.forEach(function(k,ki){
         var d=document.createElement('div');d.innerHTML=slideHTML(c,k);var el=d.firstChild;box.appendChild(el);
@@ -1054,7 +1101,7 @@ body.kbd #termIn{padding-right:64px}
     pages.forEach(function(p,i){p.el.classList.toggle('on',i===cur);p.el.classList.toggle('before',i<cur);p.el.classList.toggle('after',i>cur);});
     var p=pages[cur];if(!p)return;
     document.querySelectorAll('.ctab').forEach(function(t,i){t.classList.toggle('on',i===p.c);});
-    document.getElementById('pager').innerHTML='<b>'+SHORT[p.c]+'</b>КЕЙС '+(p.c+1)+'/6 &nbsp; СТР '+(p.k+1)+'/'+p.n;
+    document.getElementById('pager').innerHTML='<b>'+T(SHORT[p.c])+'</b>'+T('КЕЙС')+' '+(p.c+1)+'/6 &nbsp; '+T('СТР')+' '+(p.k+1)+'/'+p.n;
     document.getElementById('bPrev').disabled=cur===0;
     document.getElementById('bNext').disabled=cur===pages.length-1;
   }
@@ -1094,7 +1141,7 @@ body.kbd #termIn{padding-right:64px}
     Z.tx=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,Z.tx));
     Z.ty=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,Z.ty));
     zimg.style.transform='translate('+Z.tx+'px,'+Z.ty+'px) scale('+Z.k+')';
-    zread.textContent=Math.round(Z.k*100)+'%'+(Math.abs(Z.k-Z.fit)<1e-3?'  ВПИСАНО':'');
+    zread.textContent=Math.round(Z.k*100)+'%'+(Math.abs(Z.k-Z.fit)<1e-3?'  '+T('ВПИСАНО'):'');
     var sx=zmap.clientWidth/Z.nw,sy=zmap.clientHeight/Z.nh;
     var x0=Math.max(0,-Z.tx/Z.k),y0=Math.max(0,-Z.ty/Z.k),x1=Math.min(Z.nw,(W-Z.tx)/Z.k),y1=Math.min(Z.nh,(H-Z.ty)/Z.k);
     zrect.style.left=(x0*sx)+'px';zrect.style.top=(y0*sy)+'px';zrect.style.width=Math.max(4,(x1-x0)*sx-4)+'px';zrect.style.height=Math.max(4,(y1-y0)*sy-4)+'px';
@@ -1107,7 +1154,7 @@ body.kbd #termIn{padding-right:64px}
   function zcenter(k2){zzoom(fw()/2,fh()/2,k2);}
   function openZoom(ci){
     transition(function(){
-      var c=CASES[ci];zimg.src=c.img;zmimg.src=c.img;document.getElementById('zTitle').textContent=SHORT[ci];
+      var c=CASES[ci];zimg.src=c.img;zmimg.src=c.img;document.getElementById('zTitle').textContent=T(SHORT[ci]);
       zoomEl.classList.add('on');stage.classList.add('zoomed');Z.on=true;zfit();
     });
   }
@@ -1166,7 +1213,7 @@ body.kbd #termIn{padding-right:64px}
     pw.R.querySelectorAll('.tc').forEach(function(e){e.textContent=term.text;});
     pw.R.querySelectorAll('.cout').forEach(function(box){
       box.innerHTML='';
-      term.out.forEach(function(l){var d=document.createElement('div');d.className=l.c;d.textContent=l.t;box.appendChild(d);});
+      term.out.forEach(function(l){var d=document.createElement('div');d.className=l.c;d.textContent=T(l.t);box.appendChild(d);});
     });
   }
   tin.addEventListener('input',function(){
@@ -1284,24 +1331,24 @@ body.kbd #termIn{padding-right:64px}
   var dead=false;
   var PRE={ctr:950,unk:1100,err:380,sen:450,sys:520};
   function conAdd(l,cb){
-    var id=conId,d=document.createElement('div');d.className='ln '+(l.c||'sys');
-    if(l.tag){var b=document.createElement('b');b.className='who';b.textContent='['+l.tag+']';d.appendChild(b);}
+    var id=conId,text=T(l.t),d=document.createElement('div');d.className='ln '+(l.c||'sys');
+    if(l.tag){var b=document.createElement('b');b.className='who';b.textContent='['+T(l.tag)+']';d.appendChild(b);}
     conEl.appendChild(d);
     while(conEl.children.length>44)conEl.removeChild(conEl.firstChild);
-    if(l.c==='you'||reduce.matches){d.appendChild(document.createTextNode(l.t));if(cb)cb();return d;}
-    var ind=document.createElement('span');ind.className='ind';ind.innerHTML='печатает<i>.</i><i>.</i><i>.</i>';
+    if(l.c==='you'||reduce.matches){d.appendChild(document.createTextNode(text));if(cb)cb();return d;}
+    var ind=document.createElement('span');ind.className='ind';ind.innerHTML=T('печатает')+'<i>.</i><i>.</i><i>.</i>';
     d.classList.add('typing');d.appendChild(ind);
     var pre=l.pre!=null?l.pre:(PRE[l.c]||500);
     conTimers.push(setTimeout(function(){
       if(id!==conId)return;
       d.removeChild(ind);
-      var t1=document.createElement('span'),t2=document.createElement('span');t2.className='t2';t2.textContent=l.t;
+      var t1=document.createElement('span'),t2=document.createElement('span');t2.className='t2';t2.textContent=text;
       d.appendChild(t1);d.appendChild(t2);
       var i=0,step=l.c==='ctr'?34:26;
       (function type(){
         if(id!==conId)return;
-        i++;t1.textContent=l.t.slice(0,i);t2.textContent=l.t.slice(i);
-        if(i<l.t.length){var ch=l.t.charAt(i-1);conTimers.push(setTimeout(type,step+(ch===','||ch==='.'||ch===':'?140:0)));}
+        i++;t1.textContent=text.slice(0,i);t2.textContent=text.slice(i);
+        if(i<text.length){var ch=text.charAt(i-1);conTimers.push(setTimeout(type,step+(ch===','||ch==='.'||ch===':'?140:0)));}
         else{d.classList.remove('typing');if(cb)cb();}
       })();
     },pre));
@@ -1332,15 +1379,15 @@ body.kbd #termIn{padding-right:64px}
   function conMenu(items,wrong,onOk){
     var id=conId,n=0,box=document.createElement('div');box.className='cmds ln';
     items.forEach(function(it,k){
-      var b=document.createElement('button');b.style.setProperty('--k',k);b.type='button';b.className='cmd';b.textContent='▸ '+it.t;
+      var b=document.createElement('button');b.style.setProperty('--k',k);b.type='button';b.className='cmd';b.textContent='▸ '+T(it.t);
       b.onclick=function(){
         if(id!==conId||box.classList.contains('used')||box.classList.contains('busy'))return;
         if(box.parentNode)box.parentNode.removeChild(box);
-        conAdd({c:'you',t:'> '+it.t});
+        conAdd({c:'you',t:'> '+T(it.t)});
         if(it.ok){box.classList.add('used');conEl.appendChild(box);onOk();}
         else{
           var w=wrong[n%wrong.length];n++;dist=Math.max(0,dist-9);
-          var sl=dist===0?{tag:'ДАТЧИК 12',t:'объект у входа, дистанция 0 м',c:'err'}:{tag:'ДАТЧИК 12',t:(dist<=18?'опасно, ':'')+'объект приближается, дистанция '+dist+' м',c:dist<=18?'err':'sen'};
+          var sl=dist===0?{tag:'ДАТЧИК 12',t:'объект у входа, дистанция 0 м',c:'err'}:{tag:'ДАТЧИК 12',t:(dist<=18?T('опасно,')+' ':'')+T('объект приближается, дистанция')+' '+dist+' '+T('м'),c:dist<=18?'err':'sen'};
           conPlay([w,sl],420,function(){if(dist===0)uvDeath();else conEl.appendChild(box);});
         }
       };
@@ -1363,10 +1410,10 @@ body.kbd #termIn{padding-right:64px}
   function uvStage(s){
     uv.setAttribute('data-st',s);
     if(s==='wait'){
-      uvm.textContent='ВЫЗОВ ОТРЯДА СПАСАТЕЛЕЙ…';
+      uvm.textContent=T('ВЫЗОВ ОТРЯДА СПАСАТЕЛЕЙ…');
       var b=uv.querySelector('.ubar i');b.style.animation='none';void b.offsetWidth;b.style.animation='';
       clearTimeout(uvWait);uvWait=setTimeout(function(){uvStage('done');},2900);
-    }else if(s==='done'){uvm.textContent='ПОМОЩЬ НА ПОДХОДЕ';}
+    }else if(s==='done'){uvm.textContent=T('ПОМОЩЬ НА ПОДХОДЕ');}
   }
   function activateUAC(){
     transition(function(){
@@ -1389,6 +1436,15 @@ body.kbd #termIn{padding-right:64px}
   };
 
   /* ---------- управление ---------- */
+  function setLang(l){
+    if(l===LANG)return;
+    transition(function(){
+      LANG=l;try{localStorage.setItem('lang',l);}catch(e){}
+      document.body.classList.add('settled');applyLang();rebuild();if(view==='cases')buildCases();
+    });
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){b.onclick=function(){setLang(b.getAttribute('data-lang'));};});
+  applyLang();
   document.getElementById('bStart').onclick=function(){openCase(0);};
   document.getElementById('bBack').onclick=backToMenu;
   document.getElementById('bBack2').onclick=backToMenu;
