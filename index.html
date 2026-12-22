@@ -19,6 +19,7 @@
 <script src="cases.js"></script>
 <script src="en.js"></script>
 <link rel="stylesheet" href="tour.css">
+<script src="tours.js"></script>
 <script src="tour.js"></script>
 <script src="head.js" defer></script>
 <style>
@@ -1218,7 +1219,7 @@ body.kbd #termIn{padding-right:64px}
   }
 
   /* ---------- кейсы ---------- */
-  function shotSrc(c,i){return 'assets/shots/'+c.shot+'-'+(i+1)+'.jpg';}
+  function shotSrc(c,i){return 'assets/shots'+(LANG==='en'?'-en':'')+'/'+c.shot+'-'+(i+1)+'.jpg';}
   function slideHTML(c,k){
     var card=function(key,hl){var x=key==='res'&&c[key].match(/^(.*?) ((?:Дальше нужно проверить|Осталось проверить|Next I would check|Still to check).*)$/);return '<div class="cc'+(hl?' hl':'')+'"><small>'+T(LBL[key])+'</small><p>'+(x?x[1]+'</p><p class="next">'+x[2]:c[key])+'</p></div>';};
     var head='<div class="sh"><span class="tag">'+c.tag+'</span><h2>'+c.title+'</h2></div>';
@@ -1314,7 +1315,7 @@ body.kbd #termIn{padding-right:64px}
       zoomEl.classList.add('on');stage.classList.add('zoomed');Z.on=true;zfit();syncURL();
     });
   }
-  function openTour(){if(!Tour.on){Tour.open(function(){goUp();});syncURL();}}
+  function openTour(){if(!Tour.on){Tour.open(CASES[pages[cur].c].shot,function(){goUp();});syncURL();}}
   function closeZoom(){transition(function(){zoomEl.classList.remove('on');stage.classList.remove('zoomed');Z.on=false;});}
   var zsw=null;
   zf.addEventListener('pointerdown',function(e){zsw=!e.target.closest('.zmap')&&!Object.keys(zp).length&&Math.abs(Z.k-Z.fit)<1e-3?{id:e.pointerId,x:e.clientX,y:e.clientY}:null;zf.setPointerCapture(e.pointerId);zp[e.pointerId]={x:e.clientX,y:e.clientY};zf.classList.add('drag');});
@@ -1648,7 +1649,7 @@ body.kbd #termIn{padding-right:64px}
     if(r.name==='uac'){syncURL(true);return;}
     if(r.name==='terminal'){if(!term.off){if(view==='home')shutdown();else syncURL(true);}return;}
     if(term.off){powerOn();applyT=setTimeout(applyRoute,120);return;}
-    if(Tour.on&&r.name!=='tour'){Tour.close();}
+    if(Tour.on&&(r.name!=='tour'||Tour.key!==CASES[r.c].shot)){Tour.close();}
     if(Z.on&&r.name!=='board'){closeZoom();applyT=setTimeout(applyRoute,120);return;}
     if(r.name==='home'||r.name==='about'){if(view!==r.name)transition(function(){showView(r.name);},applyRoute);return;}
     if(view!=='cases'){transition(function(){buildCases();cur=r.k===null?firstPage(r.c):pageOf(r);renderPage();showView('cases');},applyRoute);return;}
