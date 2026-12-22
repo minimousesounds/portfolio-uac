@@ -668,6 +668,30 @@ body.kbd #termIn{padding-right:64px}
   .lang button{min-width:40px;padding:3px 8px}
   .lang button::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
 }
+/* телефон горизонтально: всё выравнивается по левому краю */
+@media (orientation:landscape) and (max-height:520px) and (max-width:1100px){
+  body[data-sub="home"] .center{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:repeat(4,auto);justify-items:start;text-align:left;column-gap:18px;padding-bottom:20px}
+  .center .tag{grid-column:1;grid-row:1}
+  .center .name{grid-column:1;grid-row:2;text-align:left}
+  .center .lead{grid-column:1;grid-row:3;max-width:500px;text-align:left}
+  .center .btns{grid-column:1 / -1;grid-row:4;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-self:start;width:100%;gap:8px;margin-top:clamp(2px,1.5vh,10px)}
+  .center .btns .btn{width:auto;flex:0 0 auto;padding:0 18px;height:clamp(40px,13vh,46px)}
+  .center .cam{grid-column:2;grid-row:1 / 4;align-self:center;justify-self:end;width:clamp(130px,52vh,190px);height:clamp(80px,33vh,120px)}
+  body[data-sub="home"] .contact{left:100px;right:auto}
+  .pw.right .ringrow{justify-content:flex-start}
+  .pw.right .offbanner{justify-self:start;text-align:left}
+  .pw.right .log{align-self:start;margin-top:8px}
+  .cases .pager{text-align:left}
+  .sl.vis{align-items:flex-start;justify-content:flex-start}
+  .sl.vis figure{margin:0}
+  .about .cbar{display:flex;justify-content:flex-start;gap:8px}
+  .about .cbar .btn.xl{flex:0 0 auto;width:auto;min-width:150px;padding:0 22px}
+  .about .ab .cc{justify-content:flex-start}
+  .uvmsg{align-items:flex-start;text-align:left;padding:0 28px}
+  .uvdead{align-items:flex-start;justify-content:center;text-align:left;padding-left:28px}
+  .uvbar{align-items:flex-start;justify-content:flex-start}
+  .uvbar .btn.xl{width:auto;padding:0 22px}
+}
 </style>
 </head>
 <body data-sub="home" data-view="home">
