@@ -192,7 +192,7 @@ body.off .log .pwr{width:auto;animation:hIn .8s ease-out 4.4s both}
 .pw.onready .ring .rt{animation:onPulse 2.4s ease-in-out infinite}
 .ring .rt.hot{color:#fff;text-shadow:0 0 28px #ff9a50}
 @keyframes onPulse{0%,100%{text-shadow:0 0 12px rgba(255,90,20,.6)}50%{text-shadow:0 0 26px rgba(255,150,70,.95)}}
-@media (min-width:901px){
+@media (min-width:901px) and (min-height:521px), (min-width:1101px){
   body.off .pw.right,body.centering .pw.right{left:calc(50% - 260px);top:220px}
   body.centering .pw.right{transition:left 1.1s cubic-bezier(.6,0,.2,1),top 1.1s cubic-bezier(.6,0,.2,1)}
   body.leaving #pwL{animation:outL .7s cubic-bezier(.5,0,.8,.4) forwards}
@@ -425,7 +425,7 @@ body.nocrt .crt{display:none}
 .mnav{display:none}
 
 /* ТЕЛЕФОН: без 3D и без прокрутки */
-@media (max-width:900px){
+@media (max-width:900px), (orientation:landscape) and (max-height:520px) and (max-width:1100px){
   html,body{overflow:hidden;height:100dvh}
   .stage{position:absolute;left:0;top:0;transform:none!important;width:100%;height:100%;padding:14px 14px 14px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
   .bgrings,.glowc,.glass,.corner,.ctl,.dec{display:none}
@@ -543,7 +543,7 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   .stage{gap:clamp(8px,1.2vh,12px)}
 }
 /* телефон: клавиатура открыта. Остаются шапка панели и терминал, поле ввода стоит над клавиатурой и выше нижнего меню */
-@media (max-width:900px){
+@media (max-width:900px), (orientation:landscape) and (max-height:520px) and (max-width:1100px){
   body.kbd .mnav{display:none!important}
   body.kbd .stage{padding-bottom:calc(58px + 12px)!important}
   body.kbd .stats,body.kbd .ringrow,body.kbd .prog{display:none!important}
@@ -552,10 +552,10 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   body.kbd .log{display:block!important;margin-top:auto;overflow:hidden}
   body.kbd #termIn{z-index:200}
 }
-@media (max-width:900px){.sl .sh{width:100%;min-width:0}.sl .tag{white-space:normal;flex:0 1 auto;max-width:100%;box-sizing:border-box;font-size:13px;letter-spacing:.05em;padding:8px 12px;line-height:1.3}}
+@media (max-width:900px), (orientation:landscape) and (max-height:520px) and (max-width:1100px){.sl .sh{width:100%;min-width:0}.sl .tag{white-space:normal;flex:0 1 auto;max-width:100%;box-sizing:border-box;font-size:13px;letter-spacing:.05em;padding:8px 12px;line-height:1.3}}
 @media (prefers-reduced-motion:reduce){.sl{transition:none}}
 /* телефон: статус не должен быть зажат, кольцо и отступы подстраиваются под высоту */
-@media (max-width:900px){
+@media (max-width:900px), (orientation:landscape) and (max-height:520px) and (max-width:1100px){
   .ring{width:clamp(104px,16vh,150px);height:clamp(104px,16vh,150px)}
   .ring .rt{font-size:clamp(24px,3.9vh,30px)}
   .stats{margin-top:clamp(8px,1.6vh,14px)}.stat{padding:clamp(8px,1.4vh,12px) 10px}.stat b{font-size:clamp(28px,4.7vh,36px)}
@@ -564,6 +564,93 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   .cout div{margin-top:2px}
   .panel{padding-bottom:10px;box-sizing:border-box}
 }
+/* телефон горизонтально: низкий и широкий экран. Меню уходит влево, блоки встают в колонки */
+@media (orientation:landscape) and (max-height:520px) and (max-width:1100px){
+  .mnav{top:0;bottom:0;right:auto;width:88px;flex-direction:column;border-top:0;border-right:2px solid var(--line)}
+  .mnav button{flex:1;padding:0;font-size:12px;border-top:0;border-left:3px solid transparent}
+  .mnav button.on{border-left-color:var(--or)}
+  body .stage{padding:8px 12px 8px 100px;gap:6px}
+  body[data-view="cases"] .stage,body[data-view="about"] .stage{padding:8px 12px}
+  .toprow{font-size:10px}.hazard{height:4px;margin-top:4px}
+  .btn.xl,.btns .btn{font-size:13px}
+
+  body[data-sub="home"] .center{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto auto auto;align-content:center;justify-content:stretch;align-items:center;justify-items:center;column-gap:18px;row-gap:clamp(4px,1.8vh,10px);padding-bottom:18px}
+  .center .tag{grid-column:1;grid-row:1;padding:4px 12px;font-size:11px}
+  .center .name{grid-column:1;grid-row:2;font-size:clamp(24px,9.5vh,36px);margin:0}
+  .center .lead{display:block;grid-column:1;grid-row:3;font-size:clamp(11px,3.7vh,14px);line-height:1.35;margin:0}
+  .center .cam{grid-column:2;grid-row:1;width:clamp(96px,32vh,124px);height:clamp(54px,19vh,84px);margin:0}
+  .center .btns{grid-column:2;grid-row:2 / 4;width:100%;gap:clamp(5px,2vh,10px);margin:0;align-self:start}
+  .center .btns .btn{height:clamp(34px,12.5vh,48px);width:100%}
+  body[data-sub="home"] .contact{position:absolute;right:12px;bottom:6px;font-size:10px}
+
+  .ptab{margin:6px 8px 0;font-size:14px;padding:4px 10px}.ptab .w{font-size:11px}
+  .pw.left .rows{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));column-gap:8px;margin:4px 8px 8px}
+  .pw.left .row{height:auto;min-height:0;padding:0 10px;gap:10px}
+  .pw.left .row b{font-size:19px;width:30px}.pw.left .row h3{font-size:16px}.pw.left .row small{font-size:9.5px;margin-top:2px}
+  .pw.left .pfoot{display:none}
+
+  .pw.right .panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:12px;padding-bottom:6px}
+  .pw.right .ptab{grid-column:1 / -1;grid-row:1}
+  .pw.right .stats{grid-column:1;grid-row:2;margin:6px 0 0 8px;gap:5px}
+  .stat{padding:4px 7px}.stat b{font-size:clamp(17px,7vh,26px)}.stat small{font-size:8.5px;letter-spacing:.04em}
+  .pw.right .ringrow{grid-column:1;grid-row:3;margin:4px 0 0 8px;gap:14px;align-self:center;justify-content:center}
+  .ring{width:clamp(56px,24vh,110px);height:clamp(56px,24vh,110px)}.ring .rt{font-size:clamp(15px,6vh,24px)}
+  .leds{font-size:11px;gap:8px}.stw{font-size:13px}
+  .pw.right .prog{grid-column:1;grid-row:4;margin:0 0 2px 8px}.prog .ph{font-size:10px}.segs span{height:10px}
+  .pw.right .offbanner{grid-column:1;grid-row:2 / 5;align-self:center;justify-self:center;text-align:center;font-size:20px;margin:0 8px}
+  .pw.right .log{display:block!important;grid-column:2;grid-row:2 / 5;align-self:center;margin:4px 8px 0 0;font-size:clamp(11px,3.9vh,14px);line-height:1.5;overflow:hidden;min-height:0}
+  .cmdrow{padding:2px 0}.caret{height:13px}
+  .cout{margin-top:0;font-size:inherit;padding-left:14px}
+  .pbtn{font-size:12px;padding:5px 12px}
+
+  body.kbd .top,body.kbd .pw.right .ptab,body.kbd .pw.right .offbanner{display:none!important}
+  body.kbd .stage{padding:4px 8px 46px!important}
+  body.kbd .pw.right .panel{display:flex}
+  body.kbd .pw.right .log{margin:auto 10px 0;align-self:stretch}
+  body.kbd #termIn{height:40px;font-size:15px}
+
+  .stage[data-view="cases"] .cases{display:grid;grid-template-columns:42px minmax(0,1fr) 150px;grid-template-rows:minmax(0,1fr);gap:8px}
+  .cases .ctabs{display:flex;flex-direction:column;gap:4px;min-height:0}
+  .cases .ctab{flex:1;height:auto;min-height:0}.cases .ctab b{font-size:13px}
+  .cases .cslides{min-height:0;height:100%}
+  .cases .cbar{display:flex;flex-direction:column;gap:6px;min-height:0}
+  .cases .cmid{order:-1;flex:1;display:grid;grid-template-columns:1fr 1fr;align-content:center;gap:6px}
+  .cases .pager{grid-column:1 / -1;order:-1;text-align:center;font-size:10px}.cases .pager b{font-size:13px}
+  .btn.xl{height:clamp(34px,12vh,44px);padding:0 6px}
+  .btn.xl.sq{width:100%;font-size:18px}
+  .sl.desc{gap:6px}
+  .sl .sh{flex-direction:row;align-items:center;gap:10px}
+  .sl .sh .tag{max-width:36%;font-size:9.5px;padding:3px 7px;letter-spacing:.03em}
+  .sl h2{font-size:clamp(13px,4.8vh,18px)}
+  .sl .grid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:6px}
+  .sl .cc{padding:6px 9px}.sl .cc p{font-size:clamp(11px,4.2vh,15px);line-height:1.32}
+  .cases .cbar>.btn{width:100%}.sl .cc small{font-size:9px;margin-bottom:3px}
+  .sl.vis figure{height:100%;width:auto;max-width:100%}
+
+  .about{gap:6px}.ah h2{font-size:17px}.ah .tag{font-size:10px;padding:3px 8px}
+  .about .ab{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:8px;overflow:hidden}
+  .about .ab .col{gap:5px;min-height:0}.about .ab .cc{padding:5px 9px}.about .ab .cc small{font-size:9px;margin-bottom:2px}
+  .about .xp{gap:4px}.about .xp div{gap:8px}.about .xp i{width:74px;font-size:9px}.about .xp b{font-size:11px}
+  .about .chips{gap:4px}.about .chips span{padding:2px 6px;font-size:9.5px}
+  .about .ab .cc.ai p{font-size:clamp(10px,3.4vh,13px);line-height:1.3}
+
+  .uv.on{gap:6px;padding:8px 12px}
+  .uvh{flex-direction:row;align-items:center}.uvh h2{font-size:15px}.uvh .tag{font-size:10px;padding:3px 8px}
+  .con{font-size:12px;padding:8px 10px;gap:3px}.con .cmds{gap:5px 14px;margin-top:4px}
+  .uvbar .btn.xl{height:38px}
+  .uvmsg{gap:14px}.uvdead .dm{font-size:22px}
+
+  .zh2{left:10px;right:10px;top:6px}.zh2 h2{font-size:14px}.zh2 .tag{font-size:9px;padding:2px 7px}
+  .zf{left:10px;right:156px;top:34px;bottom:8px}
+  .zbar{left:auto;right:10px;top:34px;bottom:8px;width:138px;grid-template-columns:1fr 1fr;align-content:center}
+  .zbar .btn.xl{height:clamp(34px,12vh,44px);font-size:12px}.zbar .btn.xl.sq{font-size:20px}
+  .zmap{width:96px;height:54px}
+}
+#kbX{display:none}
+body.kbd .log div{animation:none!important;opacity:1!important}
+body.kbd #kbX{display:flex;align-items:center;justify-content:center;position:fixed;right:8px;bottom:calc(var(--kb,0px) + 7px);z-index:210;width:44px;height:44px;padding:0;background:rgba(255,90,20,.16);border:2px solid var(--or);color:var(--cream);font:700 18px 'Roboto Mono',monospace}
+body.kbd #termIn{padding-right:64px}
+@media (orientation:landscape) and (max-height:520px){body.kbd #kbX{width:34px;height:32px;bottom:calc(var(--kb,0px) + 4px);font-size:14px}}
 </style>
 </head>
 <body data-sub="home" data-view="home">
@@ -735,6 +822,7 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
 </div></div></template>
 
 <input id="termIn" type="text" maxlength="26" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="> введите запрос" aria-label="Запрос терминалу">
+<button id="kbX" type="button" aria-label="Отменить ввод">✕</button>
 <nav class="mnav" id="mnav">
   <button data-s="home" class="on">ГЛАВНАЯ</button>
   <button data-s="journal">ЖУРНАЛ</button>
@@ -756,7 +844,7 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   var MODES=['curve','tilt','flat'],MODE_LBL={curve:'изгиб',tilt:'наклон',flat:'плоско'};
   var st={mode:'curve',R:1100,tilt:14};
   var stage=document.getElementById('stage');
-  var mob=window.matchMedia('(max-width:900px)');
+  var mob=window.matchMedia('(max-width:900px), (orientation:landscape) and (max-height:520px) and (max-width:1100px)');
   var reduce=window.matchMedia('(prefers-reduced-motion:reduce)');
   var pw={L:document.getElementById('pwL'),R:document.getElementById('pwR')};
   var center=document.getElementById('center');
@@ -1090,6 +1178,13 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   function kbSet(){var kb=vv?Math.max(0,innerHeight-vv.height-vv.offsetTop):0;document.documentElement.style.setProperty('--kb',kb+'px');}
   tin.addEventListener('focus',function(){if(!mob.matches)return;document.body.classList.add('kbd');kbSet();[0,120,300,600].forEach(function(t){setTimeout(function(){kbSet();window.scrollTo(0,0);document.documentElement.scrollTop=0;document.body.scrollTop=0;},t);});});
   tin.addEventListener('blur',function(){document.body.classList.remove('kbd');});
+  var kbBase=0,kbSeen=false,kbX=document.getElementById('kbX');
+  tin.addEventListener('focus',function(){kbBase=vv?vv.height:innerHeight;kbSeen=false;});
+  kbX.addEventListener('pointerdown',function(e){e.preventDefault();});
+  kbX.addEventListener('click',function(){tin.value='';tin.dispatchEvent(new Event('input',{bubbles:true}));tin.blur();document.body.classList.remove('kbd');});
+  /* клавиатуру свернули системной кнопкой: поле остаётся в фокусе, выходим сами */
+  function kbGone(){if(!document.body.classList.contains('kbd'))return;var h=vv?vv.height:innerHeight;if(h<kbBase-100)kbSeen=true;else if(kbSeen&&h>kbBase-60)tin.blur();}
+  if(vv)vv.addEventListener('resize',kbGone);
   if(vv){vv.addEventListener('resize',function(){kbSet();window.scrollTo(0,0);});vv.addEventListener('scroll',function(){kbSet();window.scrollTo(0,0);});}
   function say(arr){term.out=arr;term.text='';tin.value='';renderTerm();}
   function runCmd(raw){
