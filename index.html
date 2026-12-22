@@ -215,13 +215,6 @@ body.kbd #termIn::placeholder{color:var(--dim)}
 .uvh h2{font:900 34px/1.05 'Tektur',sans-serif;color:var(--cream);text-shadow:0 0 24px rgba(255,89,20,.55)}
 .uvf{position:absolute;left:var(--mx);right:var(--mx);top:226px;bottom:208px;border:2px solid var(--or);overflow:hidden;background:#0b0705;box-shadow:0 0 30px rgba(255,90,20,.25)}
 .uv.open .uvh,.uv.open .uvf{animation:hIn .7s ease-out both}
-.con{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:26px 36px;overflow:hidden;font:500 21px/1.4 'Roboto Mono',monospace;color:var(--cream);background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 2px,transparent 2px 4px)}
-.con .ln{width:fit-content;max-width:100%}
-.con .t2{visibility:hidden}
-.con .ind{color:var(--dim);font-style:normal}
-.con .ind i{display:inline-block;font-style:normal;animation:dotp 1s steps(1) infinite}
-.con .ind i:nth-child(2){animation-delay:.25s}.con .ind i:nth-child(3){animation-delay:.5s}
-.con .typing .who{opacity:.75}
 @keyframes dotp{0%{opacity:.15}33%{opacity:1}100%{opacity:.15}}
 .uvdead{position:absolute;inset:0;z-index:20;display:none;align-items:center;justify-content:center;text-align:center;padding:0 30px;background:#000;overflow:hidden}
 .uv.dead .uvdead{display:flex;animation:deadBg 3.4s linear both}
@@ -230,30 +223,12 @@ body.kbd #termIn::placeholder{color:var(--dim)}
 .uvdead .dm small{display:block;margin-top:16px;font:500 16px 'Roboto Mono',monospace;letter-spacing:.14em;color:var(--dim);text-shadow:none}
 @keyframes deadBg{0%{background:#c4140a}6%{background:#000}12%{background:#8a0f06}20%{background:#000}28%{background:#d11a0a}34%{background:#000}100%{background:#000}}
 @keyframes deadNoise{0%{opacity:1}12%{opacity:.5}28%{opacity:1}40%{opacity:.15}52%{opacity:.4}62%{opacity:0}100%{opacity:0}}
-.con .cmds.ln{width:auto}
-.con .cmd{animation:hIn .6s ease-out both;animation-delay:calc(var(--k,0) * .14s)}
-.con .who{font-weight:500;margin-right:12px;white-space:nowrap}
-.con .sys .who{color:var(--am)}.con .sen{color:var(--dim)}.con .sen .who{color:var(--dim)}
-.con .unk,.con .unk .who{color:#ff6a4a;text-shadow:0 0 12px rgba(255,90,40,.7)}
-.con .ctr .who{color:#9be37a}.con .you{color:var(--dim)}.con .err{color:#ff7a52}.con .err .who{color:#ff7a52}
-.con .cmds{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:8px}
-.con .cmd{font:inherit;color:var(--am);background:none;border:0;border-bottom:1px dashed var(--am);padding:0;cursor:pointer;text-align:left;transition:color .15s,background .15s}
-.con .cmd:hover,.con .cmd:focus-visible{color:#1a0d06;background:var(--am);border-bottom-color:transparent;outline:0}
-.con .cmds.used .cmd{opacity:.3;pointer-events:none;border-bottom-color:transparent}
 .uvmsg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:rgba(10,6,4,.86);z-index:2;text-align:center;padding:0 30px}
-.uv[data-st=wait] .uvmsg,.uv[data-st=done] .uvmsg{display:flex}
 .uvmsg .m1{font:900 40px/1.15 'Tektur',sans-serif;color:var(--cream);letter-spacing:.05em;text-shadow:0 0 26px rgba(255,89,20,.7)}
 .uv[data-st=done] .uvmsg .m1{font-size:56px}
-.ubar{width:60%;height:14px;border:2px solid var(--or);position:relative}
-.ubar i{position:absolute;inset:0;background:var(--or);transform-origin:0 50%;transform:scaleX(0);box-shadow:0 0 12px var(--or)}
-.uv[data-st=wait] .ubar i{animation:ubar 2.8s linear forwards}
 .uv[data-st=done] .ubar{display:none}
-.uv[data-st=wait] .uvmsg{animation:msgIn .9s ease both}
-.uv[data-st=wait] .uvmsg .m1{animation:msgUp .7s ease-out .35s both}
-.uv[data-st=wait] .ubar{animation:msgIn .7s ease .6s both}
 @keyframes msgIn{from{opacity:0}to{opacity:1}}
 @keyframes msgUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.uv[data-st=wait] .uvmsg .m1::after{content:"";display:inline-block;width:.5em;height:.8em;margin-left:.2em;background:var(--or);vertical-align:-.05em;animation:blink .8s steps(1) infinite}
 .uv[data-st=done] .uvmsg{animation:doneFlash 1.1s ease-out both}
 .uv[data-st=done] .uvmsg .m1{animation:doneIn .9s cubic-bezier(.2,.8,.2,1) both}
 .uv[data-st=done] #uvBack{animation:hIn .7s ease-out .3s both}
@@ -261,7 +236,7 @@ body.kbd #termIn::placeholder{color:var(--dim)}
 @keyframes doneFlash{0%{background:rgba(10,6,4,.86)}30%{background:rgba(255,110,40,.22)}100%{background:rgba(10,6,4,.86)}}
 @keyframes doneIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
 @keyframes ubar{to{transform:scaleX(1)}}
-.uv.open .uv.open .uvbar{position:absolute;left:var(--mx);right:var(--mx);bottom:120px;height:76px;display:flex;justify-content:center;align-items:center;gap:16px}
+.uvbar{position:absolute;left:var(--mx);right:var(--mx);bottom:120px;height:76px;display:flex;justify-content:center;align-items:center;gap:16px}
 .uvbar .btn{display:none}
 .uv[data-st=done] #uvBack{display:inline-flex}
 
@@ -502,7 +477,6 @@ body.nocrt .crt{display:none}
   .uvh{gap:8px;flex-direction:column;align-items:flex-start}.uvh h2{font-size:20px}.uvh .tag{white-space:nowrap;padding:6px 12px;font-size:12px}
   body.vid .mnav{display:none}
   .uvf{width:100%;flex:1;min-height:0}
-  .con{font-size:14px;padding:14px;gap:6px}.con .cmds{gap:8px 16px}
   .uvbar{min-height:0}
   .uvbar{height:auto;flex-direction:column;width:100%}.uvbar .btn.xl{width:100%;height:60px}
   .uvmsg .m1{font-size:24px}.uv[data-st=done] .uvmsg .m1{font-size:26px}
@@ -641,7 +615,6 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
 
   .uv.on{gap:6px;padding:8px 12px}
   .uvh{flex-direction:row;align-items:center}.uvh h2{font-size:15px}.uvh .tag{font-size:10px;padding:3px 8px}
-  .con{font-size:12px;padding:8px 10px;gap:3px}.con .cmds{gap:5px 14px;margin-top:4px}
   .uvbar .btn.xl{height:38px}
   .uvmsg{gap:14px}.uvdead .dm{font-size:22px}
 
@@ -692,6 +665,70 @@ body.kbd #termIn{padding-right:64px}
   .uvbar{align-items:flex-start;justify-content:flex-start}
   .uvbar .btn.xl{width:auto;padding:0 22px}
 }
+/* пасхалка: план сектора */
+.game{position:absolute;inset:0;display:flex;flex-direction:column;gap:10px;padding:18px 24px;background:repeating-linear-gradient(0deg,rgba(255,255,255,.02) 0 1px,transparent 1px 4px)}
+.gbar{display:flex;justify-content:space-between;align-items:center;gap:16px;font:600 18px 'Roboto Mono',monospace;letter-spacing:.1em;color:var(--am)}
+.gpow{display:flex;align-items:center;gap:8px}.gpow i{width:22px;height:12px;border:2px solid var(--am)}.gpow i.used{background:var(--or);border-color:var(--or);box-shadow:0 0 10px var(--or)}
+.gpow.full{animation:gfull .6s steps(1)}
+@keyframes gfull{0%,40%{color:#ff3a1a}20%,60%{color:var(--am)}}
+.gmap{flex:1;min-height:0}.gmap svg{display:block;width:100%;height:100%;overflow:visible;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.gmap .hall{stroke:rgba(255,178,90,.22);stroke-width:14}
+.gmap .room rect{fill:#150d08;stroke:rgba(255,178,90,.45);stroke-width:1.5}
+.gmap .rP rect{stroke:#ff4a2a}
+.gmap .rO rect{stroke:#9be37a}.gmap .rO.lost rect{fill:rgba(255,40,20,.45);stroke:#ff3a1a}
+.gmap .rZ rect{stroke:var(--am);stroke-width:2.5;fill:rgba(255,178,90,.1)}.gmap .rZ.occ rect{fill:rgba(255,90,20,.4);animation:gocc .7s ease-in-out infinite alternate}
+@keyframes gocc{to{fill:rgba(255,90,20,.7)}}
+.gmap .hull{stroke:var(--am);stroke-width:6;stroke-dasharray:9 6}
+.gmap .nm{font:600 14px 'Roboto Mono',monospace;fill:var(--cream);text-anchor:middle;paint-order:stroke;stroke:#150d08;stroke-width:5px;stroke-linejoin:round}
+.gmap .nO{fill:#9be37a}.gmap .me{fill:#9be37a}
+.gmap .portal{fill:rgba(255,60,30,.18);stroke:#ff4a2a;stroke-width:3;stroke-dasharray:7 5;transform-box:fill-box;transform-origin:center;animation:gspin 5s linear infinite}
+@keyframes gspin{to{transform:rotate(360deg)}}
+.gmap .route{fill:none;stroke:#ff4a2a;stroke-width:3.5;stroke-dasharray:8 7;stroke-linejoin:round;animation:gflow .9s linear infinite;pointer-events:none}
+@keyframes gflow{to{stroke-dashoffset:-15}}
+.gmap .door{cursor:pointer;outline:0}
+.gmap .door .hit{fill:transparent}
+.gmap .door .leaf{fill:#2a1a10;stroke:var(--am);stroke-width:2;stroke-dasharray:4 3;transition:fill .15s}
+.gmap .door:hover .leaf,.gmap .door:focus-visible .leaf{fill:rgba(255,178,90,.45)}
+.gmap .door.shut .leaf{fill:var(--or);stroke:#ffd9a8;stroke-dasharray:none;filter:drop-shadow(0 0 6px rgba(255,90,20,.9))}
+.gmap .door .brk{display:none;fill:none;stroke:#ff3a1a;stroke-width:4}
+.gmap .door.broken .leaf{fill:transparent;stroke:rgba(255,60,30,.5)}.gmap .door.broken .brk{display:block}
+.gmap .mon{pointer-events:none;transition:transform .8s cubic-bezier(.5,0,.3,1),opacity .8s}
+.gmap .mon .body{fill:#ff2e14;stroke:#2a0500;stroke-width:1.5}.gmap .mon .eye{fill:#ffe27a}
+.gmap .mon .halo{fill:none;stroke:#ff3a1a;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ghalo 1.1s ease-out infinite}
+@keyframes ghalo{from{transform:scale(.7);opacity:1}to{transform:scale(1.35);opacity:0}}
+.gmap .mon.out{opacity:0;transition:transform 1.2s cubic-bezier(.5,0,.8,.4),opacity .5s .7s}
+.gmsg{min-height:2.7em;display:flex;align-items:center;justify-content:center;text-align:center;font:500 23px/1.35 'Roboto Mono',monospace;color:var(--cream)}
+.gmsg.new{animation:gnew .35s ease-out}
+@keyframes gnew{from{opacity:0;transform:translateY(6px)}}
+.gtime{height:5px;background:rgba(255,90,20,.18)}.gtime i{display:block;height:100%;background:var(--or);transform-origin:0 50%}
+@keyframes gcount{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.uvbar #gVent,.uvbar #gExit,.uvbar #uvBack{display:none}
+.uv[data-st=play] #gVent,.uv[data-st=play] #gExit,.uv[data-st=done] #uvBack{display:inline-flex}
+.uv[data-st=play] #gVent:not(.hot){opacity:.5}
+.uv #gVent.hot{animation:gvent .5s ease-in-out infinite alternate}
+@keyframes gvent{to{filter:brightness(1.45)}}
+@media (max-width:900px), (orientation:landscape) and (max-height:520px) and (max-width:1100px){
+  .game{padding:10px 10px 8px;gap:6px}
+  .gbar{font-size:11px;letter-spacing:.06em}.gpow i{width:16px;height:9px}
+  .gmsg{font-size:13px}
+  .uv[data-st=play] .uvbar{flex-direction:row;gap:8px}
+  .uv[data-st=play] .uvbar .btn.xl{height:52px;width:auto}
+  .uv[data-st=play] #gVent{flex:1}
+  .uv[data-st=play] #gExit{padding:0 18px}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:1100px){
+  .uv.on{display:grid;grid-template-columns:minmax(0,1fr) 150px;grid-template-rows:auto minmax(0,1fr);column-gap:8px;row-gap:6px}
+  .uvh{display:none}
+  .uvf{grid-column:1;grid-row:1 / 3}
+  .uv .uvbar,.uv[data-st=play] .uvbar{grid-column:2;grid-row:1 / 3;flex-direction:column;justify-content:flex-end;align-items:stretch;width:auto}
+  .uv .uvbar .btn.xl,.uv[data-st=play] .uvbar .btn.xl{width:100%;padding:0 6px;flex:0 0 auto}
+  .uv[data-st=play] .uvbar #gVent{flex:0 0 96px;height:96px;white-space:normal;line-height:1.2}
+  .uv[data-st=play] .uvbar #gExit{height:42px}
+  .game{padding:6px 8px;gap:3px}
+  .gmsg{font-size:12px;min-height:1.4em}
+  .gmap .nm{font-size:15.5px}
+}
+@media (prefers-reduced-motion:reduce){.gmap .mon,.gmap .portal,.gmap .route,.gmap .halo{transition:none;animation:none}}
 </style>
 </head>
 <body data-sub="home" data-view="home">
@@ -793,15 +830,21 @@ body.kbd #termIn{padding-right:64px}
     </div>
     <div class="zhint">КОЛЕСО — МАСШТАБ &nbsp;//&nbsp; ТЯНИТЕ — СДВИГ &nbsp;//&nbsp; ДВОЙНОЙ КЛИК — 1:1 &nbsp;//&nbsp; ESC — ЗАКРЫТЬ</div>
   </section>
-  <section class="uv" id="uv" data-st="con" aria-label="Передача UAC">
+  <section class="uv" id="uv" data-st="play" aria-label="Передача UAC">
     <div class="uvh"><span class="tag">ПЕРЕДАЧА UAC</span><h2>ПРОТОКОЛ АКТИВИРОВАН</h2></div>
     <div class="uvf">
-      <div class="con" id="con"></div>
-      <div class="uvmsg"><div class="m1" id="uvm"></div><div class="ubar"><i></i></div></div>
-      
+      <div class="game">
+        <div class="gbar"><span class="gpow"><span>ПИТАНИЕ ДВЕРЕЙ</span><i></i><i></i></span><span id="gDist"></span></div>
+        <div class="gmap" id="gMap"></div>
+        <div class="gmsg" id="gMsg" aria-live="polite"></div>
+        <div class="gtime"><i id="gTime"></i></div>
+      </div>
+      <div class="uvmsg"><div class="m1" id="uvm"></div></div>
     </div>
     <div class="uvdead" id="uvDead"><div class="dm">СВЯЗЬ С СЕКТОРОМ 7 ПОТЕРЯНА<small>ПЕРЕЗАГРУЗКА ТЕРМИНАЛА</small></div></div>
     <div class="uvbar">
+      <button class="btn xl pri" id="gVent"><span>ПРОДУТЬ ШЛЮЗ</span></button>
+      <button class="btn xl" id="gExit"><span>ВЫЙТИ</span></button>
       <button class="btn xl pri" id="uvBack"><span class="full">ВЕРНУТЬСЯ В РЕЖИМ ОНЛАЙН</span><span class="short">В РЕЖИМ ОНЛАЙН</span></button>
     </div>
   </section>
@@ -1231,8 +1274,7 @@ body.kbd #termIn{padding-right:64px}
   var term={off:false,text:'',out:[],flatP:0,leaving:false};
   var tin=document.getElementById('termIn');
   var uv=document.getElementById('uv'),uvm=document.getElementById('uvm');
-  var uvWait=0;
-  function renderTerm(){
+    function renderTerm(){
     document.body.classList.toggle('off',term.off);
     pw.R.querySelectorAll('.tc').forEach(function(e){e.textContent=term.text;});
     pw.R.querySelectorAll('.cout').forEach(function(box){
@@ -1305,157 +1347,174 @@ body.kbd #termIn{padding-right:64px}
     tin.focus();
   }
 
-  /* консоль UAC: диалог и команды */
-  var conEl=document.getElementById('con'),conId=0,conTimers=[],dist=60;
-  var INTRO=[
-    {tag:'СИСТЕМА',t:'протокол UAC активирован',c:'sys'},
-    {tag:'СИСТЕМА',t:'терминал оператора включён от резервного питания',c:'sys'},
-    {tag:'СИСТЕМА',t:'телепортационный контур запущен без команды оператора',c:'sys'},
-    {tag:'СИСТЕМА',t:'сектор 7, всплеск энергии 340 процентов',c:'sys'},
-    {tag:'ДАТЧИК 12',t:'в секторе 7 открывается портал',c:'sen'},
-    {tag:'ДАТЧИК 12',t:'из портала что-то выходит',c:'sen'},
-    {tag:'ДАТЧИК 12',t:'форма не опознана, размер не определён',c:'sen'},
-    {tag:'ДАТЧИК 14',t:'температура падает, минус 31',c:'sen'},
-    {tag:'СИСТЕМА',t:'камеры сектора 7 не отвечают',c:'sys'},
-    {tag:'НЕИЗВЕСТНО',t:'…оно нас слышит…',c:'unk',d:1100},
-    {tag:'СИСТЕМА',t:'внешняя связь потеряна',c:'sys'},
-    {tag:'СИСТЕМА',t:'доступные команды:',c:'sys',d:500}
-  ];
-  var MENU1=[
-    {t:'вызвать охрану станции'},{t:'связь с командованием станции'},{t:'закрыть портал'},
-    {t:'включить аварийную сирену'},{t:'связь с центром безопасности UAC',ok:true},
-    {t:'связь с оператором сектора 7'},{t:'запустить диагностику'},{t:'эвакуировать персонал'}
-  ];
-  var WRONG1=[
-    {tag:'СИСТЕМА',t:'ошибка: команда недоступна, нет питания',c:'err'},
-    {tag:'СИСТЕМА',t:'ошибка: канал занят',c:'err'},
-    {tag:'СИСТЕМА',t:'ошибка: доступ запрещён',c:'err'},
-    {tag:'СИСТЕМА',t:'ошибка: нет ответа от узла',c:'err'}
-  ];
-  var STEP2=[
-    {tag:'СИСТЕМА',t:'устанавливается защищённый канал',c:'sys',d:1300},
-    {tag:'СИСТЕМА',t:'канал установлен',c:'sys'},
-    {tag:'ЦЕНТР UAC',t:'связь налажена, говорит дежурный центра безопасности',c:'ctr'},
-    {tag:'ЦЕНТР UAC',t:'сигнал из сектора 7 получен, что у вас происходит?',c:'ctr',d:900},
-    {tag:'ЦЕНТР UAC',t:'что желаете сделать?',c:'ctr',d:500}
-  ];
-  var MENU2=[
-    {t:'запросить отчёт по сектору 7'},{t:'отправить запись с камер'},{t:'передать координаты портала'},
-    {t:'запросить эвакуацию'},{t:'вызвать отряд спасателей',ok:true},{t:'отключить питание станции'}
-  ];
-  var WRONG2=[
-    {tag:'ЦЕНТР UAC',t:'команда не принята, уточните запрос',c:'ctr'},
-    {tag:'ЦЕНТР UAC',t:'канал нестабилен, повторите',c:'ctr'},
-    {tag:'ЦЕНТР UAC',t:'нет полномочий для этого действия',c:'ctr'}
-  ];
-  var STEP3=[
-    {tag:'ЦЕНТР UAC',t:'принято, формируем отряд',c:'ctr',d:1600}
-  ];
-  function conClear(){conId++;conTimers.forEach(clearTimeout);conTimers=[];conEl.innerHTML='';dist=60;dead=false;uv.classList.remove('dead');}
-  var dead=false;
-  var PRE={ctr:950,unk:1100,err:380,sen:450,sys:520};
-  function conAdd(l,cb){
-    var id=conId,text=T(l.t),d=document.createElement('div');d.className='ln '+(l.c||'sys');
-    if(l.tag){var b=document.createElement('b');b.className='who';b.textContent='['+T(l.tag)+']';d.appendChild(b);}
-    conEl.appendChild(d);
-    while(conEl.children.length>44)conEl.removeChild(conEl.firstChild);
-    if(l.c==='you'||reduce.matches){d.appendChild(document.createTextNode(text));if(cb)cb();return d;}
-    var ind=document.createElement('span');ind.className='ind';ind.innerHTML=T('печатает')+'<i>.</i><i>.</i><i>.</i>';
-    d.classList.add('typing');d.appendChild(ind);
-    var pre=l.pre!=null?l.pre:(PRE[l.c]||500);
-    conTimers.push(setTimeout(function(){
-      if(id!==conId)return;
-      d.removeChild(ind);
-      var t1=document.createElement('span'),t2=document.createElement('span');t2.className='t2';t2.textContent=text;
-      d.appendChild(t1);d.appendChild(t2);
-      var i=0,step=l.c==='ctr'?34:26;
-      (function type(){
-        if(id!==conId)return;
-        i++;t1.textContent=text.slice(0,i);t2.textContent=text.slice(i);
-        if(i<text.length){var ch=text.charAt(i-1);conTimers.push(setTimeout(type,step+(ch===','||ch==='.'||ch===':'?140:0)));}
-        else{d.classList.remove('typing');if(cb)cb();}
-      })();
-    },pre));
-    return d;
+  /* ---------- пасхалка: план сектора ---------- */
+  /* комната: колонка, ряд, подпись. На узком экране план поворачивается. */
+  var ROOMS={P:[0,1,'ПОРТАЛ'],A:[1,0,'СКЛАД'],B:[1,1,'КОРИДОР'],C:[1,2,'РЕАКТОР'],Z:[2,0,'ШЛЮЗ'],D:[2,1,'ЛАБОРАТОРИЯ'],E:[2,2,'ГЕНЕРАТОР'],F:[3,0,'МЕДБЛОК'],O:[3,1,'ВЫ'],G:[3,2,'АНГАР']};
+  /* порядок дверей задаёт выбор существа при равных путях: дорога через шлюз всегда последняя */
+  var DOORS=['PB','BD','BC','BA','DO','DE','CE','EG','GO','AZ','ZF','FO'];
+  var gmap=document.getElementById('gMap'),gmsg=document.getElementById('gMsg'),gtime=document.getElementById('gTime'),
+      gdist=document.getElementById('gDist'),gvent=document.getElementById('gVent'),g=null,gTimers=[];
+  function gDoor(a,b){return DOORS.indexOf(a+b)>=0?a+b:b+a;}
+  function gPath(from,force){
+    var q=[from],prev={},n;prev[from]='';
+    var visit=function(d){
+      if(!force&&g.shut.indexOf(d)>=0)return;
+      var m=d[0]===n?d[1]:(d[1]===n?d[0]:null);
+      if(m&&prev[m]===undefined){prev[m]=n;q.push(m);}
+    };
+    while(q.length){
+      n=q.shift();
+      if(n==='O'){var p=[];while(n){p.unshift(n);n=prev[n];}return p;}
+      DOORS.forEach(visit);
+    }
+    return null;
   }
-  function conPlay(lines,gap,done){
-    var id=conId,i=0;
-    (function next(){
-      if(id!==conId)return;
-      if(i>=lines.length){if(done)done();return;}
-      var l=lines[i++];
-      conAdd(l,function(){conTimers.push(setTimeout(next,l.d||Math.min(gap,260)));});
-    })();
+  function gSay(t){gmsg.textContent=T(t);gmsg.classList.remove('new');void gmsg.offsetWidth;gmsg.classList.add('new');}
+  function gHint(){
+    if(g.at==='Z'){gSay('Оно в шлюзе! Продувайте!');return;}
+    var p=gPath(g.at);
+    gSay(!p?'Все пути закрыты. Сейчас оно выломает дверь.':(p.indexOf('Z')>=0?'Путь ведёт через шлюз. Ждите, пока оно зайдёт.':'Путь идёт мимо шлюза. Закрывайте двери.'));
   }
-  function uvDeath(){
-    dead=true;
-    conPlay([
-      {tag:'ДАТЧИК 12',t:'дистанция 0 м, контакт с объектом',c:'err'},
-      {tag:'ОПЕРАТОР',t:'оно уже внутри, я не успеваю',c:'unk',d:700},
-      {tag:'СИСТЕМА',t:'сигнал оператора потерян',c:'err',d:900}
-    ],500,function(){
+  function gDraw(){
+    var tall=gmap.clientWidth<gmap.clientHeight*1.2,RW=112,RH=tall?70:64,GX=tall?36:44,GY=tall?64:34;
+    var W=tall?3*RW+2*GX:4*RW+3*GX,H=tall?4*RH+3*GY:3*RH+2*GY,pos={};
+    g.tall=tall;g.pos=pos;g.w=W;g.h=H;
+    Object.keys(ROOMS).forEach(function(k){
+      var r=ROOMS[k],x=(tall?r[1]:r[0])*(RW+GX),y=(tall?r[0]:r[1])*(RH+GY);
+      pos[k]={x:x,y:y,mx:x+RW/2,my:y+RH-22};
+    });
+    var halls='',doors='',rooms='',names='';
+    DOORS.forEach(function(d){
+      var a=pos[d[0]],b=pos[d[1]],flat=a.y===b.y,cx,cy;
+      if(flat){cx=Math.min(a.x,b.x)+RW+GX/2;cy=a.my;halls+='<line class="hall" x1="'+(cx-GX/2)+'" y1="'+cy+'" x2="'+(cx+GX/2)+'" y2="'+cy+'"/>';}
+      else{cx=a.mx;cy=Math.min(a.y,b.y)+RH+GY/2;halls+='<line class="hall" x1="'+cx+'" y1="'+(cy-GY/2)+'" x2="'+cx+'" y2="'+(cy+GY/2)+'"/>';}
+      doors+='<g class="door" data-d="'+d+'" tabindex="0" role="button" transform="translate('+cx+' '+cy+')" aria-label="'+T('Дверь')+': '+T(ROOMS[d[0]][2])+', '+T(ROOMS[d[1]][2])+'">'+
+        '<rect class="hit" x="-27" y="-27" width="54" height="54"/>'+
+        '<rect class="leaf" '+(flat?'x="-7" y="-17" width="14" height="34"':'x="-17" y="-7" width="34" height="14"')+'/>'+
+        '<path class="brk" d="M-10 -10L10 10M10 -10L-10 10"/></g>';
+    });
+    Object.keys(ROOMS).forEach(function(k){
+      var p=pos[k];
+      rooms+='<g class="room r'+k+'"><rect x="'+p.x+'" y="'+p.y+'" width="'+RW+'" height="'+RH+'"/>'+
+        (k==='Z'?'<line class="hull" '+(tall?'x1="'+(p.x+3)+'" y1="'+p.y+'" x2="'+(p.x+3)+'" y2="'+(p.y+RH)+'"':'x1="'+p.x+'" y1="'+(p.y+3)+'" x2="'+(p.x+RW)+'" y2="'+(p.y+3)+'"')+'/>':'')+'</g>';
+      names+='<text class="nm n'+k+'" x="'+p.mx+'" y="'+(p.y+22)+'">'+T(ROOMS[k][2])+'</text>';
+    });
+    gmap.innerHTML='<svg viewBox="-4 -4 '+(W+8)+' '+(H+8)+'" preserveAspectRatio="xMidYMid meet">'+
+      '<g>'+halls+'</g>'+rooms+
+      '<circle class="portal" cx="'+pos.P.mx+'" cy="'+pos.P.my+'" r="17"/>'+
+      '<polyline class="route" id="gRoute"/>'+
+      '<circle class="me" cx="'+pos.O.mx+'" cy="'+pos.O.my+'" r="9"/>'+
+      '<g>'+names+'</g><g>'+doors+'</g>'+
+      '<g class="mon" id="gMon"><circle class="halo" r="19"/><path class="body" d="M0 -15L5 -8L13 -11L10 -2L16 3L8 5L9 14L2 9L-4 15L-5 8L-14 9L-9 2L-15 -5L-7 -6L-8 -13Z"/><circle class="eye" cx="-3.5" cy="-1" r="2"/><circle class="eye" cx="4" cy="-1" r="2"/></g>'+
+      '</svg>';
+    gmap.querySelectorAll('.door').forEach(function(el){
+      var d=el.getAttribute('data-d');
+      el.addEventListener('click',function(){gToggle(d);});
+      el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();gToggle(d);}});
+    });
+    gUpdate();
+  }
+  function gUpdate(){
+    var p=gPath(g.at),at=g.pos[g.at];
+    gmap.querySelectorAll('.door').forEach(function(el){
+      var d=el.getAttribute('data-d'),shut=g.shut.indexOf(d)>=0;
+      el.classList.toggle('shut',shut);el.classList.toggle('broken',g.broken.indexOf(d)>=0);
+      el.setAttribute('aria-pressed',String(shut));
+    });
+    gmap.querySelector('#gRoute').setAttribute('points',p&&!g.over?p.map(function(k){return g.pos[k].mx+','+g.pos[k].my;}).join(' '):'');
+    gmap.querySelector('#gMon').style.transform='translate('+at.mx+'px,'+at.my+'px)';
+    gmap.querySelector('.rZ').classList.toggle('occ',g.at==='Z');
+    gmap.querySelector('.rO').classList.toggle('lost',g.at==='O');
+    gvent.classList.toggle('hot',g.at==='Z'&&!g.over);
+    gdist.textContent=T('ОТСЕКОВ ДО ВАС:')+' '+(p?p.length-1:'—');
+    document.querySelectorAll('.gpow i').forEach(function(i,n){i.classList.toggle('used',n<g.shut.length);});
+  }
+  function gArm(ms){
+    clearTimeout(g.timer);
+    gtime.style.animation='none';void gtime.offsetWidth;gtime.style.animation='gcount '+ms+'ms linear forwards';
+    g.timer=setTimeout(gStep,ms);
+  }
+  function gStep(){
+    if(!g||g.over)return;
+    if(document.hidden){gArm(2000);return;}
+    var p=gPath(g.at);
+    if(!p){
+      var way=gPath(g.at,true);
+      for(var i=0;i+1<way.length;i++){
+        var d=gDoor(way[i],way[i+1]),n=g.shut.indexOf(d);
+        if(n>=0){g.shut.splice(n,1);g.broken.push(d);break;}
+      }
+      gUpdate();gSay('Дверь выломана. Больше она не закроется.');gArm(4000);return;
+    }
+    g.at=p[1];
+    if(g.at==='O'){gLose();return;}
+    gUpdate();gHint();gArm(4000);
+  }
+  function gToggle(d){
+    if(!g||g.over)return;
+    if(g.broken.indexOf(d)>=0){gSay('Эта дверь выломана.');return;}
+    var i=g.shut.indexOf(d);
+    if(i>=0)g.shut.splice(i,1);
+    else if(g.shut.length>=2){
+      gSay('Энергии хватает на две двери. Сначала откройте одну.');
+      var pw_=document.querySelector('.gpow');pw_.classList.remove('full');void pw_.offsetWidth;pw_.classList.add('full');return;
+    }else g.shut.push(d);
+    gUpdate();gHint();
+  }
+  function gStop(){
+    if(g){g.over=true;clearTimeout(g.timer);}
+    gTimers.forEach(clearTimeout);gTimers=[];gtime.style.animation='none';
+  }
+  function gReset(){
+    gStop();
+    g={at:'P',shut:[],broken:[],over:false,timer:0};
+    uv.classList.remove('dead');uvStage('play');gDraw();
+    gSay('Из портала идёт существо. Заманите его в шлюз: нажимайте на двери.');
+  }
+  function gLose(){
+    g.over=true;clearTimeout(g.timer);gtime.style.animation='none';
+    gUpdate();gSay('Оно уже внутри.');
+    gTimers.push(setTimeout(function(){
       uv.classList.add('dead');
-      conTimers.push(setTimeout(function(){
+      gTimers.push(setTimeout(function(){
         transition(function(){uvClose();term.off=false;term.flatP=0;term.out=[];term.text='';tin.value='';renderTerm();boot();});
       },4000));
-    });
+    },1100));
   }
-  function conMenu(items,wrong,onOk){
-    var id=conId,n=0,box=document.createElement('div');box.className='cmds ln';
-    items.forEach(function(it,k){
-      var b=document.createElement('button');b.style.setProperty('--k',k);b.type='button';b.className='cmd';b.textContent='▸ '+T(it.t);
-      b.onclick=function(){
-        if(id!==conId||box.classList.contains('used')||box.classList.contains('busy'))return;
-        if(box.parentNode)box.parentNode.removeChild(box);
-        conAdd({c:'you',t:'> '+T(it.t)});
-        if(it.ok){box.classList.add('used');conEl.appendChild(box);onOk();}
-        else{
-          var w=wrong[n%wrong.length];n++;dist=Math.max(0,dist-9);
-          var sl=dist===0?{tag:'ДАТЧИК 12',t:'объект у входа, дистанция 0 м',c:'err'}:{tag:'ДАТЧИК 12',t:(dist<=18?T('опасно,')+' ':'')+T('объект приближается, дистанция')+' '+dist+' '+T('м'),c:dist<=18?'err':'sen'};
-          conPlay([w,sl],420,function(){if(dist===0)uvDeath();else conEl.appendChild(box);});
-        }
-      };
-      box.appendChild(b);
-    });
-    conEl.appendChild(box);
-  }
-  function uvStart(){
-    conClear();uvStage('con');
-    conPlay(INTRO,640,function(){
-      conMenu(MENU1,WRONG1,function(){
-        conPlay(STEP2,700,function(){
-          conMenu(MENU2,WRONG2,function(){
-            conPlay(STEP3,700,function(){uvStage('wait');});
-          });
-        });
-      });
-    });
-  }
+  gvent.onclick=function(){
+    if(!g||g.over)return;
+    if(g.at!=='Z'){gSay('В шлюзе пусто.');return;}
+    g.over=true;clearTimeout(g.timer);gtime.style.animation='none';
+    var at=g.pos.Z,mon=gmap.querySelector('#gMon');
+    mon.classList.add('out');mon.style.transform='translate('+(g.tall?-60:at.mx)+'px,'+(g.tall?at.my:-60)+'px) scale(.2) rotate(200deg)';
+    gvent.classList.remove('hot');gmap.querySelector('#gRoute').setAttribute('points','');
+    gSay('Шлюз продут.');
+    gTimers.push(setTimeout(function(){uvStage('done');},1500));
+  };
+  /* телефон повернули во время игры: перерисовать план в другой раскладке */
+  addEventListener('resize',function(){
+    if(g&&!g.over&&uv.classList.contains('on')&&(gmap.clientWidth<gmap.clientHeight*1.2)!==g.tall)gDraw();
+  });
   function uvStage(s){
     uv.setAttribute('data-st',s);
-    if(s==='wait'){
-      uvm.textContent=T('ВЫЗОВ ОТРЯДА СПАСАТЕЛЕЙ…');
-      var b=uv.querySelector('.ubar i');b.style.animation='none';void b.offsetWidth;b.style.animation='';
-      clearTimeout(uvWait);uvWait=setTimeout(function(){uvStage('done');},2900);
-    }else if(s==='done'){uvm.textContent=T('ПОМОЩЬ НА ПОДХОДЕ');}
+    if(s==='done')uvm.textContent=T('СУЩЕСТВО ЗА БОРТОМ');
   }
   function activateUAC(){
     transition(function(){
-      document.body.classList.add('vid');uv.classList.remove('open');uv.classList.add('on');conClear();uvStage('con');
+      document.body.classList.add('vid');uv.classList.remove('open');uv.classList.add('on');gReset();
     },function(){
-      uv.classList.add('open');
-      conTimers.push(setTimeout(uvStart,900));
+      uv.classList.add('open');gDraw();gArm(8000);
     });
   }
   function uvClose(){
-    clearTimeout(uvWait);conClear();
+    gStop();
     uv.classList.remove('on','open','dead');document.body.classList.remove('vid');
   }
   function powerOn(){
     if(!term.off||busy)return;
     transition(function(){term.off=false;term.flatP=0;term.out=[];term.text='';tin.value='';renderTerm();boot();});
   }
-  document.getElementById('uvBack').onclick=function(){
+  document.getElementById('gExit').onclick=document.getElementById('uvBack').onclick=function(){
     transition(function(){uvClose();term.off=false;term.flatP=0;term.out=[];term.text='';tin.value='';renderTerm();boot();});
   };
 
