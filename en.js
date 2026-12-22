@@ -84,3 +84,4 @@ Object.assign(window.EN_UI,{
 Object.assign(window.EN_UI,{'Проектирую интерфейсы для продуктов, где много данных и сложная логика.':'I design interfaces for products with a lot of data and complex logic.','Здесь шесть кейсов: от трекера задач до пульта оператора насосной станции.':'Six cases here, from a task tracker to an operator panel for a pumping station.'});
 
 Object.assign(window.EN_UI,{'МАКЕТЫ':'SCREENS','Просмотр макетов':'Screen viewer','Предыдущий экран':'Previous screen','Следующий экран':'Next screen'});
+Object.assign(window.EN_UI,{'▶ РАЗБОР':'▶ WALKTHROUGH'});
