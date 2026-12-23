@@ -36,15 +36,15 @@ window.Tour=(function(){
     play:'<svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>'};
   function build(){
     root=div('tr');root.id='tr';root.setAttribute('role','dialog');
-    root.innerHTML='<header class="tr-top"><span class="tr-tag"></span><h2></h2><span class="tr-num"></span></header>'+
+    root.innerHTML='<header class="tr-top"><span class="tr-tag"></span><h2></h2><div class="tr-btns tr-x"><button data-a="close" class="pri"></button></div></header>'+
       '<div class="tr-view"><div class="tr-world"></div><svg class="tr-svg" xmlns="http://www.w3.org/2000/svg"></svg><div class="tr-pause"></div><div class="tr-load"></div></div>'+
       '<div class="tr-call"><span class="tr-k"></span><h3></h3><p></p></div>'+
       '<footer class="tr-bar"><div class="tr-btns"><button data-a="prev">'+ICO.prev+'</button><button data-a="play"></button><button data-a="next">'+ICO.next+'</button></div>'+
-      '<div class="tr-segs"></div>'+
-      '<div class="tr-btns tr-end"><button data-a="restart"></button><button data-a="close" class="pri"></button></div></footer>';
+      '<div class="tr-segs"></div><span class="tr-num"></span>'+
+      '<div class="tr-btns tr-end"><button data-a="restart"></button></div></footer>';
     document.body.appendChild(root);
     view=root.querySelector('.tr-view');world=root.querySelector('.tr-world');svg=root.querySelector('.tr-svg');call=root.querySelector('.tr-call');segs=root.querySelector('.tr-segs');
-    root.querySelector('.tr-bar').addEventListener('click',function(e){
+    root.addEventListener('click',function(e){
       var b=e.target.closest('button');if(!b)return;
       var a=b.getAttribute('data-a');
       if(a==='prev')go(i-1,true);else if(a==='next')go(i+1,true);else if(a==='play')toggle();else if(a==='restart')go(0,true);else if(a==='close')exit();

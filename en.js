@@ -86,3 +86,4 @@ Object.assign(window.EN_UI,{'Проектирую интерфейсы для п
 Object.assign(window.EN_UI,{'МАКЕТЫ':'SCREENS','Просмотр макетов':'Screen viewer','Предыдущий экран':'Previous screen','Следующий экран':'Next screen'});
 Object.assign(window.EN_UI,{'▶ РАЗБОР':'▶ WALKTHROUGH'});
 Object.assign(window.EN_UI,{'ЧТО ПОЛУЧАЕТ КОМАНДА':'WHAT THE TEAM GETS','Готовые макеты и компоненты в Figma':'Finished designs and components in Figma','Анимации':'Animations','Черновики и готовые HTML-страницы':'Drafts and ready-made HTML pages','Полную документацию и пояснения для фронтендеров':'Full documentation and notes for front-end developers','До меня эти задачи закрывали разные коллеги, а теперь я делаю всё сам.':'Before me, different colleagues covered these tasks. Now I do all of them myself.'});
+Object.assign(window.EN_UI,{'РЕШЕНИЕ':'SOLUTION','Страницы кейса':'Case pages','Предыдущий кейс':'Previous case','Следующий кейс':'Next case'});

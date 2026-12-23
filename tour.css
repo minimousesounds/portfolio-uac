@@ -6,7 +6,9 @@
 .tr-top{display:flex;align-items:center;gap:14px;padding:14px 24px}
 .tr-top h2{margin:0;font:800 26px 'Tektur',sans-serif}
 .tr-tag{padding:6px 12px;border:2px solid #ff5a14;color:#ff7a3c;font:700 13px 'Roboto Mono',monospace;letter-spacing:.16em}
-.tr-num{margin-left:auto;color:#ffb25a;font:700 16px 'Roboto Mono',monospace;letter-spacing:.1em}
+.tr-num{color:#ffb25a;font:700 16px 'Roboto Mono',monospace;letter-spacing:.1em;white-space:nowrap}
+.tr-x{margin-left:auto}
+.tr-top button{cursor:pointer;color:#ffe3c4;font-family:'Tektur',sans-serif;font-weight:700}
 
 .tr-view{position:relative;flex:1;min-height:0;margin:0 24px;overflow:hidden;border:2px solid #5b2f16;background:radial-gradient(ellipse at 60% 50%,#1c0f08,#0b0806 70%);cursor:pointer;touch-action:pan-y}
 .tr-world{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transition:transform 1.1s cubic-bezier(.65,0,.25,1)}
@@ -212,6 +214,8 @@
 #tr[data-mode=dock] .tr-top h2{font-size:18px}
 #tr[data-mode=dock] .tr-tag{font-size:11px;padding:5px 8px;letter-spacing:.1em}
 #tr[data-mode=dock] .tr-num{font-size:13px}
+#tr[data-mode=dock] .tr-btns.tr-x button{min-width:44px;height:44px;padding:0;font-size:0}
+#tr[data-mode=dock] .tr-btns.tr-x button::before{content:'✕';font-size:18px}
 #tr[data-mode=dock] .tr-view{margin:0 12px}
 #tr[data-mode=dock] .tr-call{flex:none;height:clamp(196px,34vh,270px);margin:10px 12px 0;padding:12px 14px;overflow:hidden}
 #tr[data-mode=dock] .tr-call h3{font-size:18px;margin:4px 0 6px}
@@ -234,6 +238,7 @@
 #tr[data-mode=side] .tr-top h2{font-size:14px}
 #tr[data-mode=side] .tr-tag{font-size:9px;padding:2px 7px}
 #tr[data-mode=side] .tr-num{font-size:11px}
+#tr[data-mode=side] .tr-x button{height:40px;padding:0 12px;font-size:12px}
 #tr[data-mode=side] .tr-view{grid-column:1;grid-row:2;margin:0 0 0 10px}
 #tr[data-mode=side] .tr-call{grid-column:2;grid-row:2;margin:0 10px 0 8px;padding:10px 12px;overflow:hidden;min-height:0}
 #tr[data-mode=side] .tr-call h3{font-size:15px;margin:3px 0 6px}
