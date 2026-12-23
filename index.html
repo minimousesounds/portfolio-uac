@@ -273,8 +273,9 @@ body.kbd #termIn::placeholder{color:var(--dim)}
 .camv{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 62% 78% at 50% 44%,#a14e1d 0%,#3a1b0c 58%,#140a05 100%);animation:camJit 7s steps(1) infinite}
 .sil{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .camimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.25) brightness(.8)}
-.ct{position:absolute;inset:0;background:#ff6a20;mix-blend-mode:multiply;opacity:.6}
-.cn{position:absolute;inset:-20px;background:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%201%20%200%200%200%200%20.6%20%200%200%200%200%20.3%20%200%200%200%201.1%20-.35%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");background-size:160px 160px;opacity:.3;mix-blend-mode:screen;animation:camNoise .5s steps(5) infinite}
+.ct{display:none;position:absolute;inset:0;background:#ff6a20;mix-blend-mode:multiply;opacity:.6}
+.camimg:not([hidden])+.ct{display:block}
+.cn{position:absolute;inset:-20px;background:url("data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22160%22%20height%3D%22160%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.9%22%20numOctaves%3D%222%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20values%3D%220%200%200%200%201%20%200%200%200%200%20.6%20%200%200%200%200%20.3%20%200%200%200%201.1%20-.35%22%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D%22160%22%20height%3D%22160%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E");background-size:160px 160px;opacity:.17;animation:camNoise .5s steps(5) infinite}
 .cs{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.38) 0 1px,transparent 1px 3px);box-shadow:inset 0 0 28px rgba(0,0,0,.85)}
 .cr{position:absolute;left:0;right:0;top:0;height:34px;background:linear-gradient(180deg,transparent,rgba(255,170,110,.22),transparent);animation:camRoll 4.5s linear infinite}
 .cml{position:absolute;font:500 10px/1 'Roboto Mono',monospace;letter-spacing:.14em;color:var(--am);text-shadow:0 0 6px rgba(255,120,40,.8);z-index:2}
@@ -282,6 +283,7 @@ body.kbd #termIn::placeholder{color:var(--dim)}
 .rec{width:7px;height:7px;border-radius:50%;background:#ff3b1a;box-shadow:0 0 8px #ff3b1a;animation:blink 1.2s steps(1) infinite}
 @keyframes camNoise{0%{transform:translate(0,0)}20%{transform:translate(-14px,9px)}40%{transform:translate(11px,-12px)}60%{transform:translate(-8px,-6px)}80%{transform:translate(13px,10px)}100%{transform:translate(0,0)}}
 @keyframes camRoll{0%{transform:translateY(-40px)}100%{transform:translateY(160px)}}
+.camhead .dots{transition:transform .12s ease-out}
 @keyframes camBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1px) scale(1.012)}}
 @keyframes camJit{0%,91%,100%{transform:none;filter:none}92%{transform:translateX(5px);filter:brightness(1.5) contrast(1.3)}93%{transform:translateX(-4px);filter:brightness(.8)}94%{transform:translateX(2px) skewX(6deg);filter:brightness(1.3)}95%{transform:none;filter:none}}
 .name{margin-top:26px;font:900 72px/1 'Tektur',sans-serif;color:var(--cream);text-shadow:0 0 30px rgba(255,89,20,.7),2px 0 rgba(255,0,0,.3),-2px 0 rgba(0,170,255,.2)}
@@ -543,6 +545,7 @@ body.settled .row,body.settled .pw .gw,body.settled .ldB{opacity:1!important}bod
   .pw.onready .ring .rt,.uv .uvmsg,.uv .uvmsg .m1,.uv #uvBack{animation:none!important}  .stw .sA{display:none}.stw .sB{opacity:1!important;animation:none!important}
   .r1,.r2,.glint i,.crt i,.led,.caret{animation:none!important;transition:none!important}
   .camv,.sil,.cn,.cr,.rec,.center.boot>.cam{animation:none!important}
+  .camhead,.camhead *{animation:none!important;transition:none!important}
   .center.boot>.tag,.center.boot>.name,.center.boot>.lead,.center.boot .btns .btn,.contact.boot,.stage.tvout,.stage.tvin,.cslides.fl,.stat,.ring .rs,.ring .rt,.stw,.prog .ph,.segs span,.log div,body.off .offbanner,body.off .w .off-only,body.off .log .off-only,body.off .log .pwr,body.off .log .hint b,.cout div,.con .ln,.con .cmd{animation:none!important}
   .row,.ldA,.ldB,.ldbar,.pw .gw,.pw,.center{animation:none!important}
   .row,.pw .gw,.center,.ldB{opacity:1!important}.ldA,.ldbar{display:none}
@@ -939,7 +942,7 @@ body.kbd #termIn{padding-right:64px}
     <div class="center" id="center">
       <div class="cam" id="cam" aria-hidden="true">
         <div class="camv">
-          <canvas class="sil" id="camHead" width="288" height="216"></canvas>
+          <svg class="sil camhead" id="camHead" viewBox="0 0 288 216" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="camGlow"><stop offset="0" stop-color="#ff8a2a" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></radialGradient><linearGradient id="camRim" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffb25a"/><stop offset=".45" stop-color="#c8652a" stop-opacity=".25"/><stop offset="1" stop-color="#ff7a2a" stop-opacity=".7"/></linearGradient></defs><path d="M112 138L109 171C95 182 62 186 38 196 24 202 18 210 16 218H272C270 210 264 202 250 196 226 186 193 182 179 171L176 138Z" fill="#140a05" stroke="url(#camRim)" stroke-width="2"/><g class="hd"><path d="M144 26C176 23 196 40 196 68 197 76 196 84 196 90 202 89 204 96 201 106 199 115 195 119 191 118 189 134 180 145 171 153L159 163Q144 168 129 163L117 153C108 145 99 134 97 118 93 119 89 115 87 106 84 96 86 89 92 90 92 84 91 76 92 68 92 40 112 23 144 26Z" fill="#170c06" stroke="url(#camRim)" stroke-width="2.5"/><path d="M93 70C96 40 116 24 146 25 178 24 196 42 195 72 188 55 178 49 162 49 140 56 108 52 93 70Z" fill="#0c0603"/><g class="dots"><circle cx="122" cy="94" r="14" fill="url(#camGlow)"/><circle cx="122" cy="94" r="4.5" fill="#ffd9a0"/><circle cx="166" cy="94" r="14" fill="url(#camGlow)"/><circle cx="166" cy="94" r="4.5" fill="#ffd9a0"/></g></g></svg>
           <img class="camimg" id="camImg" alt="" hidden>
           <i class="ct"></i><i class="cn"></i><i class="cs"></i><i class="cr"></i>
         </div>
