@@ -69,6 +69,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
 .chips span{padding:8px 16px;border:2px solid rgba(255,170,110,.45);font:500 17px 'Roboto Mono',monospace;color:var(--cream);background:rgba(255,235,220,.05)}
 .ab .cc.ai p{font-size:30px;line-height:1.35}
+.ab .cc.give{flex:none}
+.give ul{list-style:none;margin:2px 0 0;padding:0;font:500 22px/1.35 'Roboto',sans-serif;color:var(--cream)}
+.give li{position:relative;padding-left:22px;margin-top:7px}
+.give li::before{content:">";position:absolute;left:0;color:var(--am);font-family:'Roboto Mono',monospace}
+.ab .give p{margin:14px 0 0;font:400 19px/1.4 'Roboto',sans-serif;color:var(--dim)}
 
 /* ГЛАВНАЯ: визор */
 .visor{position:absolute;inset:0;perspective:1500px;perspective-origin:50% 48%;z-index:2}
@@ -812,6 +817,12 @@ body.kbd #termIn{padding-right:64px}
 @media (max-width:400px) and (orientation:portrait){.center .btns{gap:5px}.center .btns .btn{--c:9px;padding:0 5px;font-size:11.5px;letter-spacing:0}}
 @media (max-width:900px) and (orientation:portrait){.about .cbar{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.about .cbar .btn.xl{padding:0 4px;font-size:15px;width:auto}}
 @media (max-width:400px) and (orientation:portrait){.about{gap:8px}.about .ab{gap:7px}.about .ab .cc{padding:8px 12px}.about .ab .col{gap:7px}.about .xp{gap:5px}.about .xp i{width:80px;font-size:10px}.about .xp b{font-size:13px}.about .chips{gap:4px}.about .chips span{padding:3px 7px;font-size:11px}.about .ab .cc.ai p{font-size:14px;line-height:1.35}}
+@media (max-width:900px) and (orientation:portrait) and (max-height:660px){.sl.case .cc{padding:6px 12px}.sl.case .body{gap:7px}.sl .side{gap:7px}}
+@media (min-width:901px) and (min-height:521px), (min-width:1101px){.lead{max-width:580px}}
+/* телефон: список «что получает команда» мелкий, чтобы экран не скроллился */
+@media (max-width:900px), (orientation:landscape) and (max-height:520px) and (max-width:1100px){.give ul{margin:0;font-size:13.5px;line-height:1.3}.give li{margin-top:3px;padding-left:15px}.ab .give p{margin:6px 0 0;font-size:12px;line-height:1.3}.ab .cc.xpc{flex:none}.about .xp{justify-content:flex-start}}
+@media (max-width:900px) and (orientation:portrait) and (max-height:700px){.about .ab .cc{padding:6px 10px}.about .ab,.about .ab .col{gap:5px}.about .xp{gap:3px}.about .xp b{font-size:12px}.give ul{font-size:11.5px;line-height:1.25}.give li{margin-top:1px}.ab .give p{margin-top:3px;font-size:10.5px}.about .chips span{padding:1px 6px;font-size:10px}.about .ab .cc.ai p{font-size:11.5px;line-height:1.25}}
+@media (orientation:landscape) and (max-height:520px) and (max-width:1100px){.give ul{font-size:clamp(9.5px,2.9vh,12px);line-height:1.22}.give li{margin-top:0;padding-left:11px}.ab .give p{margin-top:2px;font-size:clamp(9px,2.7vh,11px);line-height:1.2}.about .ab .cc.give{padding:4px 9px}.about .xp{gap:2px}}
 </style>
 </head>
 <body data-view="home">
@@ -871,11 +882,12 @@ body.kbd #termIn{padding-right:64px}
     <div class="ab">
       <div class="col">
         <div class="cc xpc"><small>ОПЫТ</small><div class="xp">
-          <div><i>2024 — сейчас</i><b>Самозанятый / ИП, Tirscript</b></div>
+          <div><i>2024 – сейчас</i><b>Tirscript, продуктовый дизайнер</b></div>
           <div><i>2024, 6 месяцев</i><b>amma, дизайнер интерфейсов</b></div>
-          <div><i>2022 — 2024</i><b>БКС Банк, продуктовый дизайнер</b></div>
-          <div><i>2020 — 2022</i><b>Smartpetrol, дизайнер интерфейсов</b></div>
+          <div><i>2022 – 2024</i><b>БКС Банк, продуктовый дизайнер</b></div>
+          <div><i>2020 – 2022</i><b>Smartpetrol, дизайнер интерфейсов</b></div>
         </div></div>
+        <div class="cc give"><small>ЧТО ПОЛУЧАЕТ КОМАНДА</small><ul><li>Готовые макеты и компоненты в Figma</li><li>Анимации</li><li>Черновики и готовые HTML-страницы</li><li>Полную документацию и пояснения для фронтендеров</li></ul><p>До меня эти задачи закрывали разные коллеги, а теперь я делаю всё сам.</p></div>
       </div>
       <div class="col">
         <div class="cc intro"><small>ЧЕМ ЗАНИМАЮСЬ</small><p>Шесть лет делаю интерфейсы для веба и мобильных приложений. Работаю в Figma и собираю дизайн-системы. Открыт к удалённой работе по всему миру.</p></div>
@@ -911,7 +923,7 @@ body.kbd #termIn{padding-right:64px}
       </div>
       <button class="btn xl pri" id="zClose"><span>ЗАКРЫТЬ ✕</span></button>
     </div>
-    <div class="zhint">СТРЕЛКИ — ЭКРАНЫ &nbsp;//&nbsp; КОЛЕСО — МАСШТАБ &nbsp;//&nbsp; ТЯНИТЕ — СДВИГ &nbsp;//&nbsp; ДВОЙНОЙ КЛИК — 1:1 &nbsp;//&nbsp; ESC — ЗАКРЫТЬ</div>
+    <div class="zhint">СТРЕЛКИ: ЭКРАНЫ &nbsp;//&nbsp; КОЛЕСО: МАСШТАБ &nbsp;//&nbsp; ТЯНИТЕ: СДВИГ &nbsp;//&nbsp; ДВОЙНОЙ КЛИК: 1:1 &nbsp;//&nbsp; ESC: ЗАКРЫТЬ</div>
   </section>
   <section class="uv" id="uv" data-st="play" aria-label="Передача UAC">
     <div class="uvh"><span class="tag">ПЕРЕДАЧА UAC</span><h2>ПРОТОКОЛ АКТИВИРОВАН</h2></div>
@@ -957,7 +969,7 @@ body.kbd #termIn{padding-right:64px}
 </div></div></template>
 
 <template id="tplR"><div class="gw"><div class="panel dim">
-  <div class="ptab">ПАНЕЛЬ СТАТУСА <span class="w"><span class="on-only">ОНЛАЙН</span><span class="off-only">ОФФЛАЙН</span></span></div>
+  <div class="ptab">ПАНЕЛЬ СТАТУСА <span class="w"><span class="on-only">ОНЛАЙН</span><span class="off-only">ОФЛАЙН</span></span></div>
   <div class="offbanner off-only">ТЕРМИНАЛ ВЫКЛЮЧЕН</div>
   <div class="stats">
     <div class="stat" style="--i:0"><b>6</b><small>ЛЕТ В ДИЗАЙНЕ</small></div>
@@ -1469,7 +1481,7 @@ body.kbd #termIn{padding-right:64px}
   function gHint(){
     if(g.at==='Z'){gSay('Оно в шлюзе! Продувайте!');return;}
     var p=gPath(g.at);
-    gSay(!p?'Все пути закрыты. Сейчас оно выломает дверь.':(p.indexOf('Z')>=0?'Путь ведёт через шлюз. Ждите, пока оно зайдёт.':'Путь идёт мимо шлюза. Закрывайте двери.'));
+    gSay(!p?'Все пути закрыты. Сейчас оно выломает дверь.':(p.indexOf('Z')>=0?'Его путь ведёт через шлюз. Ждите, пока оно зайдёт.':'Его путь идёт мимо шлюза. Закрывайте двери.'));
   }
   function gDraw(){
     var tall=gmap.clientWidth<gmap.clientHeight*1.2,RW=112,RH=tall?70:64,GX=tall?36:44,GY=tall?64:34;
