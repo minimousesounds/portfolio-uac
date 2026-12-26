@@ -163,8 +163,8 @@ window.TOURS=(function(){
     marks:[{r:[1280,122,412,90]},{r:[1276,808,424,168]}]},
    {scene:'s1',cam:FULL,
     k:['Итог','Outcome'],h:['Уже работает в продукте','Already live in the product'],
-    p:['Команда сказала, что искала именно это. Дальше нужно проверить, не тесно ли в правой колонке и находят ли люди свёрнутые свойства на телефоне.',
-       'The team said it was exactly what they were looking for. Next to check: whether the right column gets crowded and whether people find the collapsed properties on a phone.']}
+    p:['Тикетом пользуются разработчики и проект-менеджеры, и отзывы очень хорошие. Сменить статус и вернуться к описанию теперь можно за 2 клика вместо 4.',
+       'Developers and project managers use the ticket, and the feedback is very good. Changing the status and getting back to the description now takes 2 clicks instead of 4.']}
   ]};
 
   /* =====================================================================
@@ -243,8 +243,8 @@ window.TOURS=(function(){
       mk(4400,[{r:[754,721,413,61]}]),[5800,function(A){A.mark([]);A.slice('s2',1,[1272,662,432,346],'up','border-radius:0 0 40px 40px');}]]},
    {scene:'s1',cam:FULL,
     k:['Итог','Outcome'],h:['Уже работает в продукте','Already live in the product'],
-    p:['Сворачивание веток, панель и мини-карта уже в продукте. Осталось проверить, как карта читается на очень большом проекте.',
-       'Branch collapsing, the panel and the mini-map are in production. Still to check: how the map reads on a very large project.']}
+    p:['Сворачивание веток, панель и мини-карта уже в продукте. Картой пользуются разработчики и проект-менеджеры, и отзывы очень хорошие.',
+       'Branch collapsing, the panel and the mini-map are in production. Developers and project managers use the map, and the feedback is very good.']}
   ]};
 
   /* =====================================================================
@@ -355,7 +355,7 @@ window.TOURS=(function(){
   }
   var SOLBG='#ede3d7';
   var sol={
-   name:['Соль','Sol'],zoom:1.6,src:['sol-1','sol-2'],sketch:{kitchen:buildKitchen},
+   name:['Соль','Sol'],zoom:1.6,src:['sol-1','sol-5'],sketch:{kitchen:buildKitchen},
    steps:[
    {scene:'kitchen',cam:[640,10,640,1050],
     k:['Проблема','Problem'],h:['Руки заняты, а экран гаснет','Hands are busy, the screen goes dark'],
@@ -365,8 +365,8 @@ window.TOURS=(function(){
     acts:[[2200,function(A){ktOff(A,true);}],[4600,function(A){ktRow(A,0);ktOff(A,false);}],mk(5800,[{r:[744,194,432,72]}]),mk(7400,[])]},
    mix({scene:'s1',cam:[60,50,1800,980],m:[86,72,508,936],
     k:['Идея','Idea'],h:['Управлять голосом','Run it with your voice'],
-    p:['В приложении три экрана: шаг рецепта, таймеры и помощник. Главное можно сказать вслух, а крупные кнопки остаются на случай, когда голос не подходит.',
-       'The app has three screens: the recipe step, the timers and the helper. The main actions can be said aloud, and large buttons remain for when voice does not fit.']},
+    p:['Основных экранов три: шаг рецепта, таймеры и помощник. Главное можно сказать вслух, а крупные кнопки остаются на случай, когда голос не подходит.',
+       'There are three main screens: the recipe step, the timers and the helper. The main actions can be said aloud, and large buttons remain for when voice does not fit.']},
     rise('s1',0,[[86,72,508,936],[706,72,508,936],[1326,72,508,936]],SOLBG,900,800),
     {}),
    {scene:'s1',cam:[60,60,620,960],m:[86,400,508,610],
@@ -428,7 +428,7 @@ window.TOURS=(function(){
   function value(A,v){var d=A.fx('s3').querySelector('.pt-val');d.textContent=A.L([v,v.replace(',','.')]);d.classList.remove('bump');void d.offsetWidth;d.classList.add('bump');}
   var PBG='#272e38',PCARD='#3b424c';
   var panel={
-   name:['Пульт оператора','Operator panel'],zoom:1.6,src:['panel-1','panel-2','panel-3','panel-4'],sketch:{tabs:buildTabs},
+   name:['Пульт оператора','Operator panel'],zoom:1.6,src:['panel-1','panel-2','panel-7','panel-8'],sketch:{tabs:buildTabs},
    steps:[
    {scene:'s1',cam:FULL,
     k:['Проект','Project'],h:['Пульт насосной станции','A pumping station panel'],
@@ -477,8 +477,8 @@ window.TOURS=(function(){
     {start:function(A){A.add('s4','tf-cover tf-wipe',[912,355,909,322],'background:#fff');}}),
    {scene:'s1',cam:FULL,
     k:['Итог','Outcome'],h:['Новый дизайн приняли','The new design was accepted'],
-    p:['Его одобрили все. Дальше нужно проверить, читается ли экран ночью и удобно ли работать с ним в перчатках.',
-       'Everyone approved it. Next to check: whether the screen is readable at night and easy to use in gloves.']}
+    p:['Его одобрили все. Вместо восьми вкладок по оборудованию теперь пять разделов по задачам.',
+       'Everyone approved it. Eight tabs organized by equipment became five sections organized by tasks.']}
   ]};
 
   /* =====================================================================

@@ -883,7 +883,6 @@ body.kbd #termIn{padding-right:64px}
 .sl .intro{display:flex;align-items:flex-start;gap:20px}
 .sl .txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px}
 .sl .cc{flex:none;padding:18px 26px}.sl .cc p{font-size:23px;line-height:1.42}
-.sl .cc p.next{margin-top:10px;padding-top:10px;border-top:2px solid var(--line);color:var(--dim);font-size:20px}
 .sl figure{position:relative;margin:0;aspect-ratio:16/9;border:2px solid var(--or);box-shadow:0 0 30px rgba(255,90,20,.28);cursor:zoom-in}
 .sl figure img{display:block;width:100%;height:100%;object-fit:cover}
 .sl .intro figure{width:53%;flex:none}
@@ -909,7 +908,6 @@ body.kbd #termIn{padding-right:64px}
   .sl .txt>.cc:first-child{order:1}.sl .intro figure{order:2;width:100%}.sl .txt>.cc:last-child{order:3}
   .sl .out,.sl .gal{grid-template-columns:minmax(0,1fr);gap:12px}
   .sl .cc{padding:12px 14px}.sl .cc p{font-size:16px;line-height:1.45}
-  .sl .cc p.next{margin-top:8px;padding-top:8px;font-size:14px}
   .sl .zbtn{right:8px;bottom:8px;min-height:40px;box-sizing:border-box;display:flex;align-items:center;padding:0 12px;font-size:13px}
   .sl .tbtn{left:8px;bottom:8px;min-height:40px;padding:0 12px;font-size:13px}
   .sl .nx .btn{width:100%;min-width:0;padding:0 10px}
@@ -935,7 +933,6 @@ body.kbd #termIn{padding-right:64px}
   .sl .intro figure{order:0;width:50%}.sl .txt>.cc:first-child,.sl .txt>.cc:last-child{order:0}
   .sl .out,.sl .gal{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
   .sl .cc{padding:7px 10px}.sl .cc p{font-size:13px;line-height:1.36}.sl .cc small{font-size:9px;margin-bottom:3px}
-  .sl .cc p.next{margin-top:5px;padding-top:5px;font-size:11.5px}
   .sl .zbtn{right:4px;bottom:4px;min-height:34px;font-size:11px;padding:0 8px}
   .sl .tbtn{left:4px;bottom:4px;min-height:34px;font-size:11px;padding:0 8px}
   .sl .nx .btn{width:auto;min-width:240px;padding:0 20px}
@@ -1373,7 +1370,7 @@ body.kbd #termIn{padding-right:64px}
   /* ---------- кейсы ---------- */
   function shotSrc(c,i){return 'assets/shots'+(LANG==='en'?'-en':'')+'/'+c.shot+'-'+(i+1)+'.jpg';}
   function slideHTML(c,ci){
-    var card=function(key,hl){var x=key==='res'&&c[key].match(/^(.*?) ((?:Дальше нужно проверить|Осталось проверить|Next I would check|Still to check).*)$/);return '<div class="cc'+(hl?' hl':'')+'"><small>'+T(LBL[key])+'</small><p>'+(x?x[1]+'</p><p class="next">'+x[2]:c[key])+'</p></div>';};
+    var card=function(key,hl){return '<div class="cc'+(hl?' hl':'')+'"><small>'+T(LBL[key])+'</small><p>'+c[key]+'</p></div>';};
     var head='<div class="sh"><span class="tag">'+c.tag+'</span><h2>'+c.title+'</h2></div>';
     var fig=function(i,first){return '<figure data-s="'+i+'"><img decoding="async" src="'+shotSrc(c,i)+'" alt="'+c.title+(c.shots>1?', '+(i+1)+'/'+c.shots:'')+'"'+(first?'':' loading="lazy"')+'><span class="zbtn">'+T('⌕ УВЕЛИЧИТЬ')+'</span>'+(first&&c.tour?'<button class="tbtn" type="button">'+T('▶ РАЗБОР')+'</button>':'')+'</figure>';};
     var gal='';for(var i=1;i<c.shots;i++)gal+=fig(i);
