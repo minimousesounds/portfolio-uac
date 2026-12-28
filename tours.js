@@ -1,4 +1,4 @@
-/* Разборы шести кейсов. Ключ совпадает с полем shot в cases.js.
+/* Разборы кейсов. Ключ совпадает с полем shot в cases.js.
    Шаг: scene, cam [x,y,w,h] в координатах экрана 1920x1080, m (кадр для телефона), k, h, p (ru, en),
    marks (рамки), start(A) и acts [[мс, функция(A)]]. A: то, что даёт tour.js. */
 window.TOURS=(function(){
@@ -75,15 +75,15 @@ window.TOURS=(function(){
     });
   }
   function vcard(A,n){var b=A.body('var'),c=b.querySelectorAll('.tv-card')[n],m=b.querySelectorAll('.tv-name')[n];if(c){c.classList.add('in');m.classList.add('in');}}
-  var ST=[[['В работе','In progress'],'#1f6fd1','#e3efff'],[['Тестирование','Testing'],'#a35a06','#ffefd8'],[['Готово','Done'],'#0a7f2e','#dff8e5'],[['Бэклог','Backlog'],'#5c636d','#e9ebef']];
+  var ST=[[['В работе','In progress'],'#1f6fd1','#e3efff'],[['На паузе','On hold'],'#a35a06','#ffefd8'],[['На проверке','In review'],'#1f6fd1','#e3efff'],[['Готово','Done'],'#0a7f2e','#dff8e5']];
   function drop(A,open){
     var fx=A.fx('s1'),d=fx.querySelector('.tf-drop');
-    if(!d){d=A.div('tf-drop',ST.map(function(s){return '<div style="color:'+s[1]+'"><i style="background:'+s[1]+'"></i>'+A.L(s[0])+'</div>';}).join(''),'left:1678px;top:232px');fx.appendChild(d);void d.offsetWidth;}
+    if(!d){d=A.div('tf-drop','<p>'+A.L(['Поиск','Search'])+'</p>'+ST.map(function(s){return '<div><span style="color:'+s[1]+';background:'+s[2]+'"><i style="background:'+s[1]+'"></i>'+A.L(s[0])+'</span><em>\u2197</em></div>';}).join(''),'left:1678px;top:232px');fx.appendChild(d);void d.offsetWidth;}
     d.classList.toggle('on',open);
   }
   function dropHover(A,n){A.fx('s1').querySelectorAll('.tf-drop div').forEach(function(e,k){e.classList.toggle('hov',k===n);});}
   function status(A){
-    var fx=A.fx('s1'),s=ST[2];
+    var fx=A.fx('s1'),s=ST[3];
     fx.appendChild(A.div('tf-cover','','left:1684px;top:201px;width:146px;height:30px;background:#fff'));
     fx.appendChild(A.div('tf-chip','<i style="background:'+s[1]+'"></i>'+A.L(s[0])+'<em></em>','left:1688px;top:205px;height:22px;color:'+s[1]+';background:'+s[2]));
   }
@@ -127,7 +127,7 @@ window.TOURS=(function(){
        'Properties moved from a separate tab into a card on the right. You change the status right where you read the task, with no switching.'],
     marks:[{r:[1688,205,134,22],ring:true}],
     acts:[cur(1600,1180,300,true),cur(3600,1800,218),hit(4800,function(A){drop(A,true);}),
-      [6200,function(A){A.cursor(1714,322);dropHover(A,2);}],hit(7600,function(A){drop(A,false);status(A);}),cur(8600,1640,270)]},
+      [6200,function(A){A.cursor(1714,391);dropHover(A,3);}],hit(7600,function(A){drop(A,false);status(A);}),cur(8600,1640,270)]},
    {scene:'s1',cam:[880,40,1040,360],
     k:['Уровень 1','Level 1'],h:['Видно сразу','Seen at once'],
     p:['Наверху видно, что это за задача, в каком она статусе, кто её делает и к какому сроку.','The top shows what the task is, what status it is in, who is doing it and by when.'],
@@ -238,9 +238,9 @@ window.TOURS=(function(){
     k:['Телефон','Phone'],h:['То же самое на телефоне','The same on a phone'],
     p:['Панель переехала наверх. В шторке выбирают, до какого уровня раскрыть карту. В такой же шторке видны статусы свёрнутой ветки.',
        'The panel moved to the top. A bottom sheet lets you choose how many levels to open. The same kind of sheet shows the statuses of a collapsed branch.'],
-    start:function(A){A.cover('s2',[744,600,432,408],'#a4a5a7');A.cover('s2',[1272,662,432,346],'#a4a5a7');},
-    acts:[mk(1400,[{r:[216,124,432,72]}]),[3000,function(A){A.mark([]);A.slice('s2',1,[744,600,432,408],'up','border-radius:0 0 40px 40px');}],
-      mk(4400,[{r:[754,721,413,61]}]),[5800,function(A){A.mark([]);A.slice('s2',1,[1272,662,432,346],'up','border-radius:0 0 40px 40px');}]]},
+    start:function(A){A.cover('s2',[744,726,432,282],'#a4a5a7');A.cover('s2',[1272,662,432,346],'#a4a5a7');},
+    acts:[mk(1400,[{r:[216,124,432,72]}]),[3000,function(A){A.mark([]);A.slice('s2',1,[744,726,432,282],'up','border-radius:0 0 40px 40px');}],
+      mk(4400,[{r:[754,847,413,61]}]),[5800,function(A){A.mark([]);A.slice('s2',1,[1272,662,432,346],'up','border-radius:0 0 40px 40px');}]]},
    {scene:'s1',cam:FULL,
     k:['Итог','Outcome'],h:['Уже работает в продукте','Already live in the product'],
     p:['Сворачивание веток, панель и мини-карта уже в продукте. Картой пользуются разработчики и проект-менеджеры, и отзывы очень хорошие.',
@@ -330,84 +330,7 @@ window.TOURS=(function(){
   ]};
 
   /* =====================================================================
-     4. Соль
-     ===================================================================== */
-  /* проблема: экран гаснет, и место в рецепте теряется */
-  function buildKitchen(box,A){
-    var L=A.L;
-    box.appendChild(A.div('to-cap',L(['СХЕМА: ПРОБЛЕМА','SKETCH: THE PROBLEM']),'left:720px;top:30px'));
-    var rows='';
-    [['Нарежьте помидоры','Chop the tomatoes'],['Разогрейте масло','Heat the oil'],['Посолите воду','Salt the water'],['Положите пасту','Add the pasta'],['Потушите соус','Simmer the sauce'],['Слейте воду','Drain the pasta'],['Смешайте и подавайте','Toss and serve']].forEach(function(r,n){
-      rows+='<div class="kt-row"><b>'+(n+1)+'</b>'+L(r)+'</div>';
-    });
-    box.appendChild(A.div('kt-phone','<h4>'+L(['Паста с томатами','Tomato pasta'])+'</h4>'+rows+'<div class="kt-off">'+L(['Экран выключен','Screen is off'])+'</div>',A.at(720,90,480,940)));
-  }
-  function ktRow(A,n){A.body('kitchen').querySelectorAll('.kt-row').forEach(function(e,k){e.classList.toggle('sel',k===n);});}
-  function ktOff(A,v){A.body('kitchen').querySelector('.kt-off').classList.toggle('on',v);}
-  function timer(box){
-    return [box[0],function(A){var d=A.fx('s1').querySelector(box[1]);if(d)d.textContent=box[2];}];
-  }
-  function tickTimers(t0,count){
-    function f(s){var m=Math.floor(s/60),x=s%60;return (m<10?'0':'')+m+':'+(x<10?'0':'')+x;}
-    var acts=[];
-    for(var n=1;n<=count;n++)acts.push(timer([t0+n*1000,'.kt-t1',f(522-n)]),timer([t0+n*1000,'.kt-t2',f(190-n)]));
-    return {start:function(A){A.add('s1','kt-time kt-t1',[1028,188,134,48],'',f(522));A.add('s1','kt-time kt-t2',[1028,345,134,48],'',f(190));},acts:acts};
-  }
-  var SOLBG='#ede3d7';
-  var sol={
-   name:['Соль','Sol'],zoom:1.6,src:['sol-1','sol-5'],sketch:{kitchen:buildKitchen},
-   steps:[
-   {scene:'kitchen',cam:[640,10,640,1050],
-    k:['Проблема','Problem'],h:['Руки заняты, а экран гаснет','Hands are busy, the screen goes dark'],
-    p:['Во время готовки руки в муке, телефон выключает экран, и место в рецепте теряется. Чтобы пролистать текст, приходится мыть руки.',
-       'While you cook, your hands are covered in flour, the phone turns the screen off, and you lose your place in the recipe. To scroll the text you have to wash your hands.'],
-    start:function(A){ktRow(A,2);},
-    acts:[[2200,function(A){ktOff(A,true);}],[4600,function(A){ktRow(A,0);ktOff(A,false);}],mk(5800,[{r:[744,194,432,72]}]),mk(7400,[])]},
-   mix({scene:'s1',cam:[60,50,1800,980],m:[86,72,508,936],
-    k:['Идея','Idea'],h:['Управлять голосом','Run it with your voice'],
-    p:['Основных экранов три: шаг рецепта, таймеры и помощник. Главное можно сказать вслух, а крупные кнопки остаются на случай, когда голос не подходит.',
-       'There are three main screens: the recipe step, the timers and the helper. The main actions can be said aloud, and large buttons remain for when voice does not fit.']},
-    rise('s1',0,[[86,72,508,936],[706,72,508,936],[1326,72,508,936]],SOLBG,900,800),
-    {}),
-   {scene:'s1',cam:[60,60,620,960],m:[86,400,508,610],
-    k:['Уровень 1','Level 1'],h:['Соль поняла и сделала','Sol heard and did it'],
-    p:['Когда команда расслышана уверенно, приложение выполняет её сразу. Человек говорит «Дальше», и открывается следующий шаг.',
-       'When the command is heard clearly, the app acts at once. You say "Next" and the next step opens.'],
-    start:function(A){A.cover('s1',[220,778,230,90],'#fbf7ee');},
-    acts:[mk(1400,[{r:[116,780,88,88],ring:true}]),[3000,function(A){A.slice('s1',0,[220,778,230,90],'left');}],
-      cur(4200,460,1000,true),cur(4600,455,931),hit(5600,function(A){A.mark([{r:[347,887,216,89]}]);})]},
-   mix({scene:'s1',cam:[680,60,620,960],m:[706,130,508,880],
-    k:['Уровень 2','Level 2'],h:['Соль не уверена и переспрашивает','Sol is not sure and asks'],
-    p:['Если приложение не уверено, что расслышало, оно переспрашивает и ждёт «да» или «нет». Таймеры при этом продолжают идти.',
-       'If the app is not sure what it heard, it asks again and waits for yes or no. The timers keep running meanwhile.'],
-    start:function(A){A.cover('s1',[735,728,449,251],'#fbf7ee');A.cover('s1',[736,620,200,100],'#fbf7ee');},
-    acts:[mk(1600,[{r:[737,155,445,138]},{r:[737,312,445,138]}]),[3400,function(A){A.mark([]);A.slice('s1',0,[735,728,449,251],'up');}],
-      mk(4400,[{r:[737,730,445,247]}]),[6200,function(A){A.mark([]);A.slice('s1',0,[736,620,200,100],'left');}],
-      cur(6600,1120,1010,true),cur(6900,1062,905),hit(7800,function(A){A.mark([{r:[967,861,189,89]}]);})]},tickTimers(0,10)),
-   {scene:'s1',cam:[60,620,1800,420],m:[86,760,1128,260],
-    k:['Уровень 3','Level 3'],h:['Соль не расслышала, есть кнопки','Sol did not hear, use buttons'],
-    p:['Когда голос не срабатывает, то же самое можно сделать крупными кнопками внизу экрана.',
-       'When voice does not work, the same actions are available as large buttons at the bottom of the screen.'],
-    marks:[{r:[117,887,446,89]},{r:[764,861,392,89]},{r:[1357,887,446,89]}]},
-   mix({scene:'s1',cam:[1300,60,580,960],m:[1326,80,508,930],
-    k:['Соль Плюс','Sol Plus'],h:['Помощник по подписке','A helper by subscription'],
-    p:['Голос и таймеры остаются бесплатными. Платный помощник подсказывает, что делать, если что-то пошло не так, например картошка пережарилась.',
-       'Voice and timers stay free. The paid helper says what to do when something goes wrong, for example when the potatoes are overcooked.']},
-    rise('s1',0,[[1357,155,445,174],[1357,347,445,103],[1357,469,445,147],[1357,627,445,85]],'#fbf7ee',900,1400)),
-   mix({scene:'s2',cam:[60,280,1800,520],m:[72,290,1180,520],
-    k:['Стиль','Style'],h:['Своя тема для кухни','A theme made for the kitchen'],
-    p:['Цвета тёплые, а элементы крупные, потому что на экран смотрят издалека. Всего в теме семь компонентов.',
-       'The colors are warm and the elements are large, because the screen is read from a distance. The theme has seven components.']},
-    rise('s2',1,[[72,292,571,178],[674,292,571,144],[1277,292,571,162],[72,501,571,288],[674,467,571,321],[1277,485,571,303]],'#fbf7ee',900,500),
-    {acts:[mk(4800,[{r:[114,334,313,94]}]),mk(6200,[])]}),
-   {scene:'s1',cam:FULL,
-    k:['Итог','Outcome'],h:['Пока это концепт','A concept for now'],
-    p:['Я придумал и нарисовал проект сам, живых тестов с людьми не было. Правила пока остаются предположениями, и их нужно проверить на настоящей кухне.',
-       'I came up with this project and designed it myself, and it was never tested with real people. For now the rules are assumptions that need checking in a real kitchen.']}
-  ]};
-
-  /* =====================================================================
-     5. Пульт оператора
+     4. Пульт оператора
      ===================================================================== */
   /* восемь вкладок по оборудованию (названия скрыты) превращаются в пять разделов по задачам */
   function buildTabs(box,A){
@@ -482,7 +405,7 @@ window.TOURS=(function(){
   ]};
 
   /* =====================================================================
-     6. Чат-бот
+     5. Чат-бот
      ===================================================================== */
   var chat={
    name:['Чат-бот','Chatbot'],zoom:1.6,src:['chatbot-1','chatbot-2','chatbot-3','chatbot-4','chatbot-5','chatbot-6','chatbot-7','chatbot-8'],
@@ -544,5 +467,5 @@ window.TOURS=(function(){
        'It is actively used across the company. I designed more than 35 screens and three end-to-end scenarios on top of Ant Design.']}
   ]};
 
-  return {ticket:ticket,map:map,system:system,sol:sol,panel:panel,chatbot:chat};
+  return {ticket:ticket,map:map,system:system,panel:panel,chatbot:chat};
 })();

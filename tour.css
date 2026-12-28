@@ -65,10 +65,13 @@
 @keyframes trHit{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(1.4)}}
 
 /* живые элементы поверх экрана тикета: стиль самого продукта */
-.tf-drop{position:absolute;width:176px;padding:6px;box-sizing:border-box;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(20,24,33,.24);font:500 14px 'Roboto',sans-serif;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s}
+.tf-drop{position:absolute;width:196px;padding:6px;box-sizing:border-box;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(20,24,33,.24);font:500 14px 'Roboto',sans-serif;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .25s}
 .tf-drop.on{opacity:1;transform:none}
-.tf-drop div{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:6px}
+.tf-drop p{margin:0 0 4px;height:30px;line-height:30px;padding:0 10px;border-radius:6px;background:#f1f3f6;color:#858990;font-weight:400}
+.tf-drop div{display:flex;align-items:center;justify-content:space-between;height:34px;padding:0 8px;border-radius:6px}
 .tf-drop div.hov{background:#f2f3f7}
+.tf-drop span{display:flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:6px}
+.tf-drop em{font-style:normal;color:#858990}
 .tf-drop i,.tf-chip i{width:8px;height:8px;border-radius:50%}
 .tf-cover{position:absolute;background:#f2f3f7}
 .tf-chip{position:absolute;display:flex;align-items:center;gap:6px;padding:0 9px 0 8px;border-radius:6px;font:500 13px 'Roboto',sans-serif;animation:trPop .4s ease-out}

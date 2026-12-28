@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-visual">
 <meta name="robots" content="noindex">
-<meta name="description" content="Портфолио продуктового дизайнера: шесть кейсов, от трекера задач до пульта оператора насосной станции.">
+<meta name="description" content="Портфолио продуктового дизайнера: восемь кейсов, от трекера задач до пульта оператора насосной станции.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Тимур Шафигуллин, портфолио">
-<meta property="og:description" content="Продуктовый дизайнер, удалённо. Шесть кейсов: от трекера задач до пульта оператора насосной станции.">
+<meta property="og:description" content="Продуктовый дизайнер, удалённо. Восемь кейсов: от трекера задач до пульта оператора насосной станции.">
 <meta property="og:url" content="https://minimousesounds.github.io/portfolio-uac/">
 <meta property="og:image" content="https://minimousesounds.github.io/portfolio-uac/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%230f0b09' d='M0 0h32v32H0z'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23ff5a14' stroke-width='4' stroke-dasharray='12 3.7'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23ffe3c4'/%3E%3C/svg%3E">
-<title>Тимур Шафигуллин, портфолио</title>
+<title>Прототип: UAC визор</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tektur:wght@500;700;900&family=Orbitron:wght@700;900&family=Roboto+Mono:wght@400;500&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
@@ -127,11 +127,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pfoot{position:absolute!important;left:26px;right:26px;bottom:22px;font:500 16px 'Roboto Mono',monospace;letter-spacing:.1em;color:var(--dim);opacity:.85;border-top:2px solid var(--line);padding-top:12px}
 
 /* журнал: загрузка один раз, потом кнопки */
-.rows{margin:12px 0 0}
-.row{display:flex;align-items:center;gap:26px;padding:0 30px;height:76px;border-bottom:2px solid var(--line);position:relative;animation:rowIn .45s ease-out backwards;animation-delay:calc(var(--t0) + var(--i) * .22s)}
-.row b{font:700 30px 'Orbitron',sans-serif;color:var(--or);opacity:.6;width:48px}
-.row h3{font:700 27px 'Tektur',sans-serif;color:var(--cream);letter-spacing:.01em}
-.row small{display:block;margin-top:4px;font:500 17px 'Roboto Mono',monospace;letter-spacing:.1em;color:var(--am)}
+.rows{margin:10px 0 0}
+.rgh{padding:0 30px;height:34px;display:flex;align-items:center;font:700 14px 'Roboto Mono',monospace;letter-spacing:.14em;color:var(--dim);background:rgba(255,170,110,.07);border-bottom:2px solid var(--line);animation:rowIn .45s ease-out backwards;animation-delay:calc(var(--t0) + var(--i) * .22s)}
+.row{display:flex;align-items:center;gap:22px;padding:0 30px;height:52px;border-bottom:2px solid var(--line);position:relative;animation:rowIn .45s ease-out backwards;animation-delay:calc(var(--t0) + var(--i) * .22s)}
+.row b{font:700 24px 'Orbitron',sans-serif;color:var(--or);opacity:.6;width:42px}
+.row h3{font:700 21px/1.1 'Tektur',sans-serif;color:var(--cream);letter-spacing:.01em}
+.row small{display:block;margin-top:3px;font:500 14px/1.1 'Roboto Mono',monospace;letter-spacing:.1em;color:var(--am)}
 .row .go{margin-left:auto;font:500 13px 'Roboto Mono',monospace;letter-spacing:.12em;color:var(--or);opacity:0}
 .row::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--or);opacity:0;box-shadow:0 0 12px var(--or)}
 .row.hot{background:rgba(255,90,20,.18)}
@@ -347,7 +348,8 @@ body.kbd #termIn::placeholder{color:var(--dim)}
 .ctab::before{content:"";position:absolute;inset:2px;background:rgba(23,17,14,.97);clip-path:polygon(0 0,calc(100% - 13px) 0,100% 13px,100% 100%,0 100%)}
 .ctab>*{position:relative}
 .ctab b{font:700 15px 'Orbitron',sans-serif;color:var(--or);opacity:.7}
-.ctab span{font:700 19px 'Tektur',sans-serif;letter-spacing:.02em;white-space:nowrap}
+.ctab.gr{margin-left:20px}
+.ctab span{font:700 18px 'Tektur',sans-serif;letter-spacing:.02em;white-space:nowrap}
 .ctab:hover::before{background:rgba(255,90,20,.18)}
 .ctab.on{background:var(--or);color:#1a0d06}
 .ctab.on::before{background:rgba(255,90,20,.22)}
@@ -500,8 +502,9 @@ body.nocrt .crt{display:none}
   .ptab{margin:16px 14px 0;font-size:20px;padding:10px 14px}
   .ptab .w{font-size:16px}
   .rows{margin-top:6px;flex:1;min-height:0;display:flex;flex-direction:column}
-  .row{flex:1;height:auto;min-height:0;padding:0 16px;gap:16px}
-  .row b{font-size:27px;width:44px}.row h3{font-size:26px}.row small{font-size:13px;margin-top:5px}.row .go{display:none}
+  .rgh{height:24px;flex:none;padding:0 16px;font-size:11px}
+  .row{flex:1;height:auto;min-height:0;padding:0 16px;gap:14px}
+  .row b{font-size:19px;width:32px}.row h3{font-size:19px}.row small{font-size:11.5px;margin-top:2px}.row .go{display:none}
   .stats{margin:14px 14px 0;gap:8px}.stat{padding:12px 10px}.stat b{font-size:36px}.stat small{font-size:12.5px}
   .ringrow{margin:0 14px;flex:1;justify-content:center;gap:26px}.ring{width:150px;height:150px}.ring .rt{font-size:30px}
   .leds{font-size:17px;gap:18px}.stw{font-size:21px}
@@ -519,7 +522,8 @@ body.nocrt .crt{display:none}
   .cases{position:static;flex:1;min-height:0;flex-direction:column;gap:12px}
   .stage[data-view="cases"] .cases{display:flex}
   .crow{position:static;gap:4px}.ctabs{gap:4px}.carr{width:40px;height:54px;font-size:26px}
-  .ctab{height:54px;padding:0;align-items:center;justify-content:center}
+  .ctabs{display:grid;grid-template-columns:repeat(4,1fr)}.crow .carr{height:84px}
+  .ctab{height:40px;padding:0;align-items:center;justify-content:center}.ctab.gr{margin-left:0}
   .ctab span{display:none}.ctab b{font-size:18px;opacity:1}
   .cslides{position:relative;left:0;right:0;top:0;flex:1;height:auto;min-height:0}
   
@@ -815,8 +819,20 @@ body.kbd #termIn{padding-right:64px}
   body.kbd .home .pw.right{flex:1}
   body.leaving .center,body.leaving #pwL,body.leaving .home .contact{opacity:0!important;transition:opacity .55s ease-in}
 }
-@media (max-width:900px) and (min-height:740px){
+@media (max-width:900px) and (min-height:880px){
   body:not(.off):not(.kbd) .pw.right .stats{display:grid}
+}
+/* невысокий телефон: журнал в две колонки, чтобы в строку можно было попасть пальцем */
+@media (max-width:900px) and (max-height:799px) and (orientation:portrait){
+  .pw.left .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:22px repeat(3,minmax(0,1fr)) 22px minmax(0,1fr)}
+  .pw.left .rgh{grid-column:1 / -1;height:auto}
+  .pw.left .row{padding:0 6px 0 12px;gap:8px}
+  .pw.left .row b{font-size:15px;width:24px}.pw.left .row h3{font-size:15px;white-space:nowrap}
+  .pw.left .row small{display:none}
+}
+@media (max-width:380px) and (max-height:799px) and (orientation:portrait){
+  .pw.left .row{gap:6px;padding-left:10px}
+  .pw.left .row b{font-size:13px;width:20px}.pw.left .row h3{font-size:13.5px}
 }
 @media (max-width:900px) and (max-height:699px) and (orientation:portrait){
   .center .lead .lt{display:none}
@@ -979,7 +995,7 @@ body.kbd #termIn{padding-right:64px}
       </div>
       <span class="tag">ПРОДУКТОВЫЙ ДИЗАЙНЕР</span>
       <h1 class="name">ТИМУР<br>ШАФИГУЛЛИН</h1>
-      <p class="lead"><span class="lt">Проектирую интерфейсы для продуктов, где много данных и сложная логика.</span> <span class="lt lt2">Здесь шесть кейсов: от трекера задач до пульта оператора насосной станции.</span><b class="where">Удалённо, по всему миру</b></p>
+      <p class="lead"><span class="lt">Проектирую интерфейсы для продуктов, где много данных и сложная логика.</span> <span class="lt lt2">Здесь восемь кейсов: от трекера задач до пульта оператора насосной станции.</span><b class="where">Удалённо, по всему миру</b></p>
       <div class="btns"><button class="btn pri" id="bStart"><span>СМОТРЕТЬ КЕЙСЫ</span></button><button class="btn" id="bAbout"><span>ОБО МНЕ</span></button><a class="btn cv" href="assets/Timur-Shafigullin-Resume-RU.pdf" target="_blank" rel="noopener"><span>РЕЗЮМЕ</span></a><a class="btn" id="bTg" href="https://t.me/astorath_the_grim" target="_blank" rel="noopener"><span class="full">СВЯЗАТЬСЯ СО МНОЙ</span><span class="short">СВЯЗЬ</span></a></div>
     </div>
     <div class="contact"><b>СВЯЗЬ</b><a class="lk" data-go="tg" href="https://t.me/astorath_the_grim" target="_blank" rel="noopener">TELEGRAM @astorath_the_grim</a><a class="lk mail" data-go="mail" href="mailto:minimousesounds@gmail.com">minimousesounds@gmail.com</a></div>
@@ -1071,15 +1087,19 @@ body.kbd #termIn{padding-right:64px}
 </div>
 
 <template id="tplL"><div class="gw"><div class="panel dim">
-  <div class="ptab">ЖУРНАЛ КЕЙСОВ <span class="w"><span class="ldA">ЗАГРУЗКА…</span><span class="ldB">06 / 06</span></span></div>
+  <div class="ptab">ЖУРНАЛ КЕЙСОВ <span class="w"><span class="ldA">ЗАГРУЗКА…</span><span class="ldB">08 / 08</span></span></div>
   <div class="ldbar"></div>
   <div class="rows">
+    <div class="rgh" style="--i:0">РАБОЧИЙ ПРОДУКТ</div>
     <div class="row" data-i="0" style="--i:0"><b>01</b><div><h3>Тикет</h3><small>КАРТОЧКА ЗАДАЧИ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
     <div class="row" data-i="1" style="--i:1"><b>02</b><div><h3>Карта проекта</h3><small>ЗАДАЧИ ПРОЕКТА НА СХЕМЕ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
-    <div class="row" data-i="2" style="--i:2"><b>03</b><div><h3>Дизайн-система</h3><small>БИБЛИОТЕКА НА 30 ФАЙЛОВ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
-    <div class="row" data-i="3" style="--i:3"><b>04</b><div><h3>Соль</h3><small>ГОТОВКА ГОЛОСОМ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
-    <div class="row" data-i="4" style="--i:4"><b>05</b><div><h3>Пульт оператора</h3><small>НАСОСНАЯ СТАНЦИЯ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
-    <div class="row" data-i="5" style="--i:5"><b>06</b><div><h3>Чат-бот</h3><small>ИНВЕСТИЦИОННЫЙ БЛОК</small></div><span class="go">ОТКРЫТЬ ›</span></div>
+    <div class="row" data-i="2" style="--i:2"><b>03</b><div><h3>Автотесты</h3><small>ПРОВЕРКИ БЕЗ КОДА</small></div><span class="go">ОТКРЫТЬ ›</span></div>
+    <div class="row" data-i="3" style="--i:3"><b>04</b><div><h3>Вики</h3><small>СЕРВИСЫ, МЕТОДЫ, ЭКРАНЫ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
+    <div class="row" data-i="4" style="--i:4"><b>05</b><div><h3>Админка</h3><small>КЛИЕНТЫ, ДЕНЬГИ, ПОДДЕРЖКА</small></div><span class="go">ОТКРЫТЬ ›</span></div>
+    <div class="row" data-i="5" style="--i:5"><b>06</b><div><h3>Дизайн-система</h3><small>БИБЛИОТЕКА НА 30 ФАЙЛОВ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
+    <div class="rgh" style="--i:6">ПРОЕКТЫ ЗАКАЗЧИКОВ</div>
+    <div class="row" data-i="6" style="--i:6"><b>07</b><div><h3>Пульт оператора</h3><small>НАСОСНАЯ СТАНЦИЯ</small></div><span class="go">ОТКРЫТЬ ›</span></div>
+    <div class="row" data-i="7" style="--i:7"><b>08</b><div><h3>Чат-бот</h3><small>ИНВЕСТИЦИОННЫЙ БЛОК</small></div><span class="go">ОТКРЫТЬ ›</span></div>
   </div>
   <div class="pfoot">НАЖМИТЕ НА КЕЙС, ЧТОБЫ ОТКРЫТЬ</div>
 </div></div></template>
@@ -1095,19 +1115,19 @@ body.kbd #termIn{padding-right:64px}
   <div class="ringrow">
     <div class="ring"><svg viewBox="0 0 120 120">
       <circle cx="60" cy="60" r="58" fill="none" stroke="#5b2f16" stroke-width="1.5" stroke-dasharray="2 5"/>
-      <circle class="rs" style="--i:0" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="48 278.7" transform="rotate(-90 60 60)"/><circle class="rs" style="--i:1" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="48 278.7" transform="rotate(-30 60 60)"/><circle class="rs" style="--i:2" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="48 278.7" transform="rotate(30 60 60)"/><circle class="rs" style="--i:3" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="48 278.7" transform="rotate(90 60 60)"/><circle class="rs" style="--i:4" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="48 278.7" transform="rotate(150 60 60)"/><circle class="rs" style="--i:5" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="48 278.7" transform="rotate(210 60 60)"/>
+      <circle class="rs" style="--i:0" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="34.8 291.9" transform="rotate(-90 60 60)"/><circle class="rs" style="--i:1" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="34.8 291.9" transform="rotate(-45 60 60)"/><circle class="rs" style="--i:2" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="34.8 291.9" transform="rotate(0 60 60)"/><circle class="rs" style="--i:3" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="34.8 291.9" transform="rotate(45 60 60)"/><circle class="rs" style="--i:4" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="34.8 291.9" transform="rotate(90 60 60)"/><circle class="rs" style="--i:5" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="34.8 291.9" transform="rotate(135 60 60)"/><circle class="rs" style="--i:6" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="34.8 291.9" transform="rotate(180 60 60)"/><circle class="rs" style="--i:7" cx="60" cy="60" r="52" fill="none" stroke="#ff5a14" stroke-width="7" stroke-dasharray="34.8 291.9" transform="rotate(225 60 60)"/>
     </svg><div class="rt" data-go="on">ON</div></div>
     <div class="leds"><div class="stw"><span class="sA"><i style="background:#ff5a14;box-shadow:0 0 10px #ff5a14"></i>ЗАГРУЗКА…</span><span class="sB"><i style="background:#8bd86a;box-shadow:0 0 10px #8bd86a"></i>ГОТОВО</span></div></div>
   </div>
-  <div class="prog"><div class="ph"><span>КЕЙСЫ</span><span>ЗАГРУЖЕНО 6 / 6</span></div>
+  <div class="prog"><div class="ph"><span>КЕЙСЫ</span><span>ЗАГРУЖЕНО 8 / 8</span></div>
     <div class="segs"><span style="--i:0"></span><span style="--i:1"></span><span style="--i:2"></span><span style="--i:3"></span><span style="--i:4"></span><span style="--i:5"></span><span style="--i:6"></span><span style="--i:7"></span><span style="--i:8"></span><span style="--i:9"></span><span style="--i:10"></span><span style="--i:11"></span><span style="--i:12"></span><span style="--i:13"></span><span style="--i:14"></span><span style="--i:15"></span></div></div>
   <div class="log">
     <div class="on-only" style="--i:0"><em>&gt;</em> доступ к <a class="lk" data-go="journal" href="#">журналу</a> кейсов открыт</div>
-    <div class="on-only" style="--i:1"><em>&gt;</em> шесть кейсов загружено</div>
+    <div class="on-only" style="--i:1"><em>&gt;</em> восемь кейсов загружено</div>
     <div class="on-only" style="--i:2"><em>&gt;</em> связь: <a class="lk" data-go="tg" href="https://t.me/astorath_the_grim" target="_blank" rel="noopener">Telegram</a>, <a class="lk" data-go="mail" href="mailto:minimousesounds@gmail.com">почта</a></div>
     <div class="off-only"><em>&gt;</em> доступ к журналу закрыт</div>
     <div class="off-only"><em>&gt;</em> связь недоступна</div>
-    <div class="off-only"><em>&gt;</em> кейсы недоступны: 0 / 6</div>
+    <div class="off-only"><em>&gt;</em> кейсы недоступны: 0 / 8</div>
     <div class="off-only hint"><em>&gt;</em> awaiting the <b>activation of UAC protocol</b></div>
     <div class="cmdrow" data-go="term" style="--i:3"><em>&gt;</em><span class="cl">ожидание запроса:</span><span class="tc"></span><span class="caret"></span></div>
     <div class="cout"></div>
@@ -1174,7 +1194,7 @@ body.kbd #termIn{padding-right:64px}
     document.querySelectorAll('a.cv').forEach(function(a){a.setAttribute('href','assets/Timur-Shafigullin-Resume-'+LANG.toUpperCase()+'.pdf');});
     document.querySelectorAll('.lang button').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===LANG));});
   }
-  var SHORT=['Тикет','Карта проекта','Дизайн-система','Соль','Пульт оператора','Чат-бот'];
+  var SHORT=['Тикет','Карта проекта','Автотесты','Вики','Админка','Дизайн-система','Пульт оператора','Чат-бот'];
   var LBL={problem:'ЗАДАЧА',role:'РОЛЬ',did:'ЧТО СДЕЛАЛ',res:'ЧТО ВЫШЛО'};
   var view='home',homeSeen=false,busy=false,cur=0,readyTimer=0,onTimer=0,calmTimer=0;
 
@@ -1279,7 +1299,7 @@ body.kbd #termIn{padding-right:64px}
       if(ly>=t&&ly<=t+h)return j;
       var d=Math.abs(t+h/2-ly);if(d<bd){bd=d;best=j;}
     }
-    return (best>=0&&bd<60)?best:-1;
+    return (best>=0&&bd<30)?best:-1;
   }
   /* ссылки в панели статуса: в изгибе тоже ищем по координатам */
   function okGo(g){return (g==='on'&&!pw.R.classList.contains('onready'))?null:g;}
@@ -1314,8 +1334,8 @@ body.kbd #termIn{padding-right:64px}
     if(g)pw.R.querySelectorAll('[data-go="'+g+'"]').forEach(function(a){a.classList.add('hot');});
   }
   function pulseJournal(){
-    for(var i=0;i<6;i++)(function(i){setTimeout(function(){setHot(pw.L,i);},i*140);})(i);
-    setTimeout(function(){setHot(null,-1);},6*140+200);
+    for(var i=0;i<CASES.length;i++)(function(i){setTimeout(function(){setHot(pw.L,i);},i*140);})(i);
+    setTimeout(function(){setHot(null,-1);},CASES.length*140+200);
   }
   visor.addEventListener('pointermove',function(e){
     var i=hitRow(e),g=hitLink(e);setHot(i>=0?pw.L:null,i);setLk(g);visor.style.cursor=(i>=0||g)?'pointer':'';
@@ -1387,7 +1407,7 @@ body.kbd #termIn{padding-right:64px}
     var keep=curSlide()?curSlide().scrollTop:0;
     tabs.innerHTML='';box.innerHTML='';
     CASES.forEach(function(raw,ci){
-      var c=caseData(ci);var b=document.createElement('button');b.className='ctab';b.innerHTML='<b>0'+(ci+1)+'</b><span>'+T(SHORT[ci])+'</span>';
+      var c=caseData(ci);var b=document.createElement('button');b.className='ctab'+(ci&&raw.group!==CASES[ci-1].group?' gr':'');b.innerHTML='<b>0'+(ci+1)+'</b><span>'+T(SHORT[ci])+'</span>';
       b.setAttribute('aria-label',T(SHORT[ci]));b.onclick=function(){goCase(ci);};tabs.appendChild(b);
       var d=document.createElement('div');d.innerHTML=slideHTML(c,ci);var el=d.firstChild;box.appendChild(el);
       el.addEventListener('scroll',updEnd,{passive:true});
@@ -1777,7 +1797,7 @@ body.kbd #termIn{padding-right:64px}
   document.getElementById('gExit').onclick=document.getElementById('uvBack').onclick=function(){goHome();};
 
   /* ---------- адреса страниц: у каждого экрана свой, кнопка «назад» браузера работает ---------- */
-  var SLUG=['ticket','project-map','design-system','sol','operator-panel','chatbot'],applyT=0;
+  var SLUG=['ticket','project-map','autotests','wiki','admin','design-system','operator-panel','chatbot'],applyT=0;
   function parseRoute(h){
     var m=/^#\/case\/([a-z-]+)(?:\/(\d|tour|board(?:-(\d+))?))?$/.exec(h);
     if(m&&SLUG.indexOf(m[1])>=0){var c=SLUG.indexOf(m[1]);if(m[2]==='tour'&&CASES[c].tour)return {name:'tour',c:c};return m[2]&&m[2].indexOf('board')===0?{name:'board',c:c,s:m[3]?+m[3]-1:0}:{name:'case',c:c};}
