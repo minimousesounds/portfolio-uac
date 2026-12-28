@@ -91,3 +91,6 @@ Object.assign(window.EN_UI,{'ЧТО ПОЛУЧАЕТ КОМАНДА':'WHAT THE T
 Object.assign(window.EN_UI,{'РЕШЕНИЕ':'SOLUTION','Страницы кейса':'Case pages','Предыдущий кейс':'Previous case','Следующий кейс':'Next case'});
 
 Object.assign(window.EN_UI,{'СЛЕДУЮЩИЙ КЕЙС':'NEXT CASE'});
+
+/* меню, главная с прокруткой */
+Object.assign(window.EN_UI,{'Разделы':'Sections','Кейсы':'Cases','ЛИСТАЙТЕ ВНИЗ':'SCROLL DOWN','Связаться со мной':'Contact me','ВСЕ КЕЙСЫ':'ALL CASES'});
