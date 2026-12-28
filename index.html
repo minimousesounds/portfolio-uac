@@ -929,6 +929,18 @@ body.kbd #termIn{padding-right:64px}
   .give ul{margin:0;font-size:15px;line-height:1.35}.give li{margin-top:5px;padding-left:16px}.ab .give p{margin:8px 0 0;font-size:14px;line-height:1.35}
 }
 /* низкий телефон: кнопка разбора у верхнего края картинки, иначе она прячется под меню */
+/* вертикальный планшет: места много, текст крупнее, даты в одну строку */
+@media (orientation:portrait) and (min-width:700px) and (max-width:1200px){
+  .ab{gap:16px}.ab .cc{padding:20px 24px}.ab .cc p{font-size:21px}.ab .cc.ai p{font-size:21px}
+  .xp{gap:16px}.xp i{width:170px;font-size:15px;white-space:nowrap}.xp b{font-size:21px}
+  .give ul{font-size:20px}.give li{margin-top:9px}.ab .give p{margin-top:12px;font-size:18px}
+}
+@media (orientation:portrait) and (min-width:960px) and (max-width:1200px){
+  .ab{gap:20px}.ab .cc{padding:28px 32px}.ab .cc p,.ab .cc.ai p{font-size:26px}
+  .xp{gap:20px}.xp i{width:210px;font-size:18px}.xp b{font-size:26px}
+  .give ul{font-size:24px}.give li{margin-top:12px;padding-left:24px}.ab .give p{font-size:22px}
+}
+
 @media (max-width:900px) and (min-height:521px) and (max-height:720px){
   .sl .tbtn{top:8px;bottom:auto}
 }
