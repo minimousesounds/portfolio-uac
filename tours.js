@@ -13,11 +13,13 @@ window.TOURS=(function(){
     step.acts=acts.sort(function(a,b){return a[0]-b[0];});
     return step;
   }
+  /* место блока: [x,y,w,h,свой цвет фона] или {r,en}, если на английском макете оно другое */
+  function place(A,q){return q.r?A.L([q.r,q.en]):q;}
   /* блоки экрана сначала закрыты цветом фона, потом по очереди встают на место */
   function rise(k,n,rects,color,t0,gap,from){
     return {
-      start:function(A){rects.forEach(function(r){A.cover(k,[r[0]-1,r[1]-1,r[2]+2,r[3]+2],color);});},
-      acts:rects.map(function(r,j){return [t0+j*gap,function(A){A.slice(k,n,r,from||'up');}];})
+      start:function(A){rects.forEach(function(q){var r=place(A,q);A.cover(k,[r[0]-1,r[1]-1,r[2]+2,r[3]+2],r[4]||color);});},
+      acts:rects.map(function(q,j){return [t0+j*gap,function(A){A.slice(k,n,place(A,q),from||'up');}];})
     };
   }
   function cur(t,x,y,jump){return [t,function(A){A.cursor(x,y,jump);}];}
@@ -467,5 +469,265 @@ window.TOURS=(function(){
        'It is actively used across the company. I designed more than 35 screens and three end-to-end scenarios on top of Ant Design.']}
   ]};
 
-  return {ticket:ticket,map:map,system:system,panel:panel,chatbot:chat};
+  /* =====================================================================
+     6. Автотесты
+     ===================================================================== */
+  /* кусок картинки n из места (sx,sy) ставится в другое место: на телефоне так сближаются далёкие колонки */
+  function paste(A,k,n,r,sx,sy,css){return A.add(k,'tf-cover',r,'background:url('+A.src(n)+') '+(-sx)+'px '+(-sy)+'px/1920px 1080px no-repeat'+(css?';'+css:''));}
+  function dock(A){return A.mode()==='dock';}
+  /* часть анимации только для широкого экрана или только для телефона */
+  function when(isDock,part){
+    return {start:function(A){if(dock(A)===isDock&&part.start)part.start(A);},
+      acts:(part.acts||[]).map(function(a){return [a[0],function(A){if(dock(A)===isDock)a[1](A);}];})};
+  }
+  var PHONES=[[216,72,432,936],[744,72,432,936],[1272,72,432,936]];
+  /* запуск сценария: статусы, поля, лог и ошибка появляются по ходу */
+  function runStart(A){
+    var L=A.L,W='#fff',G='#f2f3f7';
+    A.cover('s1',L([[538,86,68,30],[432,86,76,30]]),W);
+    [[880,196],[880,248],[880,300],[870,392],[870,442],[870,492],[880,556]].forEach(function(q){A.cover('s1',[q[0],q[1],66,26],W);});
+    A.cover('s1',[864,684,84,26],W);
+    A.add('s1','tf-cover at-wait',[338,596,623,72],'','<div><b>6</b><span>'+L(['Сравнить текст','Compare text'])+'</span><em>'+L(['Итого','Total'])+'</em></div>');
+    A.cover('s1',[1050,364,300,22],G);A.cover('s1',[1050,427,300,22],G);A.cover('s1',[1040,465,236,56],G,8);
+    A.add('s1','tf-cover at-total',[1537,554,324,49],'','<span>'+L(['Итого','Total'])+'</span><b>'+L(['3 980 ₽','$39.80'])+'</b>');
+    A.cover('s1',[1012,980,880,76],G);A.cover('s1',[1820,956,70,22],G);
+    A.add('s1','tf-cover at-url',[1070,188,300,24],'','shop.example/cart');
+    A.add('s1','tf-cover at-cart',[1002,222,896,700],'','<b>'+L(['Магазин','Shop'])+'</b><h5>'+L(['Корзина','Cart'])+'</h5><i></i><i></i><u>'+L(['Оформить','Checkout'])+'</u>');
+    A.add('s1','tf-cover at-now',[336,182,627,52],'opacity:0');
+  }
+  function ok(t,row,fn){return [t,function(A){
+    var q=[[880,196],[880,248],[880,300],[870,392],[870,442],[870,492],[880,556]][row];
+    A.slice('s1',0,[q[0],q[1],66,26],'pop');if(fn)fn(A);
+  }];}
+  function now(t,y,x,w,h){return [t,function(A){var d=A.fx('s1').querySelector('.at-now');d.style.cssText=A.at(x||336,y,w||627,h||52);}];}
+  function drop(A,cls){A.fx('s1').querySelectorAll(cls).forEach(function(d){d.classList.add('at-gone');});}
+  var autotests={
+   name:['Автотесты','Autotests'],zoom:1.6,src:['autotests-1','autotests-2','autotests-3','autotests-4','autotests-5'],
+   steps:[
+   {scene:'s1',cam:FULL,
+    k:['Раздел','Section'],h:['Проверка сайта без кода','Checking a site without code'],
+    p:['Слева лежат сценарии, в середине стоят шаги выбранного сценария, а справа эмулятор показывает проверяемую страницу.',
+       'Scenarios are on the left, the steps of the chosen one are in the middle, and the emulator on the right shows the page being checked.']},
+   {scene:'s1',cam:[330,130,1020,540],m:[560,140,770,500],
+    k:['Шаги','Steps'],h:['Сценарий собирается из шагов','A scenario is built from steps'],
+    p:['Кнопка открывает список шагов: нажать, вставить текст, подождать, сравнить. Всего их двадцать видов, поэтому они разложены по группам и есть поиск.',
+       'The button opens a list of steps: click, paste text, wait, compare. There are twenty kinds in all, so they are sorted into groups and can be searched.'],
+    acts:[cur(900,1180,560,true),cur(1200,905,161),
+      hit(2300,function(A){A.slice('s1',1,[560,186,760,446],'pop','border-radius:16px;box-shadow:0 10px 40px rgba(20,24,33,.22)');}),
+      cur(3400,700,305),mk(5000,[{r:[576,262,358,326]},{r:[946,262,358,356]}]),mk(7200,[{r:[576,202,728,40]}])]},
+   {scene:'s1',cam:[330,60,1580,1010],m:[330,140,640,590],
+    k:['Запуск','Run'],h:['Шаги выполняются по очереди','Steps run one after another'],
+    p:['Во время запуска у каждого шага появляется время и отметка. В эмуляторе в этот момент видно, что происходит на странице.',
+       'During a run every step gets its time and a check mark. At the same moment the emulator shows what is happening on the page.'],
+    start:runStart,
+    acts:[[900,function(A){A.cursor(1600,240,true);}],[1100,function(A){A.cursor(A.L([1807,1833]),92);}],hit(2100),
+      now(2500,182),ok(3000,0),now(3100,234),ok(3600,1),now(3700,286),
+      ok(4300,2,function(A){drop(A,'.at-cart,.at-url');}),
+      now(4600,378,360,591),ok(5200,3,function(A){A.slice('s1',0,[1050,364,300,22],'fade');}),
+      now(5300,428,360,591),ok(5900,4,function(A){A.slice('s1',0,[1050,427,300,22],'fade');}),
+      now(6000,478,360,591),ok(6500,5,function(A){A.slice('s1',0,[1012,980,880,25],'fade');}),
+      now(6600,542),ok(7100,6,function(A){A.slice('s1',0,[1040,465,236,56],'fade');A.slice('s1',0,[1012,1005,880,25],'fade');}),
+      now(7200,594,336,627,76),
+      [9000,function(A){
+        drop(A,'.at-wait,.at-total,.at-now');
+        A.slice('s1',0,[338,596,623,72],'pop');A.slice('s1',0,[1537,554,324,49],'pop');A.slice('s1',0,[864,684,84,26],'fade');
+        A.slice('s1',0,[1012,1030,880,26],'fade');A.slice('s1',0,[1820,956,70,22],'fade');
+        A.slice('s1',0,A.L([[538,86,68,30],[432,86,76,30]]),'pop');
+      }]]},
+   {scene:'s1',cam:[330,300,1580,770],m:[330,540,640,190],
+    k:['Ошибка','Failure'],h:['Видно, где тест остановился','You can see where the test stopped'],
+    p:['Под упавшим шагом написано, какой текст ожидали и какой оказался на странице. В эмуляторе видно это же место, а в логе есть время ошибки.',
+       'Under the failed step it says which text was expected and which one was on the page. The emulator shows the same place, and the log has the time of the failure.'],
+    acts:[mk(1300,[{r:[340,598,619,68]}]),mk(3300,[{r:[340,598,619,68]},{r:[1539,556,320,45]}]),mk(5300,[{r:[340,598,619,68]},{r:[1539,556,320,45]},{r:[1012,1030,360,24]}])]},
+   mix({scene:'s3',cam:[320,130,620,460],m:[330,140,600,450],
+    k:['Тесты API','API tests'],h:['Два подключения в сценарии','Two connections in one scenario'],
+    p:['Один сценарий может обращаться к сервису заказов и к сервису оплаты. У каждого запроса подписано, через какое подключение он идёт.',
+       'One scenario can call both the orders service and the payments service. Every request is labeled with the connection it goes through.']},
+    rise('s3',2,[0,1,2,3,4,5].map(function(n){return [340,186+n*54,579,46];}),'#fff',900,380),
+    {acts:[mk(4200,[0,2,4].map(function(n){return {r:[838,197+n*54,44,24]};})),mk(6400,[1,3,5].map(function(n){return {r:[838,197+n*54,44,24]};}))]}),
+   mix({scene:'s4',cam:[330,140,1580,790],m:[344,200,710,470],
+    k:['Дашборд','Dashboard'],h:['Результаты по браузерам','Results by browser'],
+    p:['Каждый тест запускается в нескольких браузерах, и результаты стоят рядом. «Оформление заказа» упало везде, а «Промокод» только в Safari.',
+       'Each test runs in several browsers, and the results sit side by side. Checkout failed everywhere, and Promo code failed only in Safari.'],
+    start:function(A){if(dock(A))paste(A,'s4',3,[620,201,430,716],1085,201);}},
+    when(false,rise('s4',3,[0,1,2,3,4,5,6,7,8,9,10,11].map(function(n){return [1086,247+n*56,434,52,n===2?'#fff7f5':'#fff'];}),'#fff',900,170,'fade')),
+    {acts:[[3900,function(A){A.mark([{r:dock(A)?[345,358,706,53]:[345,358,1549,53]}]);}],
+      [6100,function(A){var d=dock(A)?465:0;A.mark([{r:[361,482,150,30]},{r:[1425-d,484,64,25]}]);}]]}),
+   mix({scene:'s5',cam:[180,50,1560,980],m:[744,72,432,936],
+    k:['Телефон','Phone'],h:['Посмотреть и запустить','View and run'],
+    p:['Версия для телефона пока есть только в макетах. На телефоне можно посмотреть, где упал тест, и запустить его ещё раз, но не изменить.',
+       'The phone version exists only in mockups so far. On a phone you can see where a test failed and run it again, but not edit it.']},
+    rise('s5',4,PHONES,'#f2f3f7',800,450),
+    {acts:[mk(3400,[{r:[764,494,392,79]}]),mk(5400,[{r:[764,932,392,48]}])]}),
+   {scene:'s4',cam:FULL,
+    k:['Итог','Outcome'],h:['Автотестами пользуются','People use the autotests'],
+    p:['Раздел работает в продукте. Сценарий собирают без кода, а после запуска сразу видно, в каком браузере и на каком шаге он упал.',
+       'The section is live in the product. A scenario is built without code, and after a run you can see at once which browser and which step failed.']}
+  ]};
+
+  /* =====================================================================
+     7. Вики
+     ===================================================================== */
+  /* прежняя панель с обрезанными вкладками и семь вариантов замены */
+  function buildPanels(box,A){
+    var L=A.L,d=dock(A);
+    var lab=d?[[520,16],[520,560]]:[[140,190],[680,190]];
+    box.appendChild(A.div('to-cap',L(['СХЕМА: КАК БЫЛО','SKETCH: BEFORE']),'left:'+lab[0][0]+'px;top:'+lab[0][1]+'px'));
+    box.appendChild(A.div('to-cap wk-cap2',L(['7 ВАРИАНТОВ','7 VERSIONS']),'left:'+lab[1][0]+'px;top:'+lab[1][1]+'px'));
+    var bars='';for(var b=0;b<(d?3:7);b++)bars+='<i style="width:'+[70,54,62,40,58,48,66][b]+'%"></i>';
+    var tabs=L([['Карта п…','Привяз…','API','Базы да…','Очеред…'],['Project…','Linked…','API','Databa…','Queues']]);
+    box.appendChild(A.div('wk-old','<h4>'+L(['Привязанные методы','Linked methods'])+'</h4>'+bars+'<nav>'+tabs.map(function(q,n){return '<span'+(n===1?' class="sel"':'')+'>'+q+'</span>';}).join('')+'</nav>',d?A.at(520,66,880,450):A.at(140,250,460,620)));
+    /* где в каждом варианте стоит переключатель, в процентах от карточки */
+    var V=[[[8,84,28,10],[40,84,11,10],[53,84,11,10],[66,84,11,10],[79,84,11,10]],
+      [[82,8,12,11],[82,23,12,11],[82,38,12,11],[82,53,12,11],[82,68,12,11]],
+      [[8,8,84,13]],[[8,82,40,12],[52,82,40,12]],
+      [[8,8,84,9],[8,20,84,9],[8,58,84,9],[8,70,84,9],[8,82,84,9]],
+      [[8,84,26,10],[37,84,26,10],[66,84,16,10],[85,84,8,10]],
+      [[6,8,34,9],[6,21,34,9],[6,34,34,9],[6,47,34,9],[6,60,34,9]]];
+    V.forEach(function(v,n){
+      var c=n%4,r=Math.floor(n/4),q=d?[520+c*225,612+r*226,205,206]:[680+c*268,250+r*320,240,300];
+      box.appendChild(A.div('wk-var'+(n===1?' best':''),v.map(function(z){return '<u style="left:'+z[0]+'%;top:'+z[1]+'%;width:'+z[2]+'%;height:'+z[3]+'%"></u>';}).join(''),A.at(q[0],q[1],q[2],q[3])));
+    });
+  }
+  function variant(t,n){return [t,function(A){A.body('panels').querySelectorAll('.wk-var')[n].classList.add('in');}];}
+  var LINES=[[705,326,585,31],[1309,326,585,31],[1309,390,585,31],[705,605,585,31],[1309,605,585,31]];
+  var wiki={
+   name:['Вики','Wiki'],zoom:1.6,src:['wiki-1','wiki-2','wiki-3','wiki-4','wiki-5','wiki-6'],sketch:{panels:buildPanels},
+   steps:[
+   {scene:'s1',cam:FULL,
+    k:['Раздел','Section'],h:['Описание проекта в одном месте','The project described in one place'],
+    p:['В вики лежат сервисы, методы, экраны, базы данных и очереди проекта. Слева открывается нужный сервис, а в середине описан выбранный метод.',
+       'The wiki holds the services, methods, screens, databases and queues of a project. You open a service on the left and read about the chosen method in the middle.']},
+   mix({scene:'s1',cam:[590,140,950,710],m:[590,140,570,710],
+    k:['Метод','Method'],h:['Всё о методе на одной странице','Everything about a method on one page'],
+    p:['Сначала идут параметры и ответ. Ниже стоят ссылки на экран, базу данных и очередь, с которыми метод связан.',
+       'Parameters and the response come first. Below are links to the screen, the database and the queue the method is connected to.']},
+    rise('s1',0,[[604,288,916,250],[604,597,916,146],[604,802,417,36]],'#fff',900,900),
+    {acts:[mk(4800,[{r:[604,802,417,36],en:[604,802,342,36]}])]}),
+   {scene:'panels',cam:function(mode){return mode==='dock'?[500,0,920,1080]:[110,170,1670,730];},
+    k:['Проблема','Problem'],h:['Названия вкладок обрезались','Tab names were cut off'],
+    p:['Разделы переключались вкладками внизу панели, и названия туда не помещались. Я нарисовал семь вариантов, из них выбрали полосу с иконками у правого края.',
+       'You switched sections with tabs at the bottom of the panel, and their names did not fit. I drew seven versions, and the icon strip at the right edge was chosen.'],
+    acts:[[1200,function(A){A.body('panels').classList.add('cut');}],[3200,function(A){A.body('panels').classList.add('vars');}]]
+      .concat([0,1,2,3,4,5,6].map(function(n){return variant(3400+n*330,n);}),[[6800,function(A){A.body('panels').classList.add('pick');}]])},
+   {scene:'s1',cam:[1080,60,840,520],m:[1480,60,440,420],
+    k:['Решение','Solution'],h:['Полоса с иконками справа','An icon strip on the right'],
+    p:['Панель переключается нажатием на иконку, а полное название раздела стоит в заголовке панели.',
+       'You switch the panel by clicking an icon, and the full name of the section stands in the panel header.'],
+    acts:[mk(1300,[{r:[1868,132,50,230]}]),cur(2400,1740,470,true),cur(2700,1893,202),
+      hit(3800,function(A){A.mark([]);A.slice('s1',2,[1545,128,375,952],'fade');}),mk(4900,[{r:[1555,142,200,28]}]),
+      cur(6400,1893,294),hit(7500,function(A){A.mark([]);A.slice('s1',0,[1545,128,375,952],'fade');}),mk(8500,[{r:[1555,142,140,28]}])]},
+   mix({scene:'s4',cam:[170,90,1580,900],m:[720,100,480,480],
+    k:['Панели','Panels'],h:['Одна полоса на всех экранах','The same strip on every screen'],
+    p:['Карта проекта, методы и базы данных открываются в одном и том же месте. Полосу с иконками я перенёс на все экраны вики.',
+       'The project map, methods and databases open in the same place. I moved the icon strip to every wiki screen.']},
+    rise('s4',3,[[170,90,500,910],[710,90,500,910],[1250,90,500,910]],'#f2f3f7',800,650)),
+   mix({scene:'s2',cam:[690,140,1220,600],m:[700,150,650,500],
+    k:['Версии','Versions'],h:['Что изменилось между версиями','What changed between versions'],
+    p:['Две версии сервиса стоят рядом. Убранное отмечено красным, добавленное зелёным, а внизу написано, на каких экранах вызывается метод.',
+       'Two versions of a service sit side by side. Removed lines are red, added ones are green, and a note below says which screens call the method.'],
+    start:function(A){if(dock(A)){A.cover('s2',[1000,232,905,425],'#fff');paste(A,'s2',1,[1010,236,340,196],1308,236);paste(A,'s2',1,[1010,483,340,164],1308,483);}}},
+    when(false,rise('s2',1,LINES,'#fff',1200,700,'left')),
+    {acts:[[5200,function(A){A.mark([{r:dock(A)?[705,326,645,31]:[704,670,1192,50]}]);}]]}),
+   mix({scene:'s3',cam:[350,150,1560,720],m:[740,260,700,590],
+    k:['Экраны','Screens'],h:['Методы привязаны к экранам','Methods are attached to screens'],
+    p:['Экраны лежат на холсте в том порядке, в котором их видит покупатель. Под каждым подписано, какие методы, базы и очереди он использует.',
+       'Screens lie on a canvas in the order a customer sees them. Under each one are the methods, databases and queues it uses.']},
+    rise('s3',2,[[380,718,94,32],[766,718,172,32],[1152,718,149,32],[1152,760,133,32],[1152,802,149,32]],'#f7f8fa',1200,450,'pop'),
+    {acts:[mk(4800,[{r:[1152,718,149,116]}]),[6600,function(A){A.mark([{r:dock(A)?[766,718,172,32]:[1546,186,318,276]}]);}]]}),
+   {scene:'s5',cam:[490,140,1420,740],m:[500,200,590,570],
+    k:['Доступы','Access'],h:['Право на правку включает просмотр','Edit rights turn on viewing'],
+    p:['Менять описание, не видя его, нельзя. Поэтому, когда сотруднику разрешают редактирование, просмотр включается сам.',
+       'Nobody can edit a description they cannot see. So when a person is allowed to edit, viewing turns on by itself.'],
+    start:function(A){if(dock(A))paste(A,'s5',4,[760,205,330,561],1500,205);},
+    acts:[[900,function(A){A.cursor(dock(A)?940:1400,600,true);}],[1200,function(A){A.cursor(dock(A)?975:1715,732);}],
+      hit(2300,function(A){var d=dock(A)?740:0;paste(A,'s5',4,[1701-d,718,28,28],1701,270);}),
+      [3000,function(A){var d=dock(A)?740:0;paste(A,'s5',4,[1515-d,718,28,28],1515,270);}],
+      [4200,function(A){A.mark([{r:dock(A)?[506,703,582,60]:[506,703,1388,60]}]);}]]},
+   {scene:'s6',cam:[180,50,1560,980],m:[1272,72,432,936],
+    k:['Телефон','Phone'],h:['Те же разделы в шторке','The same sections in a sheet'],
+    p:['На телефоне для полосы с иконками нет места, поэтому разделы открываются шторкой снизу, и названия в ней видны целиком.',
+       'A phone has no room for the icon strip, so the sections open as a sheet from the bottom, with their names shown in full.'],
+    start:function(A){A.cover('s6',[1272,560,432,448],'#96979b;border-radius:0 0 48px 48px');},
+    acts:[[1600,function(A){A.slice('s6',5,[1272,584,432,424],'up','border-radius:20px 20px 48px 48px');}],mk(3600,[{r:[1282,660,412,290]}])]},
+   {scene:'s1',cam:FULL,
+    k:['Итог','Outcome'],h:['Вики работает в продукте','The wiki is live'],
+    p:['Ей пользуются, и названия разделов в новой панели больше не обрезаются. Экраны есть для компьютера, планшета и телефона.',
+       'People use it, and section names in the new panel are no longer cut off. There are screens for desktop, tablet and phone.']}
+  ]};
+
+  /* =====================================================================
+     8. Админка
+     ===================================================================== */
+  /* галочка «Только непрочитанные»: на телефоне она придвинута к доске */
+  function unread(A){return dock(A)?A.L([664,662]):A.L([1714,1792]);}
+  var admin={
+   name:['Админка','Admin panel'],zoom:1.6,src:['admin-1','admin-2','admin-3','admin-4','admin-5'],
+   steps:[
+   {scene:'s1',cam:FULL,
+    k:['Раздел','Section'],h:['Место, где ведут клиентов','Where clients are managed'],
+    p:['Зарегистрироваться в продукте самому нельзя. Клиент оставляет заявку, а дальше менеджер ведёт его в админке.',
+       'You cannot sign up for the product on your own. A client leaves a request, and a manager takes it from there in the admin panel.']},
+   mix({scene:'s2',cam:[260,140,1130,630],m:[268,200,680,565],
+    k:['Заявки','Requests'],h:['Сначала приходит заявка','It starts with a request'],
+    p:['В списке стоят заявки на регистрацию и просьбы увеличить лимиты. Четыре статуса показывают, что сейчас с каждой из них.',
+       'The list holds sign-up requests and requests for higher limits. Four statuses show where each of them stands.'],
+    start:function(A){if(dock(A))paste(A,'s2',1,[780,204,162,558],1215,204);}},
+    when(false,rise('s2',1,[0,1,2,3,4,5,6,7].map(function(n){return [274,250+n*64,1100,61,n===5?'#e3eefd':'#fff'];}),'#fff',900,260)),
+    {acts:[[4000,function(A){var w=dock(A)?668:1102;A.mark([{r:[273,377,w,63]},{r:[273,697,w,63]}]);}],
+      [6000,function(A){A.mark([{r:dock(A)?[786,254,122,500]:[1221,254,122,500]}]);}]]}),
+   mix({scene:'s2',cam:[1180,130,740,540],m:[1405,140,510,520],
+    k:['Отказ','Rejection'],h:['Отказать без причины нельзя','A rejection needs a reason'],
+    p:['Если менеджер отклоняет заявку, он обязательно пишет почему. Причина и вся история решения остаются в карточке заявки.',
+       'If a manager rejects a request, they have to write why. The reason and the whole history of the decision stay in the request card.']},
+    rise('s2',1,[[1425,433,471,98]],'#fff',1700,0),
+    {acts:[mk(2900,[{r:[1425,433,471,98]}]),mk(5200,[{r:[1425,550,471,104]}])]}),
+   mix({scene:'s1',cam:[680,140,1230,640],m:[684,140,610,640],
+    k:['Клиент','Client'],h:['Вся работа с клиентом на одном экране','Everything about a client on one screen'],
+    p:['Тариф, лимиты, деньги и контакты собраны в одной карточке. Лимиты, которые почти закончились, выделены цветом.',
+       'The plan, limits, money and contacts are gathered in one card. Limits that have almost run out are marked with color.']},
+    rise('s1',0,[[692,228,592,257],[1304,228,592,193],[692,505,592,269],[1304,505,592,217]],'#fff',900,600),
+    {acts:[mk(4600,[{r:[713,286,550,36]},{r:[713,382,550,36]}])]}),
+   {scene:'s3',cam:[600,200,720,580],m:[676,228,568,525],
+    k:['Бухгалтерия','Accounting'],h:['Видно, каким станет баланс','You can see the new balance'],
+    p:['В бухгалтерии стоят пополнения и списания по всем клиентам. Когда баланс меняют вручную, окно сразу показывает, сколько было и сколько станет.',
+       'Accounting shows top-ups and charges for all clients. When a balance is changed by hand, the window shows the amount before and after right away.'],
+    start:function(A){A.cover('s3',[714,408,200,20],'#f2f3f7');A.cover('s3',[703,597,514,69],'#fff');},
+    acts:[cur(900,1120,560,true),cur(1200,800,418),hit(2200,function(A){A.slice('s3',2,[714,408,200,20],'fade');}),
+      [3000,function(A){A.slice('s3',2,[703,597,514,69],'up');}],mk(4000,[{r:[704,598,512,67]}]),[5600,function(A){A.cursor(A.L([1126,1153]),710);}]]},
+   {scene:'s4',cam:[250,60,1670,600],m:[560,60,580,440],
+    k:['Поддержка','Support'],h:['Обращения стоят на доске','Support requests sit on a board'],
+    p:['Обращения разложены по статусам. Их можно отобрать по менеджеру или оставить только непрочитанные, чтобы сразу ответить тем, кто ждёт.',
+       'Requests are arranged by status. You can filter them by manager or keep only the unread ones, to answer those who are waiting first.'],
+    start:function(A){if(dock(A))paste(A,'s4',3,A.L([[640,70,212,44],[640,70,132,44]]),A.L([1690,1770]),70);},
+    acts:[[900,function(A){A.cursor(dock(A)?900:1300,300,true);}],[1500,function(A){A.cursor(unread(A),91);}],
+      hit(2700,function(A){
+        A.add('s4','tf-cover at-check',[unread(A)-9,82,18,18],'','<svg viewBox="0 0 18 18"><path d="M4 9.5l3.3 3.3L14 6"/></svg>');
+        [[568,A.L([343,364]),264,290],[860,343,262,150],[1150,190,264,320]].forEach(function(r){A.cover('s4',r,'#f2f3f7').classList.add('at-in');});
+      }),
+      [4400,function(A){A.mark([{r:[572,198,254,140],en:[572,198,254,161]},{r:[864,198,252,139]},{r:[280,198,254,160],en:[280,198,254,139]},{r:[280,376,254,152],en:[280,355,254,152]}]);}]]},
+   mix({scene:'s4',cam:[1000,120,920,560],m:[1441,128,479,540],
+    k:['Переписка','Chat'],h:['Ответ рядом с обращением','The reply is next to the request'],
+    p:['Обращение открывается сбоку, и доска остаётся на экране. Над перепиской видно, что это за клиент и какой у него баланс.',
+       'A request opens at the side, and the board stays on the screen. Above the chat you can see which client it is and their balance.']},
+    rise('s4',3,[{r:[1461,277,348,98],en:[1461,277,348,78]},{r:[1662,387,238,78],en:[1662,367,238,58]},{r:[1552,477,348,98],en:[1552,437,348,98]},{r:[1461,587,268,58],en:[1461,547,268,58]}],'#fff',900,900),
+    {acts:[mk(5400,[{r:[1461,214,438,24]}])]}),
+   {scene:'s1',cam:[0,50,1000,560],m:[0,56,440,330],
+    k:['Доступы','Access'],h:['Каждому свои разделы','Everyone gets their own sections'],
+    p:['Сотрудникам открывают только те разделы админки, которые нужны им для работы.',
+       'Employees are given only the sections of the admin panel they need for their work.'],
+    acts:[mk(1300,[{r:[12,68,224,304]}])]},
+   mix({scene:'s5',cam:[180,50,1560,980],m:[744,72,432,936],
+    k:['Телефон','Phone'],h:['Клиент и переписка в телефоне','Clients and chat on a phone'],
+    p:['С телефона видно баланс и лимиты клиента, и ответить на обращение тоже можно. Есть экраны и для планшета.',
+       'On a phone you can see a client\'s balance and limits, and answer a support request too. There are tablet screens as well.']},
+    rise('s5',4,PHONES,'#f2f3f7',800,450),
+    {acts:[mk(3600,[{r:[764,218,392,115]}]),mk(5400,[{r:[764,349,392,254]}])]}),
+   {scene:'s1',cam:FULL,
+    k:['Итог','Outcome'],h:['От заявки до приглашения','From request to invitation'],
+    p:['Теперь клиента можно провести от заявки до приглашения на почту в одном разделе.',
+       'A client can now be taken from a request to an email invitation in one section.']}
+  ]};
+
+  return {ticket:ticket,map:map,autotests:autotests,wiki:wiki,admin:admin,system:system,panel:panel,chatbot:chat};
 })();
